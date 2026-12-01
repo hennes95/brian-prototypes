@@ -1,4 +1,6 @@
 # Animation Workbench shell
+## 1.0.2 (01.12.26)
+- Phone view: two-finger tap shows the animations (top) and variants (bottom) to switch, like the feature workbench's phone build (`_shared/phonesw.js`, now configurable via `window.PSW`). Tap a pill to switch, tap outside to hide.
 ## 1.0.1 (01.12.26)
 - Preview on phone: the QR link carries the values on screen (variant, animation, every value changed from the package), so the phone shows exactly what you tuned, without a push. A link with values wins over the phone's stored values.
 ## 1.0.0 (01.12.26)

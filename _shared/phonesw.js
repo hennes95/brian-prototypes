@@ -1,8 +1,9 @@
 /* Phone switcher (Hannes 23.11): in a phone build the workbench chrome is hidden, so touchpoints and variants can't be switched.
    Two-finger tap: touchpoint pills slide in from the top, variant pills from the bottom. Tap a pill to switch.
    Two-finger tap again, or a tap anywhere outside the pills, hides them.
-   Works for every ticket: it reads the workbench's own (hidden) buttons, #tpchips button[data-c] and #varpill button[data-v],
-   and clicks them, so switching runs through the shell's normal code. Loaded by tools/phone_build.py. */
+   Works for every ticket: it reads the workbench's own (hidden) buttons and clicks them, so switching runs through the shell's
+   normal code. Feature workbench: touchpoints #tpchips button[data-c], variants #varpill button[data-v] (tools/phone_build.py).
+   Animation workbench sets window.PSW first: animations #kindSeg button, variants #vtabsBtns button (tools/assemble_motion.py). */
 (function(){
   const css=`
   #psw-top,#psw-bot{position:fixed;left:0;right:0;z-index:2147483000;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;
@@ -20,18 +21,21 @@
   const st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
   const top=document.createElement("div"); top.id="psw-top"; top.setAttribute("aria-label","Touchpoints");
   const bot=document.createElement("div"); bot.id="psw-bot"; bot.setAttribute("aria-label","Variants");
-  function src(sel){ return [...document.querySelectorAll(sel)]; }
+  const CFG=Object.assign({top:{sel:"#tpchips button[data-c]",label:"Touchpoint"},bot:{sel:"#varpill button[data-v]",label:"Variant"},
+    hint:"Tap with two fingers to switch touchpoint and variant"},window.PSW||{});
+  function src(sel){ return [...document.querySelectorAll(sel)].filter(b=>!b.classList.contains("nb")); }
+  const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const pills=(arr,side)=>arr.map((b,i)=>`<button data-side="${side}" data-i="${i}" class="${b.classList.contains("on")?"on":""}">${esc(b.textContent.trim())}</button>`).join("");
   function build(){
-    const tps=src("#tpchips button[data-c]").filter(b=>!b.classList.contains("nb"));
-    const vs=src("#varpill button[data-v]");
-    top.innerHTML=(tps.length?'<span class="lbl">Touchpoint</span>':"")+tps.map(b=>`<button data-c="${b.dataset.c}" class="${b.classList.contains("on")?"on":""}">${b.textContent.trim()}</button>`).join("");
-    bot.innerHTML=(vs.length>1?'<span class="lbl">Variant</span>':"")+(vs.length>1?vs.map(b=>`<button data-v="${b.dataset.v}" class="${b.classList.contains("on")?"on":""}">${b.textContent.trim()}</button>`).join(""):"");
+    const tps=src(CFG.top.sel), vs=src(CFG.bot.sel);
+    top.innerHTML=(tps.length?`<span class="lbl">${CFG.top.label}</span>`:"")+pills(tps,"top");
+    bot.innerHTML=(vs.length>1?`<span class="lbl">${CFG.bot.label}</span>`+pills(vs,"bot"):"");
     top.hidden=!tps.length; bot.hidden=vs.length<2;
   }
   function show(on){ if(on) build(); document.body.classList.toggle("psw-on",on); }
   const isOn=()=>document.body.classList.contains("psw-on");
   function pick(e){ const b=e.target.closest("button"); if(!b) return; e.preventDefault(); e.stopPropagation();
-    const real=b.dataset.c?document.querySelector(`#tpchips button[data-c="${b.dataset.c}"]`):document.querySelector(`#varpill button[data-v="${b.dataset.v}"]`);
+    const real=src(b.dataset.side==="top"?CFG.top.sel:CFG.bot.sel)[+b.dataset.i];
     if(real) real.click(); setTimeout(build,60); }
   top.addEventListener("click",pick); bot.addEventListener("click",pick);
   /* two-finger tap: two touches down, lifted within 350ms, barely moved (not a pinch or a scroll) */
@@ -51,7 +55,7 @@
   /* desktop check: Alt+click toggles too */
   document.addEventListener("click",e=>{ if(e.altKey&&document.body.classList.contains("proto")){ e.preventDefault(); show(!isOn()); } },true);
   function init(){ document.body.appendChild(top); document.body.appendChild(bot);
-    try{ if(!localStorage.getItem("psw-hint")){ const h=document.createElement("div"); h.id="psw-hint"; h.textContent="Tap with two fingers to switch touchpoint and variant";
+    try{ if(!localStorage.getItem("psw-hint")){ const h=document.createElement("div"); h.id="psw-hint"; h.textContent=CFG.hint;
       document.body.appendChild(h); setTimeout(()=>{ h.style.opacity="0"; setTimeout(()=>h.remove(),500); },4000); localStorage.setItem("psw-hint","1"); } }catch(_){} }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();

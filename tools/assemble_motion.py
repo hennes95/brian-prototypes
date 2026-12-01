@@ -24,6 +24,8 @@ page = '\n'.join([
   '<script>window.MWB_URL = '+json.dumps(cfg.get('artifact',''))+'; window.MWB_PHONE_URL = '+json.dumps(cfg.get('phone',''))+';</script>',
   '<script>window.WB_SWITCH = '+json.dumps(sw)+';</script>',
   '<script>' + rd(os.path.join(root, '_shared', 'wbswitch.js')) + '</script>',
+  '<script>window.PSW = {top:{sel:"#kindSeg button",label:"Animation"}, bot:{sel:"#vtabsBtns button",label:"Variant"}, hint:"Tap with two fingers to switch animation and variant"};</script>',
+  '<script>if(/^#prototype/.test(location.hash) || window.MWB_STANDALONE){' + rd(os.path.join(root, '_shared', 'phonesw.js')) + '}</script>',   # phone view only
   '<script>', rd(os.path.join(S, 'shell.js')), '</script>',
   '<style>', rd(os.path.join(S, 'ui.css')), '</style>',
   '<script>', rd(os.path.join(S, 'ui.js')), '</script>'])
