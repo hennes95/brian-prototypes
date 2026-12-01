@@ -22,7 +22,7 @@
   const top=document.createElement("div"); top.id="psw-top"; top.setAttribute("aria-label","Touchpoints");
   const bot=document.createElement("div"); bot.id="psw-bot"; bot.setAttribute("aria-label","Variants");
   const CFG=Object.assign({top:{sel:"#tpchips button[data-c]",label:"Touchpoint"},bot:{sel:"#varpill button[data-v]",label:"Variant"},
-    hint:"Tap with two fingers to switch touchpoint and variant"},window.PSW||{});
+    hint:"Tap with two fingers to show controls"},window.PSW||{});
   function src(sel){ return [...document.querySelectorAll(sel)].filter(b=>!b.classList.contains("nb")); }
   const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const pills=(arr,side)=>arr.map((b,i)=>`<button data-side="${side}" data-i="${i}" class="${b.classList.contains("on")?"on":""}">${esc(b.textContent.trim())}</button>`).join("");
@@ -55,7 +55,8 @@
   /* desktop check: Alt+click toggles too */
   document.addEventListener("click",e=>{ if(e.altKey&&document.body.classList.contains("proto")){ e.preventDefault(); show(!isOn()); } },true);
   function init(){ document.body.appendChild(top); document.body.appendChild(bot);
-    try{ if(!localStorage.getItem("psw-hint")){ const h=document.createElement("div"); h.id="psw-hint"; h.textContent=CFG.hint;
-      document.body.appendChild(h); setTimeout(()=>{ h.style.opacity="0"; setTimeout(()=>h.remove(),500); },4000); localStorage.setItem("psw-hint","1"); } }catch(_){} }
+    /* every time the page opens or reloads (Hannes 01.12): 5 s hint */
+    const h=document.createElement("div"); h.id="psw-hint"; h.textContent=CFG.hint;
+    document.body.appendChild(h); setTimeout(()=>{ h.style.opacity="0"; setTimeout(()=>h.remove(),500); },5000); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
