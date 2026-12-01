@@ -22,7 +22,8 @@
   const top=document.createElement("div"); top.id="psw-top"; top.setAttribute("aria-label","Touchpoints");
   const bot=document.createElement("div"); bot.id="psw-bot"; bot.setAttribute("aria-label","Variants");
   const CFG=Object.assign({top:{sel:"#tpchips button[data-c]",label:"Touchpoint"},bot:{sel:"#varpill button[data-v]",label:"Variant"},
-    hint:"Tap with two fingers to show controls"},window.PSW||{});
+    hint:"Tap with two fingers to show controls", open:false, tapCloses:true},window.PSW||{});
+  /* open:true → the pills show from the start; tapCloses:false → a normal tap goes to the prototype even while they show (Hannes 01.12, animation workbench) */
   function src(sel){ return [...document.querySelectorAll(sel)].filter(b=>!b.classList.contains("nb")); }
   const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const pills=(arr,side)=>arr.map((b,i)=>`<button data-side="${side}" data-i="${i}" class="${b.classList.contains("on")?"on":""}">${esc(b.textContent.trim())}</button>`).join("");
@@ -42,7 +43,7 @@
   let t0=0, start=null, multi=false, moved=false, pendingClose=false;
   document.addEventListener("touchstart",e=>{
     if(e.touches.length===2){ pendingClose=false; multi=true; moved=false; t0=Date.now(); start={}; [...e.touches].forEach(t=>start[t.identifier]=[t.clientX,t.clientY]); }
-    else if(e.touches.length===1&&isOn()&&!e.target.closest("#psw-top,#psw-bot")){ e.preventDefault(); e.stopPropagation(); pendingClose=true; }
+    else if(CFG.tapCloses&&e.touches.length===1&&isOn()&&!e.target.closest("#psw-top,#psw-bot")){ e.preventDefault(); e.stopPropagation(); pendingClose=true; }
   },{capture:true,passive:false});
   const far=t=>{ const p=start&&start[t.identifier]; return p&&Math.hypot(t.clientX-p[0],t.clientY-p[1])>24; };
   document.addEventListener("touchmove",e=>{ if(multi&&[...e.touches].some(far)) moved=true; },{capture:true,passive:true});
@@ -57,6 +58,7 @@
   function init(){ document.body.appendChild(top); document.body.appendChild(bot);
     /* every time the page opens or reloads (Hannes 01.12): 5 s hint */
     const h=document.createElement("div"); h.id="psw-hint"; h.textContent=CFG.hint;
-    document.body.appendChild(h); setTimeout(()=>{ h.style.opacity="0"; setTimeout(()=>h.remove(),500); },5000); }
+    document.body.appendChild(h); setTimeout(()=>{ h.style.opacity="0"; setTimeout(()=>h.remove(),500); },5000);
+    if(CFG.open){ const t=Date.now(), go=()=>{ if(src(CFG.top.sel).length||Date.now()-t>4000) show(true); else setTimeout(go,150); }; go(); } }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
