@@ -1,4 +1,6 @@
 # Animation Workbench shell
+## 1.0.6 (01.12.26)
+- Curve dials work in both tabs: a spring or an easing curve (cubic bezier from the Easing tab). Engines get `ctx.curve(cfg, span)`, which turns either into progress over a phase; before, an easing value made the change instant.
 ## 1.0.5 (01.12.26)
 - Native phone view like the feature workbench: with `manifest.native: true` the prototype on a phone fills the screen at 100 % (full width, visual-viewport height, real status bar, safe areas) instead of a scaled artboard. Fixed artboards without the flag keep the scaled view.
 ## 1.0.4 (01.12.26)

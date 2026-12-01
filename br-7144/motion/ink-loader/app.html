@@ -11608,7 +11608,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 }</script>
 <script>
-/* Animation Workbench shell (animation@1.0.5). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.6). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -11668,7 +11668,9 @@ Apply these values as the new defaults in the ${hookName} call.`;
     $('screen-css').textContent = p.blocks['screen-css'];
     $('stage').innerHTML = p.blocks['screen-html'];
     $('stage').style.width = man.artboard.w+'px'; $('stage').style.height = man.artboard.h+'px';
-    E = window.MotionEngine.create({spring: MotionLib.spring});
+    /* 1.0.6: a curve dial can hold a spring {visualDuration, bounce} or, via its Easing tab, a cubic bezier {ease:[x1,y1,x2,y2], duration}.
+       ctx.curve(cfg, span) turns either into progress over a phase of `span` ms (the phase length comes from the timing dials). */
+    E = window.MotionEngine.create({spring: MotionLib.spring, curve, bezier});
     DEF = E.defaults();
     V = Object.assign({}, DEF, JSON.parse(JSON.stringify(man.values||{})));
     variant = man.defaultVariant || man.variants[0].id;
@@ -11779,7 +11781,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
     dkKit = DK.createDialKit(vName(variant)+' · '+aName(kind), cfg, {id:'mwb-'+variant+'-'+kind, persist:false});
     const init = {};
     pn.tweaks.forEach(t=>{ if(V[t.k]!==t.def) init[t.label] = V[t.k]; });
-    pn.springs.forEach(s=>{ if(JSON.stringify(V[s.k])!==JSON.stringify(s.def)) init[s.label] = Object.assign({type:'spring'}, V[s.k]); });
+    pn.springs.forEach(s=>{ if(JSON.stringify(V[s.k])!==JSON.stringify(s.def)) init[s.label] = Object.assign({type:V[s.k]&&V[s.k].ease?'easing':'spring'}, V[s.k]); });
     if(Object.keys(init).length){ try{ dkKit.setValues(init); }catch(e){} }
     if(window.__mockAfterPanel) setTimeout(window.__mockAfterPanel, 0);
     dkKit.subscribe(vals=>{
@@ -11790,6 +11792,14 @@ Apply these values as the new defaults in the ${hookName} call.`;
       clearTimeout(dkTimer); dkTimer = setTimeout(()=>{ if(model){ tNow = 0; play(); } },90);   // every change replays the animation
     });
   }
+
+  function bezier(x1,y1,x2,y2){ const A=(a,b)=>1-3*b+3*a, B=(a,b)=>3*b-6*a, C=a=>3*a, f=(t,a,b)=>((A(a,b)*t+B(a,b))*t+C(a))*t, d=(t,a,b)=>3*A(a,b)*t*t+2*B(a,b)*t+C(a);
+    return x=>{ if(x<=0) return 0; if(x>=1) return 1; let t = x; for(let i=0;i<8;i++){ const e = f(t,x1,x2)-x, g = d(t,x1,x2); if(Math.abs(e)<1e-6) break; if(Math.abs(g)<1e-6) break; t -= e/g; }
+      if(t<0||t>1||Math.abs(f(t,x1,x2)-x)>1e-4){ let lo=0, hi=1; t=x; for(let i=0;i<30;i++){ const v=f(t,x1,x2); if(v<x) lo=t; else hi=t; t=(lo+hi)/2; } } return f(t,y1,y2); }; }
+  function curve(cfg, span){ cfg = cfg||{};
+    if(Array.isArray(cfg.ease) && cfg.ease.length===4){ const e = bezier(...cfg.ease); return t=>t<=0 ? 0 : t>=span ? 1 : e(t/span); }
+    const g = MotionLib.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
+    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
 
   /* ================= COPY / PASTE a panel (Hannes 01.12): the panel's copy icon also keeps its values here; ⌘V on any other
      animation or variant of this workbench pastes every value that has a match (same name and unit; curves onto curves).
@@ -11816,7 +11826,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
     const now = {}; Object.keys(prev).forEach(k=>{ now[k] = cl(V[k]); });
     /* write through the open panel (DialKit keeps its own copy of a panel's values), so the sliders and V stay in step */
     const apply = vals=>{ const byKey = {}; Object.keys(LAB).forEach(l=>{ byKey[LAB[l]] = l; }); const dk = {};
-      Object.keys(vals).forEach(k=>{ V[k] = cl(vals[k]); if(byKey[k]) dk[byKey[k]] = SPR[k] ? Object.assign({type:'spring'}, vals[k]) : vals[k]; });
+      Object.keys(vals).forEach(k=>{ V[k] = cl(vals[k]); if(byKey[k]) dk[byKey[k]] = SPR[k] ? Object.assign({type:vals[k]&&vals[k].ease?'easing':'spring'}, vals[k]) : vals[k]; });
       try{ if(dkKit && Object.keys(dk).length) dkKit.setValues(dk); }catch(e){}
       save(); onTweak(); if(model){ tNow = 0; play(); } };
     apply(now);
@@ -12385,7 +12395,7 @@ body.native #wrap,body.native .wrap{transform:none!important}
 
 </style>
 <script>
-/* Animation Workbench UI layer (animation@1.0.5). Generic: everything about dials and clips comes from the engine
+/* Animation Workbench UI layer (animation@1.0.6). Generic: everything about dials and clips comes from the engine
    (panel(...).tweaks[].role and timeline(...)); nothing here knows a dial name. */
 (function(){
   const $ = id=>document.getElementById(id);

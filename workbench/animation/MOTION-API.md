@@ -35,3 +35,6 @@ Optional hooks (only when the screen needs them):
 
 ## Native phone view (1.0.5)
 Set `"native": true` in the manifest when the screen lays out fluidly (flex, no fixed 402 × 874 positions). On a phone (`#prototype`, width ≤ 600) the stage then fills the visual viewport unscaled and `body.native` is set; the screen hides its own status bar there and pads the top with `env(safe-area-inset-top)`. Easiest way to get a fluid screen: take it from the feature workbench (see packs/br-7144/motion/ink-loader/tools/snapshot_chat.py).
+
+## Curves (1.0.6)
+A curve dial's value is either a spring `{visualDuration, bounce}` or an easing `{ease:[x1,y1,x2,y2], duration}` (DialKit's Easing tab). Never feed it to `ctx.spring` directly: use `ctx.curve(cfg, spanMs)` → `t => progress`. The phase length comes from the timing dials, so the curve's own duration only matters where an engine says so.

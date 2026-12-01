@@ -40,7 +40,8 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
   function setValues(v){ V = v || {}; Object.keys(DEF).forEach(k=>{ if(V[k]===undefined) V[k] = JSON.parse(JSON.stringify(DEF[k])); }); }   // keep the shell's object: dial changes write into it live
 
   /* spring easing: Motion's spring from 0 to 1, its visual duration stretched over `span` ms */
-  function ease(cfg, span){ const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
+  function ease(cfg, span){ if(ctx.curve) return ctx.curve(cfg, span);   // spring or easing curve (shell 1.0.6)
+    const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
     return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
 
   function cells(vr, w, h, gap, seed){

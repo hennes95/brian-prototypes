@@ -1,4 +1,4 @@
-{"shell":"animation@1.0.5","ticket":"BR-7001","title":"AI Tutor Motion Workbench",
+{"shell":"animation@1.0.6","ticket":"BR-7001","title":"AI Tutor Motion Workbench",
  "package":"out/motion-package.md","engine":"out/motion-engine.js","out":"br-7001-motion",
  "artifact":"https://claude.ai/artifact/E61jktbwanbpFAARpqKe4A",
  "phone":"https://hennes95.github.io/brian-prototypes/br-7001/motion/use-case-blocks/",
