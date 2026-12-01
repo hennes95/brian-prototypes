@@ -126,7 +126,7 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
   Object.keys(SUF).forEach(vr=>{ BASE.forEach(t=>{ DEF[t.k+SUF[vr]] = t.def; }); Object.keys(SPR).forEach(k=>{ DEF[k+SUF[vr]] = Object.assign({}, SPR_DEF[k]); }); });
   let V = JSON.parse(JSON.stringify(DEF));
   const P = (vr,k)=>V[k+SUF[vr]];
-  function setValues(v){ V = Object.assign(JSON.parse(JSON.stringify(DEF)), v||{}); }
+  function setValues(v){ V = v || {}; Object.keys(DEF).forEach(k=>{ if(V[k]===undefined) V[k] = JSON.parse(JSON.stringify(DEF[k])); }); }   // keep the shell's object: dial changes write into it live
 
   /* spring easing: Motion's spring from 0 to 1, its visual duration stretched over `span` ms */
   function ease(cfg, span){ const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
