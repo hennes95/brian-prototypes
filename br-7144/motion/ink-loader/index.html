@@ -250,7 +250,7 @@ async function exportPkg(){
   const F = "````";
   const md = `# ${PKG.title}\n\n<!-- motion:rules -->\n${RULES}\n\n${F}json motion:manifest\n${JSON.stringify(man,null,1)}\n${F}\n\n${F}js motion:engine\n${engineSrc}\n${F}\n\n${F}dart motion:screen-dart\n${DART}\n${F}\n\n${F}tsx motion:screen-react\n${REACT}\n${F}\n`;
   const blob = new Blob([md],{type:"text/markdown"}), name = "br-7144-ink-loader.motion-package.md";
-  try{ if(window.claude && claude.use){ const dl = await claude.use("downloads"); if(dl){ await dl.save(blob, name); $("eMsg").textContent = "Saved."; return; } } }catch(e){}
+  try{ if(window.claude && claude.use){ const dl = await claude.use("downloads"); if(dl){ await dl.save({filename:name, data:blob}); $("eMsg").textContent = "Saved."; return; } } }catch(e){}
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); $("eMsg").textContent = "Downloaded.";
 }
 $("bExport").onclick = ()=>$("dExp").showModal(); $("eMd").onclick = exportPkg;
