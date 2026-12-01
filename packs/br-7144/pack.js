@@ -276,7 +276,7 @@ const TABS=`<div class="p-tabs"><svg class="tline" viewBox="0 0 402 12" preserve
 let THREAD=[], WAITING=false;   // what the student adds in the prototype (kept across screens; "new chat" resets)
 function phoneHTML(st,live={},interactive=true){
   if(!VARIANTS.some(v=>v.id===ui.variant)&&!(VARIANTS_ARCHIVED.some(v=>v.id===ui.variant)&&ui._showArchived)) ui.variant="v4-portrait";
-  KIND=st?st.kind:"layout"; spkDone=false; wlDone=false;
+  KIND=st?kindOf(st):"layout"; spkDone=false; wlDone=false;
   const dark=isDarkCtx(ui.context), tab=!dark;
   const items=interactive&&(THREAD.length||WAITING)?CHAT.filter(m=>m.t!=="brian"):CHAT;   // the scripted "Brian is generating" only ends the scripted chat
   const extra=interactive?THREAD.map(m=>itemHTML(m,dark)).join("")+(WAITING?brianHTML(""):""):"";
@@ -299,7 +299,9 @@ function renderStage(){
   const W=document.getElementById("pwrap"); const st=curState(); if(!st){ W.innerHTML=""; return; }
   const proto=document.body.classList.contains("proto");
   W.innerHTML=`<svg class="lines" id="lines"></svg>${phoneHTML(st,ui.live,true)}`;
-  markShortMsgs(); fit(); wireChat(st.kind,proto);
+  markShortMsgs(); fit(); wireChat(kindOf(st),proto);
+  /* viewer screens: show the viewer on an example (canvas: the doc + canvas message, on the canvas; files: the stack of several files) */
+  const vk=kindOf(st); if(!proto&&/^viewer-/.test(vk)){ const as=$(vk==="viewer-canvas"?"#pwrap .as-two":"#pwrap .as-more")||$("#pwrap .as-image"); if(as) openViewer(as,vk==="viewer-canvas"?as.querySelectorAll(".col")[1]:null); }
   if(typeof MOTION!=="undefined") MOTION.attach($("#pwrap .phone"),st.id);   /* transitions out of this state (shell 1.1.13) */
   placeBadges(); renderMinimap(); setTimeout(()=>{ try{ placeAgtDots(); updTpBadges(); }catch(e){} },30);
 }
@@ -383,7 +385,10 @@ function addPhoto(){ /* stands in for the upload flow (BR-7147): image loading (
     clearInterval(iv); m.asset.loading=false; WAITING=true; renderStage(); syncSel("loading");
     setTimeout(()=>{ WAITING=false; THREAD.push({t:"t",p:["Got it. That line looks right: it crosses the y-axis at 3."]}); renderStage(); },1500); },550);
 }
-function syncSel(kind){ if(document.body.classList.contains("proto")) return; const x=flat().find(y=>y.s.kind===kind); if(x&&x.s.id!==ui.sel.state){ ui.sel={kind:"state",mode:x.m.id,state:x.s.id}; renderHeader(); markActive(); renderLeft(); } }
+/* screens Hannes added in the workbench come in as kind "custom": connect them to the prototype here (by state id) */
+const KIND_OF={"s-1p9e5":"viewer-files","s-jvch7":"viewer-canvas"};
+const kindOf=s=>(s&&KIND_OF[s.id])||(s&&s.kind);
+function syncSel(kind){ if(document.body.classList.contains("proto")) return; const x=flat().find(y=>kindOf(y.s)===kind); if(x&&x.s.id!==ui.sel.state){ ui.sel={kind:"state",mode:x.m.id,state:x.s.id}; renderHeader(); markActive(); renderLeft(); } }
 const pw=document.getElementById("pwrap");
 pw.addEventListener("click",e=>{
   if(e.target.closest(".badge")){ const id=e.target.closest(".badge").dataset.el; const it=document.querySelector(`#pwrap [data-el="${id}"]`); it&&it.scrollIntoView({block:"center",behavior:"smooth"}); return; }
@@ -394,7 +399,7 @@ pw.addEventListener("click",e=>{
   if(a){ const k=a.dataset.act; if(k==="send"){ e.preventDefault(); send(); } else if(k==="plus") addPhoto(); else if(k==="newchat"){ THREAD=[]; WAITING=false; renderStage(); } return; }
   /* workbench: clicking a component jumps to its spec section */
   if(document.body.classList.contains("proto")) return;
-  const g=e.target.closest("[data-g]"); if(!g||!g.dataset.g) return; const k=g.dataset.g.split(" ")[0]; const x=flat().find(y=>y.s.kind===k); if(x&&x.s.id!==ui.sel.state) go(x.s.id);
+  const g=e.target.closest("[data-g]"); if(!g||!g.dataset.g) return; const k=g.dataset.g.split(" ")[0]; const x=flat().find(y=>kindOf(y.s)===k); if(x&&x.s.id!==ui.sel.state) go(x.s.id);
 });
 pw.addEventListener("input",e=>{ const r=e.target.closest(".ia input[type=range]"); if(!r) return; IA_M=+r.value; const c=r.closest(".ia");
   c.querySelector(".ia-ln").setAttribute("d",iaLine(IA_M)); c.querySelector(".ia-v").textContent=IA_M; c.querySelector(".ia-eq").textContent=(IA_M===0?"":IA_M+"x + ")+"3"; });
@@ -413,7 +418,9 @@ function viewerFiles(as,tapped){
   const k=as.classList.contains("as-doc")?"doc":as.classList.contains("as-drawing")?"drawing":"image"; return {files:[VW_SRC[k]],start:0};
 }
 let VW=null;
-function openViewer(as,tapped){ const {files,start}=viewerFiles(as,tapped); VW={files,i:start,eng:false,zoom:false}; drawViewer(); }
+function openViewer(as,tapped){ const {files,start}=viewerFiles(as,tapped); VW={files,i:start,eng:false,zoom:false}; drawViewer(); vwSync(); }
+/* the spec follows the viewer: canvas → "Canvas", any other file → "Documents & Images" (Viewing attachments) */
+function vwSync(){ if(!VW||document.body.classList.contains("proto")) return; const before=ui.sel.state; syncSel(VW.files[VW.i].kind==="drawing"?"viewer-canvas":"viewer-files"); if(ui.sel.state!==before) try{ scrollToSel(); }catch(e){} }
 function closeViewer(){ const v=$("#pwrap .vw"); if(!v) return; v.classList.add("out"); setTimeout(()=>{ v.remove(); VW=null; },220); }
 function vwPage(f){ return `<div class="vw-page"><img src="assets/${PORTRAIT()?"document-portrait":"document"}.png" alt=""><div class="vw-lines"><i style="width:92%"></i><i style="width:85%"></i><i style="width:96%"></i><i style="width:60%"></i><i style="width:88%"></i><i style="width:74%"></i></div><div class="vw-lines"><i style="width:90%"></i><i style="width:80%"></i><i style="width:52%"></i></div></div>`; }
 function drawViewer(dir){
@@ -432,7 +439,7 @@ const VI={l:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke=
   r:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>`,
   x:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>`};
 function vwSet(eng){ if(!VW||VW.eng===eng) return; VW.eng=eng; const v=$("#pwrap .vw"); v&&v.classList.toggle("eng",eng); }
-function vwGo(d){ if(!VW) return; const k=VW.i+d; if(k<0||k>=VW.files.length) return; VW.i=k; VW.zoom=false; VW.eng=false; drawViewer(d>0?"r":"l"); }
+function vwGo(d){ if(!VW) return; const k=VW.i+d; if(k<0||k>=VW.files.length) return; VW.i=k; VW.zoom=false; VW.eng=false; drawViewer(d>0?"r":"l"); vwSync(); }
 function wireViewer(v){
   let sx=0,sy=0,st=0,fromHd=false,drag=false,moved=false,lastTap=0,lastTop=0;
   v.addEventListener("click",e=>{ const b=e.target.closest("[data-vw]"); if(!b) return; e.stopPropagation(); const k=b.dataset.vw; if(k==="close") closeViewer(); else vwGo(k==="next"?1:-1); });
