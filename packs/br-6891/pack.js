@@ -81,7 +81,7 @@ const hidTip = (cls, el) => `<div class="htip ${cls||""}" role="tooltip"${el?' d
   <table class="htip-tbl"><thead><tr><th></th><th>Students can see</th><th>Brian can use</th></tr></thead><tbody>
     <tr><th>Visible</th><td>${YES}</td><td>${YES}</td></tr><tr><th>Hidden</th><td>${NO}</td><td>${YES}</td></tr><tr><th>Excluded</th><td>${NO}</td><td>${NO}</td></tr></tbody></table></div>`;
 /* info icon in the dropdown: one image each (Hannes 27.11.) */
-const OPT_TXT = { v:"Students see the source and can open it.", h:"Students get the answer, but no source.", x:"Neither students nor Brian can access this material.", qx:"Students cannot access this file" };
+const OPT_TXT = { v:"Students see the source and can open it.", h:"Students get the answer, but no source or direct citation.", x:"Neither students nor Brian can access this material.", qx:"Students cannot access this file" };
 const optTip = (k) => k === "x" || k === "qx" ? `<div class="htip otip" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p></div>` : `<div class="htip otip ${k==="h"?"two":""}" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p>
   <div class="htip-prev">${k==="h"?`<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p><span>Workbook Maths 8 Solutions, p. 3</span>${SPK}</div>`:""}<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p>${k!=="h"?"<span>Workbook Maths 8 Solutions, p. 3</span>":""}${SPK}</div></div></div>`;
 /* Hidden: two images, with source (Visible) next to without (Hidden), like the V1 tooltip (Hannes 27.11.) */
@@ -113,10 +113,12 @@ function showHidTip(eye){
   const a = app.getBoundingClientRect(), r = eye.getBoundingClientRect(), k = a.width / app.offsetWidth || 1;
   const W = tip.classList.contains("two") ? 357 : tip.classList.contains("otip") ? 178 : 374;
   if (eye.dataset.tipk && eye.closest(".am")){ const m = eye.closest(".am").getBoundingClientRect(); const right = (m.right - a.left)/k + 8; tip.style.left = (right + W + 8 <= app.offsetWidth ? right : (m.left - a.left)/k - W - 8) + "px"; tip.style.top = ((r.top - a.top)/k - 12) + "px"; tip.classList.add("on"); return; }
-  const x = (r.right - a.left) / k, y = (r.bottom - a.top) / k;
-  tip.style.left = Math.max(8, Math.min(x + 12 - W, app.offsetWidth - W - 8)) + "px";
-  const below = y + 8, h = tip.offsetHeight || 125;
-  tip.style.top = (below + h > app.offsetHeight - 8 ? (r.top - a.top) / k - h - 8 : below) + "px";
+  tip.style.visibility = "hidden"; tip.classList.add("on");
+  const cx = ((r.left + r.right) / 2 - a.left) / k, h = tip.offsetHeight || 125;
+  tip.style.left = Math.max(8, Math.min(cx + 16 - W, app.offsetWidth - W - 8)) + "px";
+  const above = (r.top - a.top) / k - h - 6;
+  tip.style.top = (above >= 8 ? above : (r.bottom - a.top) / k + 6) + "px";
+  tip.style.visibility = "";
   tip.classList.add("on");
 }
 function hideHidTip(eye){ const app = eye && eye.closest(".t-app"); if (app) app.querySelectorAll(":scope > .htip.float").forEach(t => t.remove()); }
@@ -381,7 +383,7 @@ const MODES = [
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
   modes: MODES.map(m => ({ id:m.id, name:m.name, status:"open", figma:m.figma, states:m.states.map(([id,name]) => ({ id, name, kind:id, doc:STATE_DOCS[id]||"", links:{} })) })) };
-const VARIANTS = [ { id:"v2", name:"Hover only" }, { id:"nuc", name:"Hover only · Nucleo sidebar" } ];   /* "Toggle always" (v1) removed, Hannes 01.12. */
+const VARIANTS = [ { id:"v2", name:"Hover only" } ];   /* Nucleo sidebar chosen 01.12. (now always on) */   /* "Toggle always" (v1) removed, Hannes 01.12. */
 const CONTEXTS = [
   { id:"cms", name:"Course Materials", ctx:"cms", figma:FIG("10491-24801") },
   { id:"kb", name:"AI Dialogue · Knowledge Base", ctx:"kb", figma:FIG("10442-5055") },
@@ -421,7 +423,7 @@ function seed(kind){ const m = preset(kind, { hidden:KEEP.hidden, added:KEEP.add
 function ensureModel(){ if (!ui.live || !ui.live._m){ const st = curState(); ui.live = seed(st ? st.kind : "cm-rest"); } return ui.live; }
 function screen(stateId, variant, m){
     const mode = stateId.split("-")[0];
-    NUCSIDE = variant === "nuc"; if (variant !== "v2" && variant !== "nuc") variant = "v2";
+    NUCSIDE = true; variant = "v2";
     if (mode === "cm") return teacherShell(courseMaterials("v2", m));
     if (mode === "kb") return teacherShell(dialogueContent(), kbDialog(m), "Content");
     if (mode === "qz") return teacherShell(quizPage(m), "", "Content", "Maths Grade 7");
