@@ -194,7 +194,7 @@ const ink=lv=>`<span class="ink ${typeof lv==="number"?"d"+lv:"inf"}" role="img"
 /* page count tag: Nucleo/FileText (outline, Brian DS) + number, instead of the word "pages" (Hannes 01.12) */
 const PG_IC=`<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.11 6H6.89M5.11 8.67H10.89M5.11 11.33H10.89"/><path d="M2.44 12.67V3.33c0-.98.8-1.78 1.78-1.78h4.97c.24 0 .46.1.63.26l3.48 3.48c.17.17.26.39.26.63v6.75c0 .98-.8 1.78-1.78 1.78H4.22c-.98 0-1.78-.8-1.78-1.78z"/><path d="M13.48 5.56h-3.04a.89.89 0 0 1-.89-.89V1.64"/></svg>`;
 function thumb(k,loading,cls=""){
-  if(k==="file") return `<span class="th th-doc th-file ${cls}">${docSVGp(false,84,84,true)}</span>`;
+  if(k==="file") return `<span class="th th-doc th-file">${docSVGp(false,84,84,true)}<span class="fx">${esc(cls)}</span></span>`;  /* cls = file type label */
   const ld=loading!==false&&loading!=null;
   if(k==="image") return `<span class="th th-img ${cls} ${ld?"ld":""}"><span class="ph">${ld?ink(loading):`<img src="assets/${PORTRAIT()?"photo-portrait":"photo"}.png" alt="Photo">`}</span></span>`;
   if(k==="drawing") return `<span class="th th-draw ${cls} ${ld?"ld":""}">${ld?ink(loading):`<img src="assets/drawing.png" alt="Canvas">`}</span>`;
@@ -206,7 +206,7 @@ function assetHTML(a,g){
   const at=el(id,label,g);
   if(a.k==="two") return `<div class="as as-two" ${at}><div class="col">${thumb("doc",a.loading)}<span class="cap">${a.loading?LOADCAP.doc:CAP.doc}</span></div><div class="col">${thumb("drawing",a.loading)}<span class="cap">${a.loading?LOADCAP.drawing:CAP.drawing}</span></div></div>`;
   if(a.k==="more"){ const n=a.n||4; return `<div class="as as-more" ${at}><div class="stack">${thumb("doc",a.loading,"st")}${thumb("drawing",a.loading,"st")}${thumb("doc",a.loading,"st")}${thumb("image",a.loading,"st last")}${n>4?`<span class="more-n">+${n-4}</span>`:""}</div><span class="cap">${n} attachments</span></div>`; }
-  if(a.k==="file") return `<div class="as as-file" ${at}>${thumb("file")}<span class="cap">${esc(a.name)}</span></div>`;  /* other file type without a preview: small square page like the BR-7147 miniatures, name below (Hannes 01.12) */
+  if(a.k==="file") return `<div class="as as-file" ${at}>${thumb("file",null,(a.name.split(".").pop()||"").toUpperCase())}<span class="cap">${esc(a.name)}</span></div>`;  /* other file type without a preview: small square page like the BR-7147 miniatures, name below (Hannes 01.12) */
   return `<div class="as as-${a.k}" ${at}>${thumb(a.k,a.loading)}<span class="cap">${a.loading?LOADCAP[a.k]:CAP[a.k]}</span></div>`;
 }
 function citeHTML(c,g){
