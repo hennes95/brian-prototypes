@@ -14,7 +14,7 @@ The ink-dot loader fills an attachment preview while the file uploads. The motio
 <!-- /motion:rules -->
 
 ````json motion:manifest
-{"format": "motion-package/1", "id": "br-7144-ink-loader", "title": "BR-7144 · Ink-dot loader", "screen": "AI Tutor chat, student message with attachments", "valuesRevision": 1, "artboard": {"w": 402, "h": 874, "statusBar": 40}, "native": true, "fonts": "Nunito Sans 500 / 700 (Google Fonts); Inter 600 for the status-bar time", "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700&display=swap"], "variants": [{"id": "A", "name": "V1", "about": "Scatter: dots appear at random"}, {"id": "B", "name": "V2", "about": "Seep: ink soaks up the paper from the bottom"}, {"id": "C", "name": "V3", "about": "Grid: the feature workbench loader; the whole grid gets denser, smooth or stepped"}], "defaultVariant": "A", "defaultAnimation": "known", "animations": [{"id": "known", "name": "Progress known", "trigger": "message sent, upload progress reported"}, {"id": "unknown", "name": "Progress unknown", "trigger": "message sent, no progress reported"}], "interactionDefaults": {"pressMs": 150, "note": "one press / tap length for every UI interaction that starts an animation (the loader has none of its own)"}, "keyframeFormat": "frames[] = {t, density 0..1, dots 0..1 (dot layer opacity), file 0..1 (real file opacity)}; dots per surface follow from cells(variant, w, h, dotGap, seed)", "values": {"durKnown1": 2400, "snapKnown1": 220, "durUnknown1": 4800, "pulseMs1": 1600, "dMin1": 15, "dMax1": 85, "snapUnknown1": 220, "dotGap1": 4, "dotR1": 0.9, "steps1": 0, "gap1": 4, "rFrom1": 0.35, "rTo1": 1.5, "fillSpring1": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring1": {"visualDuration": 0.4, "bounce": 0}, "durKnown2": 2400, "snapKnown2": 220, "durUnknown2": 4800, "pulseMs2": 1600, "dMin2": 15, "dMax2": 85, "snapUnknown2": 220, "dotGap2": 4, "dotR2": 0.9, "steps2": 0, "gap2": 4, "rFrom2": 0.35, "rTo2": 1.5, "fillSpring2": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring2": {"visualDuration": 0.4, "bounce": 0}, "durKnown3": 2400, "snapKnown3": 220, "durUnknown3": 4800, "pulseMs3": 4800, "dMin3": 0, "dMax3": 100, "snapUnknown3": 220, "dotGap3": 4, "dotR3": 0.9, "steps3": 0, "gap3": 4, "rFrom3": 0.35, "rTo3": 1.5, "fillSpring3": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring3": {"visualDuration": 0.4, "bounce": 0}}, "vectors": {"A": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 282}, "B": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 315}, "C": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.104, 1, 0], [0.396, 1, 0], [0.703, 1, 0], [0.894, 1, 0], [0.972, 1, 0], [0.513, 1, 0], [0.022, 1, 0]]}, "cells": [[4, 0.47], [4, 0.81], [4, 1.15], [4, 1.5]]}}}
+{"format": "motion-package/1", "id": "br-7144-ink-loader", "title": "BR-7144 · Ink-dot loader", "screen": "AI Tutor chat, student message with attachments", "valuesRevision": 1, "artboard": {"w": 402, "h": 874, "statusBar": 40}, "native": true, "fonts": "Nunito Sans 500 / 700 (Google Fonts); Inter 600 for the status-bar time", "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700&display=swap"], "variants": [{"id": "A", "name": "V1", "about": "Scatter: dots appear at random"}, {"id": "B", "name": "V2", "about": "Seep: ink soaks up the paper from the bottom"}, {"id": "C", "name": "V3", "about": "Grid: the feature workbench loader; the whole grid gets denser, smooth or stepped"}], "defaultVariant": "A", "defaultAnimation": "known", "animations": [{"id": "known", "name": "Progress known", "trigger": "message sent, upload progress reported"}, {"id": "unknown", "name": "Progress unknown", "trigger": "message sent, no progress reported"}], "interactionDefaults": {"pressMs": 150, "note": "one press / tap length for every UI interaction that starts an animation (the loader has none of its own)"}, "keyframeFormat": "frames[] = {t, density 0..1, dots 0..1 (dot layer opacity), file 0..1 (real file opacity)}; dots per surface follow from cells(variant, w, h, dotGap, seed)", "values": {"durKnown1": 2400, "snapKnown1": 220, "durUnknown1": 4800, "pulseMs1": 1600, "dMin1": 15, "dMax1": 85, "snapUnknown1": 220, "dotGap1": 4, "dotR1": 0.9, "steps1": 0, "gap1": 4, "rFrom1": 0.35, "rTo1": 1.5, "fillSpring1": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring1": {"visualDuration": 0.4, "bounce": 0}, "durKnown2": 2400, "snapKnown2": 220, "durUnknown2": 4800, "pulseMs2": 1600, "dMin2": 15, "dMax2": 85, "snapUnknown2": 220, "dotGap2": 4, "dotR2": 0.9, "steps2": 0, "gap2": 4, "rFrom2": 0.35, "rTo2": 1.5, "fillSpring2": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring2": {"visualDuration": 0.4, "bounce": 0}, "durKnown3": 2400, "snapKnown3": 220, "durUnknown3": 4800, "pulseMs3": 4800, "dMin3": 0, "dMax3": 100, "snapUnknown3": 220, "dotGap3": 4, "dotR3": 0.9, "steps3": 0, "gap3": 4, "rFrom3": 0.35, "rTo3": 1.5, "fillSpring3": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring3": {"visualDuration": 0.4, "bounce": 0}}, "vectors": {"A": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 257}, "B": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 290}, "C": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.104, 1, 0], [0.396, 1, 0], [0.703, 1, 0], [0.894, 1, 0], [0.972, 1, 0], [0.513, 1, 0], [0.022, 1, 0]]}, "cells": [[4, 0.47], [4, 0.81], [4, 1.15], [4, 1.5]]}}}
 ````
 ````html motion:screen-html
 <!-- GENERATED by tools/feature_screen.py from the BR-7144 feature workbench. -->
@@ -213,10 +213,15 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
     const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
     return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
 
-  function cells(vr, w, h, gap, seed){
-    const rnd = mulberry32(seed||1), out = [], ox = (w%gap)/2 + gap/2, oy = (h%gap)/2 + gap/2;
-    for(let y=oy; y<h; y+=gap) for(let x=ox; x<w; x+=gap){ const r = rnd();
-      out.push({x, y, u: vr==='B' ? clamp(.78*(1 - y/h) + .22*r, 0, .999) : r}); }   // V2 Seep: bottom rows first
+  /* evenly spaced points centred in the paper: the same margin (one gap from edge to dot centre) on all four sides; the spacing per
+     axis is stretched by a fraction of a pixel so both margins come out equal (Hannes 01.12). box = the paper inside the surface. */
+  function lattice(box, gap){ const ax = (x0, len)=>{ const m = Math.min(gap, len/2), n = Math.max(1, Math.round((len - 2*m)/gap) + 1), st = n>1 ? (len - 2*m)/(n-1) : 0;
+      return Array.from({length:n}, (_, i)=>n>1 ? x0 + m + i*st : x0 + len/2); };
+    return {xs: ax(box.x, box.w), ys: ax(box.y, box.h)}; }
+  function cells(vr, w, h, gap, seed, box){ box = box || {x:0, y:0, w, h};
+    const rnd = mulberry32(seed||1), out = [], L = lattice(box, gap);
+    for(const y of L.ys) for(const x of L.xs){ const r = rnd();
+      out.push({x, y, u: vr==='B' ? clamp(.78*(1 - (y-box.y)/box.h) + .22*r, 0, .999) : r}); }   // V2 Seep: bottom rows first
     return out; }
 
   /* V3 grid at a level 0..1 (0 = empty surface): steps quantise the level */
@@ -264,11 +269,16 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
     const surfs = [...phone.querySelectorAll('[data-ink]')].map(a=>{ const sf = a.querySelector('[data-ink-surf]'), cv = sf.querySelector('canvas'), files = [...a.querySelectorAll('[data-ink-file]')];
       return {a, sf, cv, img:{style:{set opacity(v){ files.forEach(f=>{ f.style.opacity = v; }); }}}, ctx:cv.getContext('2d'), w:0, h:0, cache:{}}; });
     const dpr = 3;
-    function size(o){ const w = o.sf.offsetWidth, h = o.sf.offsetHeight; if(w!==o.w || h!==o.h){ o.w = w; o.h = h; o.cv.width = Math.round(w*dpr); o.cv.height = Math.round(h*dpr); o.ctx.setTransform(dpr,0,0,dpr,0,0); o.cache = {}; } }
+    /* the paper = bounding box of the surface's clip-path (the feature's ink area cuts off the page shadow); no clip = the whole surface */
+    function paper(o){ const cp = getComputedStyle(o.sf).clipPath || '', m = /polygon\(([^)]*)\)/.exec(cp); if(!m) return {x:0, y:0, w:o.w, h:o.h};
+      const v = (t, L)=>/%$/.test(t) ? parseFloat(t)/100*L : parseFloat(t)||0, xs = [], ys = [];
+      m[1].split(',').forEach(pt=>{ const q = pt.trim().split(/\s+/); xs.push(v(q[0], o.w)); ys.push(v(q[1], o.h)); });
+      const x0 = Math.min(...xs), y0 = Math.min(...ys); return {x:x0, y:y0, w:Math.max(...xs)-x0, h:Math.max(...ys)-y0}; }
+    function size(o){ const w = o.sf.offsetWidth, h = o.sf.offsetHeight; if(w!==o.w || h!==o.h){ o.w = w; o.h = h; o.cv.width = Math.round(w*dpr); o.cv.height = Math.round(h*dpr); o.ctx.setTransform(dpr,0,0,dpr,0,0); o.cache = {}; o.box = paper(o); } }
     function paint(o, vr, seed, fr){
       if(vr==='C') return paintGrid(o, fr);
       size(o); const gap = P(vr,'dotGap'), r = P(vr,'dotR'), key = vr+'|'+gap+'|'+seed;
-      const cs = o.cache[key] || (o.cache = {}, o.cache[key] = cells(vr, o.w, o.h, gap, seed));
+      const cs = o.cache[key] || (o.cache = {}, o.cache[key] = cells(vr, o.w, o.h, gap, seed, o.box));
       const c = o.ctx; c.clearRect(0,0,o.w,o.h); o.img.style.opacity = fr.file;
       if(fr.dots<=0) return;
       c.globalAlpha = fr.dots; c.fillStyle = '#fff'; c.fillRect(0,0,o.w,o.h); c.fillStyle = '#3a3a3a';
@@ -281,8 +291,8 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
       if(fr.dots<=0) return; const g = grid(fr.density);
       c.globalAlpha = fr.dots; c.fillStyle = '#fff'; c.fillRect(0,0,o.w,o.h);
       c.fillStyle = '#3a3a3a';
-      const ox = (o.w % g.gap)/2 + g.gap/2, oy = (o.h % g.gap)/2 + g.gap/2;
-      for(let y=oy; y<o.h; y+=g.gap) for(let x=ox; x<o.w; x+=g.gap){ c.beginPath(); c.arc(x, y, g.r, 0, 6.2832); c.fill(); }
+      const L = lattice(o.box, g.gap);
+      for(const y of L.ys) for(const x of L.xs){ c.beginPath(); c.arc(x, y, g.r, 0, 6.2832); c.fill(); }
       c.globalAlpha = 1; }
     /* like the feature workbench: the chat sits scrolled to the newest message */
     const ch = phone.querySelector('.p-chat'), toEnd = ()=>{ if(ch) ch.scrollTop = ch.scrollHeight; };
