@@ -110,7 +110,7 @@ function showHidTip(eye){
   const app = eye.closest(".t-app"); if (!app) return;
   app.querySelectorAll(":scope > .htip.float").forEach(t => t.remove());
   const tk = eye.dataset.tipk; const w = document.createElement("div"); w.innerHTML = tk ? optTip(tk) : hidTip(); const tip = w.firstElementChild; tip.classList.add("float"); app.appendChild(tip);
-  const a = app.getBoundingClientRect(), r = eye.getBoundingClientRect(), k = a.width / app.offsetWidth || 1;
+  const a = app.getBoundingClientRect(), r = (eye.querySelector("svg") || eye).getBoundingClientRect(), k = a.width / app.offsetWidth || 1;   /* measure the icon, not its (row-high) hover area */
   const W = tip.classList.contains("two") ? 357 : tip.classList.contains("otip") ? 178 : 374;
   if (eye.dataset.tipk && eye.closest(".am")){ const m = eye.closest(".am").getBoundingClientRect(); const right = (m.right - a.left)/k + 8; tip.style.left = (right + W + 8 <= app.offsetWidth ? right : (m.left - a.left)/k - W - 8) + "px"; tip.style.top = ((r.top - a.top)/k - 12) + "px"; tip.classList.add("on"); return; }
   tip.style.visibility = "hidden"; tip.classList.add("on");
