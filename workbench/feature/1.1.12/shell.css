@@ -325,8 +325,8 @@ span.ai.thcur{background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 3
 .dsec[data-sec="questions"] .ed>ul>li[data-done],.dsec[data-sec="questions"] .ed>.imp>ul>li[data-done]{color:var(--muted)}
 
 /* 1.1.12 animations per section: shown on hover of the section title, like Delete mode */
-.mode-h .manim,.mode-h .manim-add{visibility:hidden}
-.mode-h:hover .manim,.mode-h:hover .manim-add{visibility:visible}
+.mode-h .manim-add{visibility:hidden}
+.mode-h:hover .manim-add{visibility:visible}   /* linked workbenches always show, like Figma (Hannes 01.12) */
 .mode-h .manim-add{margin-left:auto}.mode-h .manim-add + .mx{margin-left:12px}
 .mode-h .mreq{margin-left:auto;border:0;background:#fff9db;color:#8a7400;border-radius:6px;padding:2px 8px;font:600 11px var(--ui);cursor:pointer;text-transform:none;letter-spacing:0}
 .mode-h .mreq + .mx{margin-left:12px}
