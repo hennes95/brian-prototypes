@@ -6,5 +6,5 @@ The ink-dot loader fills an attachment preview while the file uploads. The motio
 - A dot shows with opacity clamp((density − threshold) / 0.04, 0, 1). V1 Scatter: thresholds random. V2 Seep: thresholds rise from the bottom (78 % position, 22 % random), so ink soaks up the paper.
 - Dots are ink (#3a3a3a) on white paper, in light and dark chats (the paper stays white).
 - Interruptible: if the file arrives early, start the crossfade from the current frame; never jump the density.
-- Reduced motion: no dot animation; a static half-dense surface, then the crossfade.
-- Test vectors (manifest.vectors): [density, dot layer opacity, file opacity] at T ms (seed 1) per animation, plus the number of dots below density 0.5 on a 100 × 100 surface (seed 7). An implementation matches within 0.01.
+- V3 Grid (from the feature workbench loader): the level (= density) sets the spacing and size of the whole dot grid, from sparse small dots to dense bigger ones. Steps 0 = it grows and shrinks smoothly; Steps 4 = the original stepped dithering (four levels, switching hard).
+- Test vectors (manifest.vectors): [density, dot layer opacity, file opacity] at T ms (seed 1) per animation, plus the number of dots below density 0.5 on a 100 × 100 surface (seed 7; V3: [spacing, radius] at density 0.1 / 0.4 / 0.7 / 1). An implementation matches within 0.01.
