@@ -42,7 +42,7 @@ head = (f'<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type
         '<style>.cbtn,#agt-root{display:none!important}</style>'
         '<script>if(location.hash!=="#prototype"&&location.hash!=="#tutorial")history.replaceState(null,"",location.pathname+location.search+"#prototype");</script>')
 html = html.replace("</title>", "</title>" + head, 1)
-for name in ("shell.css", "pack.css", "pack.js", "shell.js"):
+for name in ("shell.css", "pack.css", "lib.js", "pack.js", "shell.js"):
     html = html.replace(f'"{name}"', f'"{name}?v={v}"')
 html = re.sub(r"<script>\s*/\* Agentation.*?</script>", "", html, flags=re.S)  # no comment toolbar on the phone
 html = html.replace("</body>", f'<script src="../../_shared/a2hs.js?v={v}" defer></script>\n<script src="../../_shared/phonesw.js?v={v}" defer></script>\n</body>')

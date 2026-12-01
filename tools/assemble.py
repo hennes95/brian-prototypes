@@ -41,4 +41,9 @@ if ds:
     ds_imports = [l for l in css.splitlines() if l.startswith("@import")]
     ds_rest = "\n".join(l for l in css.splitlines() if not l.startswith("@import"))
     pc.write_text("\n".join(ds_imports + imports) + "\n" + ds_rest + "\n" + rest)
+pj = (pack / "pack.js").read_text() if (pack / "pack.js").exists() else ""
+import re as _re
+_m = _re.search(r'protoUrl:\s*"([^"]*)"', pj)
+if not _m or "github.io" not in _m.group(1):
+    print(f"WARNING: PACK.protoUrl is not a hosted prototype ({_m.group(1) if _m else 'missing'}). Run tools/phone_build.py {ticket} and point protoUrl at its GitHub Pages URL.")
 print(f"{ticket}: shell {cfg['shell']} + pack{' + ' + ', '.join(ds) if ds else ''} -> {out.relative_to(root)}")

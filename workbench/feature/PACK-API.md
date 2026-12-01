@@ -34,6 +34,9 @@ It still names the stage after the phone (`phoneHTML`). Desktop support will cha
 The pack also wires its own prototype behaviour (clicks, typing) on `#pwrap`.
 
 ## The shell provides (the pack may use)
+From `lib.js` (1.1.11+, loaded before `pack.js`): `NI(name, size)` Nucleo icons, `textPack(selector)` / `data-pack` text packing, `packText(el)`.
+`PACK.protoUrl`: the hosted prototype (GitHub Pages phone build). Empty or pointing at the artifact → "Open prototype" opens `#prototype` of the page itself (1.1.11+).
+
 State and helpers: `S`, `ui`, `save()`, `render()`, `$`, `esc`, `uid`, `unwrap`, `flat()`, `find(id)`, `mode(id)`, `curMode()`, `curState()`, `elNum(id)`, `allRefs()`, `covOf(state)`, `findImage(response)`.
 UI updates: `renderLeft()`, `renderHeader()`, `renderMinimap()`, `markActive()`, `scrollToSel()`, `placeAiCtl()`, `placeAgtDots()`, `updTpBadges()`.
 

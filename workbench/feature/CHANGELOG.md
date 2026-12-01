@@ -1,5 +1,11 @@
 # Feature workbench shell: changelog
 
+## 1.1.11 (01.12.26)
+- "Open prototype" always opens the prototype view (Hannes 01.12.): when the pack has no hosted prototype, or `PACK.protoUrl` points at the workbench artifact itself, the button opens this page in prototype mode (`#prototype`) in a new tab instead of the workbench. Packs should still set `protoUrl` to their GitHub Pages phone build (`tools/phone_build.py`); BR-6891 now has one (`br-6891/flow/`). Gaps & Issues: "Open prototype opens the workbench, not the prototype".
+- New `lib.js`, loaded before `pack.js`, so packs can use it at load time:
+  - `NI(name, size)`: Nucleo outline icons exported from the Brian Design System (eye, hidden, prohibit, caretDown, caretUp, check, info, close, plus, dashboard, book, users, help, globe, menuCollapse, menuExpand). Packs use these instead of hand-drawn SVGs; a missing icon is added with the add-icon skill, then here. Gaps & Issues: "Shell icon set is hand-drawn instead of Nucleo".
+  - Text packing for every pack: multi-line text matching `TEXT_PACK` takes the minimum width that keeps its line count. Mark elements with `data-pack` or register selectors with `textPack(".tooltip p, .menu-desc")`. Packs drop their own `shrinkWrapMsg` copies at their next upgrade. Gaps & Issues: "Text packing (shrinkWrap) as a shell / design system feature".
+
 ## 1.1.10 (26.11.26)
 - Phone base styles (Hannes 26.11.): a new section in `shell.css` for styling rules inside every `.phone`, for every ticket (workbench chrome never goes there). First rule: `text-wrap: pretty`, so paragraphs never end on a lone last word. Packs no longer need their own line (BR-7147 dropped it; BR-7144 keeps its copy until its next upgrade). Gaps & Issues: "Shell: text-wrap pretty on every phone".
 - Open questions are checkboxes (Hannes 23.11.): every top-level question gets a box; a click on the box ticks it (greyed, saved with the spec as `<li data-done>`), a click on the text still edits. Also inside imported blocks. Ticket preview and handoff export write `- [x]` / `- [ ]`. Gaps & Issues: "Open questions as checkboxes in the workbench".
