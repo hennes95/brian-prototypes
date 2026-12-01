@@ -131,14 +131,16 @@ const accessCell = (f, k, variant, open) => {
   return `<div class="sa-cell ${open?"open":""}"><span class="sa-rest">${k!=="v"?hidEye("", ` data-el="cm.rest" data-label="Resting icon"`, k):""}</span>${btn}</div>`;
 };
 
+/* Sidebar collapse (Hannes 01.12.): click on the collapse icon shows only the icons and the Brian head; stays while switching states */
+let NAVC = false;
 function teacherShell(inner, overlay, tab, course){
   tab = tab || "Course Materials";
-  const nav = (ic, label, on) => `<a class="nav-item ${on?"on":""}" href="#"${on?' aria-current="page"':""}>${ic}<span>${label}</span></a>`;
-  return `<div class="t-app ds-teacher">
+  const nav = (ic, label, on) => `<a class="nav-item ${on?"on":""}" href="#"${on?' aria-current="page"':""} title="${label}">${ic}<span>${label}</span></a>`;
+  return `<div class="t-app ds-teacher ${NAVC?"nav-c":""}">
     <div class="t-side">
       <nav class="t-nav" aria-label="Main">
         <img class="t-logo" src="${IMG_LOGO}" alt="Brian" width="67" height="60">
-        <button class="btn ghost t-collapse" aria-label="Collapse menu">${TI.collapse}</button>
+        <button class="btn ghost t-collapse" data-act="nav-collapse" aria-expanded="${!NAVC}" aria-label="${NAVC?"Expand menu":"Collapse menu"}">${TI.collapse}</button>
         <div class="t-group">${nav(TI.dashboard,"Courses",true)}${nav(TI.library,"Library")}${nav(TI.directory,"Directory")}</div>
         <div class="nav-sep"></div>
         <div class="t-group">${nav(TI.help,"Help Center")}<a class="nav-item" href="#">${TI.language}<span>English</span>${TI.chevron}</a></div>
@@ -475,6 +477,7 @@ const api = {
 function act(t){
     const a = t.dataset.act, m = api.model, id = t.dataset.id;
     const h = Object.assign({}, m.hidden), s = Object.assign({}, m.selected);
+    if (a === "nav-collapse"){ NAVC = !NAVC; api.set({}); return; }
     if (a === "sa-open"){ api.set({ menu: m.menu === id ? null : id, hover: id }, m.menu === id ? "cm-rest" : "cm-menu"); }
     else if (a === "sa-pick"){ const v = t.dataset.v; if (v === "v") delete h[id]; else h[id] = v; KEEP.hidden = h; api.set({ hidden:h, menu:null }, "cm-rest"); }
     else if (a === "bulk-menu"){ api.set({ bulkMenu: !m.bulkMenu }); }
