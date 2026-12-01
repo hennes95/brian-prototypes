@@ -290,3 +290,4 @@
 .fx .t-bulk .bk-btn .sa-car{display:inline-flex;margin-left:-2px}
 .fx .t-bulk .bk-btn .sa-car svg{width:12px;height:12px}
 .fx .htip.otip.two{width:357px}
+.fx .am:not(.up){left:-17px} /* option icons in line with the button icon (Hannes 01.12.) */
