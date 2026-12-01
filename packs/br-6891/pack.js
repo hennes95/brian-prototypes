@@ -497,3 +497,15 @@ document.getElementById("pwrap").addEventListener("click", e => {
 
 /* ticket versions (V1 frozen in v1/, 27.11.) */
 (function(){ const s=document.createElement("script"); s.src="versions.js"; document.head.appendChild(s); })();
+
+/* Text packing (from BR-7144 shrinkWrapMsg): multi-line text takes the minimum width that keeps its line count (Hannes 01.12.) */
+(function(){
+  const lines = d => Math.round(d.clientHeight / (parseFloat(getComputedStyle(d).lineHeight) || 16.8));
+  function pack(d){ d.style.width = ""; const n = lines(d); if (n < 2) return; let lo = 0, hi = d.offsetWidth;
+    while (hi - lo > 1){ const mid = (lo + hi) / 2; d.style.width = mid + "px"; if (lines(d) > n) lo = mid; else hi = mid; }
+    d.style.width = Math.ceil(hi) + "px"; }
+  const SEL = ".am-tx > span, .htip .htip-t";
+  let busy = false;
+  const run = () => { if (busy) return; busy = true; requestAnimationFrame(() => { document.querySelectorAll(SEL).forEach(d => { if (!d.dataset.packed){ d.dataset.packed = "1"; pack(d); } }); busy = false; }); };
+  new MutationObserver(run).observe(document.documentElement, { childList:true, subtree:true });
+})();
