@@ -11608,7 +11608,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 }</script>
 <script>
-/* Animation Workbench shell (animation@1.0.3). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.4). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -11627,8 +11627,15 @@ Apply these values as the new defaults in the ${hookName} call.`;
   let ks = {};
   const STANDALONE = window.MWB_STANDALONE || null;   // pushed phone build: values baked in, no workbench
   /* values carried in the link (QR "Preview on phone"): #prototype&s=<base64url JSON {v: variant, k: animation, c: values changed from the package}> */
-  const HASHV = (()=>{ const m = /[#&]s=([^&]+)/.exec(location.hash); if(!m) return null;
-    try{ return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ return null; } })();
+  /* 1.0.4 compact form: #prototype&v=<variant>&k=<animation>&c=key:value,key:dur_bounce,key:~<json>  (old &s=<base64 JSON> still reads) */
+  const HASHV = (()=>{ const h = location.hash, g = n=>{ const m = new RegExp('[#&]'+n+'=([^&]*)').exec(h); return m ? m[1] : null; };
+    const old = g('s'); if(old){ try{ return JSON.parse(decodeURIComponent(escape(atob(old.replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ return null; } }
+    if(g('v')===null && g('k')===null && g('c')===null) return null;
+    const c = {}; try{ (g('c')||'').split(',').filter(Boolean).forEach(pr=>{ const i = pr.indexOf(':'), k = pr.slice(0,i), v = pr.slice(i+1);
+      if(v[0]==='~') c[k] = JSON.parse(decodeURIComponent(v.slice(1)));
+      else if(v.indexOf('_')>=0){ const q = v.split('_'); c[k] = {visualDuration:+q[0], bounce:+q[1]}; }
+      else c[k] = +v; }); }catch(e){}
+    return {v:g('v') && decodeURIComponent(g('v')), k:g('k') && decodeURIComponent(g('k')), c}; })();
   const PROTO = !!STANDALONE || /^#prototype/.test(location.hash);  // controls-free view for phones / user tests (open via QR or link)
   if(PROTO) document.body.classList.add('proto');
 
@@ -12367,7 +12374,7 @@ body.proto #touch{display:none!important}
 
 </style>
 <script>
-/* Animation Workbench UI layer (animation@1.0.3). Generic: everything about dials and clips comes from the engine
+/* Animation Workbench UI layer (animation@1.0.4). Generic: everything about dials and clips comes from the engine
    (panel(...).tweaks[].role and timeline(...)); nothing here knows a dial name. */
 (function(){
   const $ = id=>document.getElementById(id);
@@ -12592,8 +12599,13 @@ body.proto #touch{display:none!important}
   /* the link carries the values on screen right now (variant, animation, every value changed from the package), so the phone shows exactly this */
   const linkNow = ()=>{ const m = __mwb.pkg().manifest, pv = m.values||{}, V = __mwb.V(), st = __mwb.state(), c = {};
     Object.keys(V).forEach(k=>{ if(JSON.stringify(V[k])!==JSON.stringify(pv[k])) c[k] = V[k]; });
-    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify({v:st.variant, k:st.kind, c})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    return base.replace(/#.*$/,'') + '#prototype&s=' + b64; };
+    /* compact, readable form (1.0.4): key:value pairs, curves as duration_bounce, numbers without padding; anything else as JSON */
+    const num = x=>{ let t = String(Math.round(x*1000)/1000); return t.replace(/^(-?)0\./,'$1.'); };
+    const enc = v=>{ if(typeof v==='number') return num(v);
+      if(v && typeof v==='object' && Object.keys(v).every(q=>q==='visualDuration'||q==='bounce'||q==='type') && typeof v.visualDuration==='number') return num(v.visualDuration)+'_'+num(v.bounce||0);
+      return '~'+encodeURIComponent(JSON.stringify(v)); };
+    const pairs = Object.keys(c).map(k=>k+':'+enc(c[k])).join(',');
+    return base.replace(/#.*$/,'') + '#prototype&v='+encodeURIComponent(st.variant)+'&k='+encodeURIComponent(st.kind)+(pairs ? '&c='+pairs : ''); };
   let link = base;
   const closeQr = ()=>{ modal.hidden = true; };
   pv.addEventListener('click', e=>{ e.stopPropagation(); link = linkNow(); qr._done = 0;   // rebuilt every time: always the current values
@@ -12601,7 +12613,7 @@ body.proto #touch{display:none!important}
       qr.innerHTML = '<div class="mk-qr-h"><span>Preview on phone</span><button type="button" class="mk-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'
         + '<div id="mkQrCode"></div><p>Scan with your phone camera. It opens this variant and animation with the values you see now.</p>'
         + '<div class="mk-qr-link"><code>'+(link.length>90 ? link.slice(0,90)+'…' : link)+'</code><button type="button" class="mk-copy">Copy link</button></div>';
-      try{ new QRCode(qr.querySelector('#mkQrCode'), {text:link, width:184, height:184, colorDark:'#000000', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M}); }
+      try{ new QRCode(qr.querySelector('#mkQrCode'), {text:link, width:184, height:184, colorDark:'#000000', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.L}); }
       catch(err){ qr.querySelector('#mkQrCode').textContent = 'The QR code could not load. Use Copy link.'; }
       qr.querySelector('.mk-x').addEventListener('click', closeQr);
       const b = qr.querySelector('.mk-copy');
