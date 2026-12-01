@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BR-7144 · Ink-dot loader (animation workbench)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141416;--s1:#1c1c1f;--s2:#26262a;--s3:#323237;--tx:#f2f2f5;--mut:#9a9aa2;--dim:#6b6b73;--ac:#0a84ff;--ln:#3a3a40;--b-ink:#3a3a3a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;border-radius:8px;padding:6px 10px;color:var(--mut)}
+button:hover{background:var(--s2);color:var(--tx)}button.on{background:var(--s3);color:var(--tx)}
+.app{display:grid;grid-template-columns:1fr 300px;grid-template-rows:48px 1fr auto;height:100vh}
+.top{grid-column:1/3;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--ln)}
+.top .tt{font-weight:600;color:var(--tx);margin-right:12px}.top .sp{flex:1}
+.vbadge{font-size:12px;padding:4px 8px;border-radius:6px;background:var(--s2);color:var(--mut)}.vbadge.ok{color:#30d158}.vbadge.bad{color:#ff453a}
+.stage{display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px}
+.panel{border-left:1px solid var(--ln);display:flex;flex-direction:column;min-height:0;background:var(--s1)}
+.ph{padding:12px 14px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:8px}.ph b{flex:1;font-weight:600}
+.ph select{background:var(--s2);border:0;border-radius:6px;padding:4px 6px}
+.dials{flex:1;overflow:auto;padding:6px 14px 14px}
+.dial{padding:10px 0;border-bottom:1px solid var(--ln)}.dial .row{display:flex;align-items:center;gap:6px}
+.dial label{flex:1;color:var(--tx)}.dial .val{color:var(--mut);font-variant-numeric:tabular-nums}
+.dial .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);cursor:pointer;visibility:hidden}.dial.ch .dot{visibility:visible}
+.dial .role{font-size:11px;color:var(--dim);margin-top:2px}
+.dial input[type=range]{width:100%;accent-color:var(--ac)}.dial select{width:100%;background:var(--s2);border:0;border-radius:6px;padding:5px;margin-top:6px}
+.pf{padding:10px 14px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px}
+.pf .cc{color:var(--ac);cursor:pointer;flex:1}.pf .cc.zero{color:var(--dim);cursor:default}
+.pf .save{background:var(--s2)}.pf .save.dirty{background:#fff;color:#000}
+.bot{grid-column:1/3;border-top:1px solid var(--ln);padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;align-items:center;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--s2);color:var(--mut)}.chip.on{background:var(--s3);color:var(--tx)}
+.play{width:34px;height:34px;border-radius:50%;background:var(--s2);color:var(--tx);display:grid;place-items:center;padding:0}
+.scrub{flex:1;accent-color:var(--ac)}.tnow{width:92px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.tl{display:none;position:relative;padding:4px 0 2px}.tl.open{display:block}
+.lane{position:relative;height:24px;margin:3px 0}.lane .nm{position:absolute;left:0;top:4px;width:180px;color:var(--mut);font-size:12px}
+.lane .tr{position:absolute;left:190px;right:102px;top:4px;height:16px;background:var(--s1);border-radius:4px}
+.lane .clip{position:absolute;top:0;height:16px;border-radius:4px;background:#2d5d9a}.lane .clip.lk{background:var(--s3)}
+.lane .clip .h{position:absolute;top:0;width:8px;height:16px;cursor:ew-resize}.lane .clip .h.s{left:-4px}
+.lane .note{position:absolute;right:0;top:4px;width:96px;color:var(--dim);font-size:11px;text-align:right}
+.focus .panel,.focus .tl,.focus .bar>:not(.chips){display:none}.focus .app{grid-template-columns:1fr}
+.chips{display:flex;gap:6px}
+dialog{background:var(--s1);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:18px;max-width:380px}
+dialog::backdrop{background:rgba(0,0,0,.5)}dialog h3{margin:0 0 10px;font-size:15px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.set select{background:var(--s2);border:0;border-radius:6px;padding:4px 6px}
+/* ===== prototype: keeps the Brian chat colours (white surface, ink #3a3a3a) ===== */
+.phone{width:402px;height:560px;background:#fff;color:#3a3a3a;border-radius:44px;box-shadow:0 0 0 10px #000;overflow:hidden;position:relative;font:500 15px/1.4 "Nunito Sans",system-ui,sans-serif}
+.phone.dark{background:#3a3a3a;color:#fff;--b-ink:#fff}
+.phone .chat{position:absolute;left:0;right:0;bottom:40px;padding:0 24px 0 64px;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.phone .tm{position:absolute;left:24px;right:24px;top:70px;font-size:15px}
+.att{position:relative}
+.att .surf{position:absolute;overflow:hidden}
+.att img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.att canvas{position:absolute;inset:0;width:100%;height:100%}
+.att.photo{background:#fff;box-shadow:3px 3px 0 var(--b-ink)}
+.att.photo::before,.att.canvasA::before{content:"";position:absolute;inset:0;border:.75px solid #3a3a3a;pointer-events:none;z-index:2}
+.att.canvasA{background:#fff;box-shadow:3px 3px 0 var(--b-ink)}.att.canvasA img{object-fit:contain}
+.att svg.page{position:absolute;inset:0;overflow:visible;z-index:2;pointer-events:none}
+.msgtx{max-width:100%;text-align:left}.wl{align-self:stretch;height:.75px;background:currentColor;opacity:.9}
+.reduced-note{position:absolute;top:16px;left:0;right:0;text-align:center;font-size:12px;color:#858585}
+</style></head>
+<body>
+<div class="app" id="app">
+  <div class="top">
+    <span class="tt">BR-7144 · Ink-dot loader</span>
+    <span id="vtabs"></span>
+    <span class="sp"></span>
+    <span class="vbadge" id="vec">Vectors …</span>
+    <button id="bFocus" title="Focus (⌘.)">Focus</button>
+    <button id="bPhone">Preview on phone</button>
+    <button id="bSet" title="Settings" aria-label="Settings">⚙︎</button>
+  </div>
+  <div class="stage"><div class="phone" id="phone"></div></div>
+  <div class="panel">
+    <div class="ph"><b id="ptitle"></b><select id="ver" title="Versions"></select></div>
+    <div class="dials" id="dials"></div>
+    <div class="pf"><span class="cc zero" id="cc">No changes</span><button class="save" id="save">Save</button></div>
+  </div>
+  <div class="bot">
+    <div class="tl" id="tl"></div>
+    <div class="bar">
+      <span class="chips" id="chips"></span>
+      <button class="play" id="play" aria-label="Play">▶</button>
+      <input class="scrub" id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Timeline">
+      <span class="tnow" id="tnow">0 ms</span>
+      <button id="bTiming">Timing</button>
+      <button id="bExport">Export</button>
+    </div>
+  </div>
+</div>
+<dialog id="dSet"><h3>Settings</h3>
+  <div class="set"><span>Attachment</span><select id="sType"><option value="doc">Document</option><option value="photo">Photo</option><option value="canvas">Canvas</option></select></div>
+  <div class="set"><span>Shape (feature variant)</span><select id="sShape"><option value="portrait">Portrait</option><option value="square">Square</option></select></div>
+  <div class="set"><span>Chat</span><select id="sTheme"><option value="light">AI Tutor (light)</option><option value="dark">AI Dialog / Chatbot (dark)</option></select></div>
+  <div class="set"><span>Reduced motion</span><input type="checkbox" id="sReduced"></div>
+  <p style="color:var(--mut);font-size:12px">Press time for UI interactions: 150 ms (shared, set by Hannes). The loader starts when the message is sent, so it has no press of its own.</p>
+  <form method="dialog"><button>Close</button></form></dialog>
+<dialog id="dPhone"><h3>Preview on phone</h3><div id="qr" style="background:#fff;padding:10px;display:inline-block"></div><p style="color:var(--mut);font-size:12px" id="purl"></p><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="dExp"><h3>Export</h3><p style="color:var(--mut)">The motion package is one markdown file: values, engine, rules, Flutter and React code, test vectors.</p>
+  <button id="eMd" style="background:#fff;color:#000">Download motion package</button> <span id="eMsg" style="color:var(--mut)"></span>
+  <form method="dialog" style="margin-top:12px"><button>Close</button></form></dialog>
+<script src="engine.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script id="pkgdata">
+/* base values = the values in the motion package (blue dots compare against these) */
+window.PKG = {
+  format:"motion-package/1", id:"br-7144-ink-loader", title:"BR-7144 · Ink-dot loader for attachment previews",
+  variants:[{id:"A",name:"V1",about:"Scatter: every dot gets a random threshold"},{id:"B",name:"V2",about:"Seep: ink soaks up the paper from the bottom"}],
+  defaultVariant:"A",
+  animations:[{id:"known",name:"Progress known",trigger:"message sent, upload progress reported"},{id:"unknown",name:"Progress unknown",trigger:"message sent, no progress reported"}],
+  interactionDefaults:{pressMs:150},
+  values:{A:{durKnown:2400,curveKnown:"ease-out",snapKnown:220,dotGap:4,dotR:.9,durUnknown:4800,curveUnknown:"ease-in-out",pulseMs:1600,dMin:15,dMax:85,snapUnknown:220},
+          B:{durKnown:2400,curveKnown:"ease-out",snapKnown:220,dotGap:4,dotR:.9,durUnknown:4800,curveUnknown:"ease-in-out",pulseMs:1600,dMin:15,dMax:85,snapUnknown:220}},
+  vectors:{"A":{"T":[0,200,500,900,1400,2000,3000,4500],"A":{"known":[[0,1,0],[0.366,1,0],[0.736,1,0],[0.91,1,0],[0.979,1,0],[0.999,1,0],[1,0,1],[1,0,1]],"unknown":[[0,1,0],[0.052,1,0],[0.431,1,0],[0.838,1,0],[0.207,1,0],[0.5,1,0],[0.207,1,0],[0.31,1,0]],"cells":282},"B":{"known":[[0,1,0],[0.366,1,0],[0.736,1,0],[0.91,1,0],[0.979,1,0],[0.999,1,0],[1,0,1],[1,0,1]],"unknown":[[0,1,0],[0.052,1,0],[0.431,1,0],[0.838,1,0],[0.207,1,0],[0.5,1,0],[0.207,1,0],[0.31,1,0]],"cells":315}},"B":{"T":[0,200,500,900,1400,2000,3000,4500],"A":{"known":[[0,1,0],[0.366,1,0],[0.736,1,0],[0.91,1,0],[0.979,1,0],[0.999,1,0],[1,0,1],[1,0,1]],"unknown":[[0,1,0],[0.052,1,0],[0.431,1,0],[0.838,1,0],[0.207,1,0],[0.5,1,0],[0.207,1,0],[0.31,1,0]],"cells":282},"B":{"known":[[0,1,0],[0.366,1,0],[0.736,1,0],[0.91,1,0],[0.979,1,0],[0.999,1,0],[1,0,1],[1,0,1]],"unknown":[[0,1,0],[0.052,1,0],[0.431,1,0],[0.838,1,0],[0.207,1,0],[0.5,1,0],[0.207,1,0],[0.31,1,0]],"cells":315}}}
+};
+</script>
+<script>
+const E = window.InkEngine, $ = id=>document.getElementById(id), LS = "br7144-ink-v1";
+const clone = o=>JSON.parse(JSON.stringify(o));
+const BASE = clone(PKG.values);
+let st = Object.assign({variant:PKG.defaultVariant, kind:"known", type:"doc", shape:"portrait", theme:"light", reduced:false, values:clone(BASE), versions:[]}, (()=>{ try{ return JSON.parse(localStorage.getItem(LS)||"{}"); }catch(e){ return {}; } })());
+Object.keys(BASE).forEach(v=>{ st.values[v] = Object.assign({}, BASE[v], st.values[v]||{}); });   // new dials get defaults, the user's values stay
+let savedSnap = JSON.stringify(st.values), dbDoc = null, vDoc = null;
+function persist(){ try{ localStorage.setItem(LS, JSON.stringify(st)); }catch(e){} if(dbDoc) dbDoc.set({values:st.values, variant:st.variant, at:new Date().toISOString()}).catch(()=>{}); }
+(async()=>{ try{ if(window.claude && claude.use){ const db = await claude.use("db"); if(!db) return;
+  dbDoc = db.doc("tweaks/current"); vDoc = db.doc("versions/all");
+  const s = await vDoc.get(); if(s.exists && Array.isArray(s.data().list)){ st.versions = s.data().list; renderVersions(); } } }catch(e){} })();
+
+/* ---------- prototype ---------- */
+const SIZES = {doc:{portrait:[170,240],square:[200,200]}, photo:{portrait:[180,240],square:[200,200]}, canvas:{portrait:[314,184],square:[200,200]}};
+let cv, ctx, img, cellsCache = {}, surfW, surfH, clipPath = null, mdl = null, tNow = 0, playing = false, raf = 0, t0 = 0;
+function docPath(W,H){ const F = 24.8; return `M0 0H${W-4.5-F-.6}L${W-4.5} ${F}L${W-3.9} ${H-4.2}H0Z`; }
+function buildPhone(){
+  const ph = $("phone"), [W,H] = SIZES[st.type][st.shape];
+  ph.className = "phone"+(st.theme==="dark"?" dark":"");
+  let attHTML, src;
+  if(st.type==="doc"){ src = "document-portrait.png"; surfW = W-3.9; surfH = H-4.2;
+    attHTML = `<div class="att doc" style="width:${W}px;height:${H}px"><svg class="page" viewBox="0 0 ${W} ${H}" style="z-index:0"><path d="${docPath(W,H)}" transform="translate(3 3)" fill="var(--b-ink)"/><path d="${docPath(W,H)}" fill="#fff"/></svg>
+      <div class="surf" style="left:0;top:0;width:${surfW}px;height:${surfH}px;clip-path:path('${docPath(W,H)}');z-index:1"><img alt="" src="${src}" style="object-position:top"><canvas></canvas></div>
+      <svg class="page" viewBox="0 0 ${W} ${H}"><path d="${docPath(W,H)}" fill="none" stroke="#3a3a3a" stroke-width=".75"/><path d="M${W-1.8-25.2} 3.3V27.7H${W-1.8}Z" fill="#3a3a3a"/><path d="M${W-30} .3V24.7H${W-4.8}Z" fill="#fff" stroke="#3a3a3a" stroke-width=".75"/></svg></div>`;
+  } else if(st.type==="photo"){ src = st.shape==="portrait" ? "photo-portrait.png" : "photo.png"; surfW = W-8; surfH = H-20;
+    attHTML = `<div class="att photo" style="width:${W}px;height:${H}px"><div class="surf" style="left:4px;top:4px;width:${surfW}px;height:${surfH}px"><img alt="" src="${src}"><canvas></canvas></div></div>`;
+  } else { src = "drawing.png"; surfW = W-4; surfH = H-4;
+    attHTML = `<div class="att canvasA" style="width:${W}px;height:${H}px"><div class="surf" style="left:2px;top:2px;width:${surfW}px;height:${surfH}px"><img alt="" src="${src}"><canvas></canvas></div></div>`; }
+  ph.innerHTML = `<div class="tm">Can you send me your worksheet on linear functions? Then we can check it together.</div>
+    <div class="chat">${attHTML}<div class="msgtx">Here is my worksheet.</div><div class="wl"></div></div>${st.reduced?'<div class="reduced-note">Reduced motion</div>':''}`;
+  cv = ph.querySelector("canvas"); img = ph.querySelector(".surf img"); ctx = cv.getContext("2d");
+  const dpr = Math.max(2, window.devicePixelRatio||1); cv.width = Math.round(surfW*dpr); cv.height = Math.round(surfH*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+  cellsCache = {};
+}
+function cellsFor(){ const V = st.values[st.variant], k = [st.variant,surfW,surfH,V.dotGap].join("|"); return cellsCache[k] || (cellsCache[k] = E.cells(st.variant, surfW, surfH, V.dotGap, 7)); }
+function draw(){
+  if(!mdl) return; const fr = mdl.at(tNow), V = st.values[st.variant], cs = cellsFor();
+  ctx.clearRect(0,0,surfW,surfH);
+  img.style.opacity = fr.file;
+  if(fr.dots>0){
+    ctx.fillStyle = "#fff"; ctx.globalAlpha = fr.dots; ctx.fillRect(0,0,surfW,surfH);
+    ctx.fillStyle = "#3a3a3a"; const r = V.dotR;
+    for(const c of cs){ const a = Math.max(0, Math.min(1, (fr.density - c.u)/E.SOFT)); if(a<=0) continue;
+      ctx.globalAlpha = a*fr.dots; ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, 6.2832); ctx.fill(); }
+    ctx.globalAlpha = 1; }
+  $("tnow").textContent = Math.round(tNow)+" / "+Math.round(mdl.dur)+" ms";
+  $("scrub").max = Math.round(mdl.dur); $("scrub").value = Math.round(tNow);
+}
+function rebuildModel(){ mdl = E.model(st.variant, st.kind, st.values[st.variant], st.reduced); if(tNow>mdl.dur) tNow = mdl.dur; renderTimeline(); draw(); }
+function play(){ cancelAnimationFrame(raf); playing = true; tNow = 0; t0 = performance.now();
+  const step = now=>{ tNow = Math.min(mdl.dur, now - t0); draw(); if(tNow < mdl.dur) raf = requestAnimationFrame(step); else playing = false; };
+  raf = requestAnimationFrame(step); }
+
+/* ---------- top bar, chips ---------- */
+function renderTabs(){ $("vtabs").innerHTML = PKG.variants.map(v=>`<button class="${v.id===st.variant?"on":""}" data-v="${v.id}" title="${v.about}">${v.name}</button>`).join("");
+  $("vtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ st.variant = b.dataset.v; persist(); renderAll(); play(); }); }
+function renderChips(){ $("chips").innerHTML = PKG.animations.map(a=>`<button class="chip ${a.id===st.kind?"on":""}" data-k="${a.id}" title="${a.trigger}">${a.name}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{ st.kind = b.dataset.k; persist(); renderAll(); play(); }); }
+
+/* ---------- dials ---------- */
+const fmt = (d,v)=>d.type==="curve" ? v : (d.unit==="%"||d.unit==="ms" ? Math.round(v) : Math.round(v*100)/100)+" "+d.unit;
+function changedKeys(){ const V = st.values[st.variant], B = BASE[st.variant]; return E.DIALS[st.kind].filter(d=>V[d.k]!==B[d.k]).map(d=>d.k); }
+function renderPanel(){
+  const vname = PKG.variants.find(v=>v.id===st.variant).name, aname = PKG.animations.find(a=>a.id===st.kind).name;
+  $("ptitle").textContent = vname+" · "+aname;
+  const V = st.values[st.variant], B = BASE[st.variant];
+  const ds = E.DIALS[st.kind].filter(d=>d.role!=="timing" || true);
+  $("dials").innerHTML = ds.map(d=>`<div class="dial ${V[d.k]!==B[d.k]?"ch":""}" data-k="${d.k}" title="${d.what}">
+    <div class="row"><span class="dot" title="Reset to package value (${fmt(d,B[d.k])})"></span><label>${d.label}</label><span class="val">${fmt(d,V[d.k])}</span></div>
+    ${d.type==="curve" ? `<select>${Object.keys(E.CURVES).map(c=>`<option ${c===V[d.k]?"selected":""}>${c}</option>`).join("")}</select>`
+      : `<input type="range" min="${d.min}" max="${d.max}" step="${d.step}" value="${V[d.k]}">`}
+    <div class="role">${d.role==="timing"?"timing · also on the timeline":d.role}</div></div>`).join("");
+  $("dials").querySelectorAll(".dial").forEach(el=>{ const k = el.dataset.k, d = ds.find(x=>x.k===k), inp = el.querySelector("input,select");
+    inp.oninput = ()=>{ V[k] = d.type==="curve" ? inp.value : +inp.value; el.querySelector(".val").textContent = fmt(d,V[k]); el.classList.toggle("ch", V[k]!==B[k]); afterChange(d.type!=="curve"); };
+    inp.onchange = ()=>{ if(d.type==="curve") play(); else play(); };
+    el.querySelector(".dot").onclick = ()=>{ V[k] = B[k]; renderPanel(); afterChange(); play(); }; });
+  updateFooter();
+}
+let hoverKey = null;
+document.addEventListener("mouseover",e=>{ const d = e.target.closest && e.target.closest(".dial"); hoverKey = d ? d.dataset.k : null; });
+function afterChange(live){ if(st.values[st.variant].dotGap) cellsCache = {}; persist(); updateFooter(); mdl = E.model(st.variant, st.kind, st.values[st.variant], st.reduced); renderTimeline(); if(live && !playing) { tNow = Math.min(tNow, mdl.dur); draw(); } }
+function updateFooter(){ const n = changedKeys().length, cc = $("cc"); cc.textContent = n ? n+" change"+(n>1?"s":"")+" · reset" : "No changes"; cc.classList.toggle("zero", !n);
+  $("save").classList.toggle("dirty", JSON.stringify(st.values)!==savedSnap); }
+$("cc").onclick = ()=>{ if(!changedKeys().length) return; const V = st.values[st.variant]; E.DIALS[st.kind].forEach(d=>V[d.k] = BASE[st.variant][d.k]); renderPanel(); afterChange(); play(); };
+function renderVersions(){ $("ver").innerHTML = `<option value="">Base (package)</option>`+st.versions.map((v,i)=>`<option value="${i}">${v.name}</option>`).join(""); }
+$("ver").onchange = ()=>{ const i = $("ver").value; st.values = i==="" ? clone(BASE) : clone(st.versions[+i].values); Object.keys(BASE).forEach(v=>{ st.values[v] = Object.assign({}, BASE[v], st.values[v]); }); persist(); renderAll(); play(); };
+$("save").onclick = ()=>{ const name = "v"+(st.versions.length+1)+" · "+new Date().toLocaleString([], {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  st.versions.push({name, at:new Date().toISOString(), values:clone(st.values)}); savedSnap = JSON.stringify(st.values); persist();
+  if(vDoc) vDoc.set({list:st.versions}).catch(()=>{}); renderVersions(); $("ver").value = String(st.versions.length-1); updateFooter(); };
+
+/* ---------- timeline ---------- */
+function renderTimeline(){
+  if(!mdl) return; const tl = $("tl"), D = mdl.dur;
+  tl.innerHTML = mdl.lanes.map((l,i)=>`<div class="lane"><span class="nm">${l.lane}</span><div class="tr"><div class="clip ${l.locked?"lk":""}" data-i="${i}" style="left:${l.a/D*100}%;width:${(l.b-l.a)/D*100}%">${l.start?'<i class="h s"></i>':""}</div></div><span class="note">${l.locked?(l.note||"locked"):Math.round(l.b-l.a)+" ms"}</span></div>`).join("");
+  tl.querySelectorAll(".h.s").forEach(h=>{ h.onpointerdown = e=>{ e.preventDefault(); const tr = h.closest(".tr"), lane = mdl.lanes[+h.parentNode.dataset.i];
+    const mv = ev=>{ const r = tr.getBoundingClientRect(), t = Math.max(0, Math.min(1, (ev.clientX - r.left)/r.width))*mdl.dur;
+      const d = E.DIALS[st.kind].find(x=>x.k===lane.start.k); st.values[st.variant][lane.start.k] = Math.max(d.min, Math.min(d.max, Math.round((mdl.dur - t)/10)*10)); afterChange(true); };
+    const up = ()=>{ removeEventListener("pointermove",mv); removeEventListener("pointerup",up); renderPanel(); play(); };
+    addEventListener("pointermove",mv); addEventListener("pointerup",up); }; });
+}
+$("bTiming").onclick = ()=>{ $("tl").classList.toggle("open"); $("bTiming").classList.toggle("on"); };
+
+/* ---------- transport ---------- */
+$("play").onclick = play;
+$("scrub").oninput = ()=>{ cancelAnimationFrame(raf); playing = false; tNow = +$("scrub").value; draw(); };
+addEventListener("keydown",e=>{
+  if(e.target.matches("input[type=text],select")) return;
+  if(e.code==="Space"){ e.preventDefault(); play(); }
+  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ e.preventDefault(); cancelAnimationFrame(raf); playing = false; tNow = Math.max(0, Math.min(mdl.dur, tNow + (e.key==="ArrowRight"?1:-1)*(e.shiftKey?100:1000/60))); draw(); }
+  else if((e.metaKey||e.ctrlKey) && e.key==="."){ e.preventDefault(); document.body.classList.toggle("focus"); }
+  else if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="r" && hoverKey){ e.preventDefault(); st.values[st.variant][hoverKey] = BASE[st.variant][hoverKey]; renderPanel(); afterChange(); play(); }
+});
+$("bFocus").onclick = ()=>document.body.classList.toggle("focus");
+
+/* ---------- settings, phone ---------- */
+["sType","sShape","sTheme"].forEach(id=>{ const k = {sType:"type",sShape:"shape",sTheme:"theme"}[id]; $(id).value = st[k]; $(id).onchange = ()=>{ st[k] = $(id).value; persist(); buildPhone(); rebuildModel(); play(); }; });
+$("sReduced").checked = st.reduced; $("sReduced").onchange = ()=>{ st.reduced = $("sReduced").checked; persist(); buildPhone(); rebuildModel(); play(); };
+$("bSet").onclick = ()=>$("dSet").showModal();
+const PAGES = "https://hennes95.github.io/brian-prototypes/br-7144/motion/ink-loader/";
+$("bPhone").onclick = ()=>{ $("qr").innerHTML = ""; try{ new QRCode($("qr"), {text:PAGES, width:180, height:180}); }catch(e){ $("qr").textContent = "QR unavailable"; } $("purl").textContent = PAGES; $("dPhone").showModal(); };
+
+/* ---------- test vectors ---------- */
+function checkVectors(){ const ok = ["A","B"].every(v=>{ const want = PKG.vectors && PKG.vectors[v], got = E.vectors(BASE[v]);
+    return want && JSON.stringify(want)===JSON.stringify(got); });
+  const el = $("vec"); el.textContent = ok ? "Vectors ✓" : "Vectors ✗"; el.className = "vbadge "+(ok?"ok":"bad"); return ok; }
+
+
+/* ---------- export: the motion package ---------- */
+async function exportPkg(){
+  if(!checkVectors()){ $("eMsg").textContent = "Vectors fail: not exported."; return; }
+  const engineSrc = await fetch("engine.js",{cache:"no-store"}).then(r=>r.text()).catch(()=>"// engine.js not reachable");
+  const man = {format:PKG.format,id:PKG.id,title:PKG.title,variants:PKG.variants,defaultVariant:st.variant,animations:PKG.animations,interactionDefaults:PKG.interactionDefaults,
+    sizes:SIZES, values:st.values, vectors:Object.fromEntries(["A","B"].map(v=>{ const g = E.vectors(st.values[v]); return [v,g]; }))};
+  const F = "````";
+  const md = `# ${PKG.title}\n\n<!-- motion:rules -->\n${RULES}\n\n${F}json motion:manifest\n${JSON.stringify(man,null,1)}\n${F}\n\n${F}js motion:engine\n${engineSrc}\n${F}\n\n${F}dart motion:screen-dart\n${DART}\n${F}\n\n${F}tsx motion:screen-react\n${REACT}\n${F}\n`;
+  const blob = new Blob([md],{type:"text/markdown"}), name = "br-7144-ink-loader.motion-package.md";
+  try{ if(window.claude && claude.use){ const dl = await claude.use("downloads"); if(dl){ await dl.save(blob, name); $("eMsg").textContent = "Saved."; return; } } }catch(e){}
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); $("eMsg").textContent = "Downloaded.";
+}
+$("bExport").onclick = ()=>$("dExp").showModal(); $("eMd").onclick = exportPkg;
+const RULES = `The ink-dot loader fills an attachment preview while the file uploads. It is a pure function of time (engine below); randomness is seeded (mulberry32, one draw per dot, row by row).
+- Surface: only the area inside the attachment's own boundary fills with dots; frame, line, fold and shadow stay as in the sent state.
+- Progress known: dot density follows the upload progress (fill curve); at 100 % the real file crossfades in ("File snaps in").
+- Progress unknown: density swells between the lowest and highest density, one swell per "Pulse length", until the file arrives; then the same crossfade.
+- A dot shows with opacity clamp((density − threshold) / ${E.SOFT}, 0, 1). V1 Scatter: thresholds random. V2 Seep: thresholds rise from the bottom (78 % position, 22 % random).
+- Dots are ink (#3a3a3a) on white paper, in light and dark chats (paper stays white).
+- Interruptible: if the file arrives early, start the crossfade from the current frame; never jump the density.
+- Reduced motion: no dot animation; a static half-dense surface, then the same crossfade.
+- Test vectors (manifest.vectors) must match: [density, dot layer opacity, file opacity] at T ms, and the dot count below density .5 on a 100×100 surface (seed 7).`;
+const DART = `// Flutter: CustomPainter for the ink-dot surface. Port of motion:engine (same seed, same draw order).
+class InkDotsPainter extends CustomPainter {
+  InkDotsPainter({required this.cells, required this.density, required this.opacity, required this.radius});
+  final List<InkCell> cells; final double density, opacity, radius;   // cells: InkEngine.cells(variant, w, h, gap, 7)
+  static const soft = ${E.SOFT};
+  @override
+  void paint(Canvas c, Size s) {
+    if (opacity <= 0) return;
+    c.drawRect(Offset.zero & s, Paint()..color = Colors.white.withOpacity(opacity));
+    for (final d in cells) {
+      final a = ((density - d.u) / soft).clamp(0.0, 1.0);
+      if (a <= 0) continue;
+      c.drawCircle(Offset(d.x, d.y), radius, Paint()..color = const Color(0xFF3A3A3A).withOpacity(a * opacity));
+    }
+  }
+  @override
+  bool shouldRepaint(InkDotsPainter o) => o.density != density || o.opacity != opacity;
+}
+// Drive density from upload progress (known) or a looping controller (unknown); crossfade the real file over snap ms.`;
+const REACT = `// React: canvas hook. Uses motion:engine as-is (InkEngine.cells / InkEngine.model).
+export function useInkDots(ref, {variant, w, h, values, kind, reduced}) {
+  useEffect(() => {
+    const cv = ref.current, ctx = cv.getContext('2d'), cells = InkEngine.cells(variant, w, h, values.dotGap, 7);
+    const m = InkEngine.model(variant, kind, values, reduced), t0 = performance.now(); let raf;
+    const frame = now => { const f = m.at(Math.min(m.dur, now - t0)); ctx.clearRect(0, 0, w, h);
+      ctx.globalAlpha = f.dots; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#3a3a3a';
+      for (const c of cells) { const a = Math.min(1, Math.max(0, (f.density - c.u) / InkEngine.SOFT)); if (!a) continue;
+        ctx.globalAlpha = a * f.dots; ctx.beginPath(); ctx.arc(c.x, c.y, values.dotR, 0, Math.PI * 2); ctx.fill(); }
+      if (now - t0 < m.dur) raf = requestAnimationFrame(frame); };
+    raf = requestAnimationFrame(frame); return () => cancelAnimationFrame(raf);
+  }, [variant, w, h, values, kind, reduced]);
+}`;
+
+function renderAll(){ renderTabs(); renderChips(); renderPanel(); renderVersions(); buildPhone(); rebuildModel(); }
+renderAll(); checkVectors(); play();
+</script>
+</body></html>
