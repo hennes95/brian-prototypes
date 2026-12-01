@@ -303,3 +303,4 @@
 .fx .t-app.nav-c .t-avatar{left:24px}
 .fx .t-app.nav-c .t-card{left:104px;width:1500px}
 .fx .t-app.nav-c .t-collapse.nuc{transform:none}
+.fx .t-bulk .bk-btn .sa-car{transform:rotate(180deg)} /* menu opens upwards: caret up, as in Figma (Nucleo CaretUp) */
