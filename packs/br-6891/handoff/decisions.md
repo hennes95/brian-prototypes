@@ -1,0 +1,13 @@
+# BR-6891 · decisions (removed or rejected — don't add back)
+
+- Existing data: "Available to AI Tutor" unchecked becomes **Hidden**, not Excluded.
+- The third state is named **Excluded** (not "None"); DE "Ausgeschlossen".
+- Excluded tooltips have **no image** (text only); only the Hidden tooltip shows the before/after images.
+- No dedicated hover action on the row icon in Course Materials (row hover shows the access button instead); no separate "same button" state per row.
+- Course Materials column **"Used in" removed** (Slack #product, 01.12.).
+- No info icons inside the access menu options; no V1 toggle ("Available to AI Tutor" / "Hidden from students"), no lock or text tag at rest.
+- "Not quoted directly by Brian" stays a hard rule in this ticket (R4), not a follow-up ticket; no separate student/backend follow-up ticket.
+- Changing student access from quiz attached files is out of scope (hotfix only: inactive rows + tooltip).
+- Blocked files (BR-6428) are not distinguished from Hidden files in quiz attached files.
+- Tooltip placement (right next to the hovered icon) is a global prototype rule, not ticket spec.
+- Teacher sidebar changes (Nucleo icons, collapse) are template work, not this ticket.

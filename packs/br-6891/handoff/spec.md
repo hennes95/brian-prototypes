@@ -1,0 +1,196 @@
+# BR-6891 · Hidden course material — spec
+
+> Generated from the Feature Workbench at commit `127a859`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
+
+## Brief
+
+#### Goal
+
+- Brian uses all course material
+- The Access control we give to teachers centers around material being visible to students in its original format or not
+- We handle the rest (leaking through answers/text of the AI Agents) through the prompts
+- Teachers can granularly manage student access to course materials
+  - Hide Solutions
+  - Exclude material for the students chatbot completely
+
+#### Out of scope
+
+- Splitting or redacting solution sections of a document (later idea)
+- Asking on upload whether a document that looks like solutions should be hidden  good idea, not this ticket; Figma section "For later")
+- Think about solving attached Files (Quiz touchpoint) better!
+  - For now we just "hotfix" it
+  - Changing student access in quiz attached files
+- Teacher sidebar in the prototype (Nucleo icons, collapse): separate template work (Gaps & Issues), not this ticket
+
+## Solution
+
+### Global rules
+
+- **R1** Every course material has one student access state
+  - Visible
+    - Students: can view and download it
+    - Brian: uses it in student chats
+  - Hidden
+    - Students: can't view or download it
+    - Brian: uses it in student chats
+  - Excluded
+    - Students: can't view or download it
+    - Brian: never uses it in student chats (AI Tutor, AI Dialogue, chatbot)
+- **R2** The Teaching Assistant can use all course material of the course, whatever its state
+- **R3** New material is Visible by default
+- **R4** Students never see Hidden or Excluded material
+  - Not as a source under a citation
+  - Not in attached files
+  - Not quoted directly by Brian
+- **R5** Teacher side marks the state with an icon only
+  - No text, tag or lock at rest
+  - Hidden: crossed-out eye
+  - Excluded: Prohibit icon
+  - Visible: nothing
+- **R6** Each surface explains only whats relevant in its context
+  - Course Materials: full overview (column tooltip with the table)
+  - Edit Knowledge Base and quiz attached files: hovering the icon shows the tooltip for that state
+    - Hidden:
+      - text and two images (with source, without source)
+    - Excluded:
+      - text only
+        - Edit Knowledge Base: about students and Brian
+        - Quiz attached files: about students
+- **R7** Where a file can't be used, its row is inactive
+  - Greyed, can't be selected
+  - Edit Knowledge Base: Excluded
+  - Quiz attached files: Hidden and Excluded (same effect for students)
+
+### Course Materials ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29229))
+
+#### Default (`cm-rest`)
+
+- Columns: Filename, Uploaded, Tags, Student access, Download
+  - "Used in" removed (Slack #product, 01.12.)
+- Column "Student access" with info icon (see Info tooltip)
+- Icons per R5
+
+#### Row hover (`cm-hover`)
+
+- Trigger: row hover or keyboard focus
+- Shows: button with the current state (icon, name) and caret
+- Click: opens the access menu
+
+#### Access menu open (`cm-menu`)
+
+- Options per R1
+  - Icon
+  - Name
+  - One line of explanation
+- Check on the current state
+- Pick: applies, menu closes
+- Click outside: closes
+
+#### Info tooltip (`cm-tip`)
+
+- Short intro
+- Table (R1)
+  - Rows: Visible, Hidden, Excluded
+  - Columns: "Students can see", "Brian can use"
+- No images
+
+#### Rows selected (`cm-bulk`)
+
+- Bulk bar
+  - "{n} documents selected"
+  - "Delete (n)"
+  - Access button, like the column: state the selected rows share (icon, name) and caret
+    - Different states: "Mixed", no icon
+- Click: access menu opens upwards; check on the shared state (none when mixed)
+- Pick: applies to all selected rows
+- Then the selection clears
+
+### Edit Knowledge Base ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10564-27223))
+
+#### Synced (toggle on) (`kb-sync`)
+
+- List read-only
+- Visible and Hidden: ticked
+- Hidden: icon (R5)
+- Excluded: inactive row, never ticked (R7)
+- Icon hover: tooltip for the respective state (R6)
+
+#### Not synced (toggle off) (`kb-custom`)
+
+- List active
+- Excluded: stays inactive, can't be ticked
+- Icons and tooltips: as when synced
+
+### Quiz · Attached Files ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29521))
+
+#### Attached files (`qz-files`)
+
+- Hidden and Excluded: inactive rows (R7), icons per R5
+- Icon hover: tooltip for that state (R6), right next to the icon
+- Blocked files (BR-6428): keep their own tooltip
+  - No extra distinction from hidden files: same effect for students
+
+### Student · AI Tutor ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10520-40919))
+
+#### Default (source visible) (`st-vis`)
+
+- Source line under a citation
+- Tap: opens the PDF at the cited page
+
+#### Hidden (no citation) (`st-hid`)
+
+- Brian answers in his own words (R4)
+  - No source line
+  - No quote
+  - No label
+- Can't be attached in the chat
+- Excluded: never reaches student chats, no state here
+- Tool calls:
+  - since Brian cannot access the blocked files those would automatically not be shown in the tool calls
+  - For hidden files: they are shown in tool calls
+
+## Edge cases & touchpoints
+
+- Existing data
+  - "Available to AI Tutor" checked: Visible
+  - Unchecked: Hidden
+- Quiz toggle "Show attached files" and student access are independent
+  - Toggle off: students see no attached files at all
+  - The files' state still decides what Brian uses (R1)
+- Excluded documents never end up in a knowledge base
+  - Synced: left out
+  - Not synced: a selected document that becomes Excluded drops out of the selection
+
+## Side effects
+
+### Effects on existing data
+
+_not checked_
+
+### Notifications, emails & tracking
+
+_not checked_
+
+## Implementation
+
+- Design: [Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470)
+- Copies: [Copies BR-6891](https://app.notion.com/p/429fca9f403c81dea9d1c5905f4459c6)
+- Feature Workbench: [Feature Workbench](https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo)
+- Handoff: [packs/br-6891/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff)
+
+### Design system changes
+
+- Uploads Table
+  - Column "Student access"
+  - Row button: ButtonTeacher Secondary (icon, state, caret)
+- New Components
+  - Dropdown / List
+  - Dropdown / Option
+  - Student access menu (built from both)
+- Tooltip / Image Slot
+  - Column tooltip (tables can now be shown in tooltips)
+- Citation: no new state (R4)
+
+## Open questions
+
+_none_

@@ -12,6 +12,9 @@ tk, dbp = sys.argv[1], sys.argv[2]; cp = sys.argv[3] if len(sys.argv) > 3 else N
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pk = os.path.join(root, 'packs', tk); out = os.path.join(pk, 'handoff'); os.makedirs(out, exist_ok=True)
 P = json.load(open(os.path.join(pk, 'pack.json'))); D = json.load(open(dbp))
+# pack.json links may use the hub labels as keys (e.g. "Design", "Feature Workbench"): map them to the export's keys
+_ALIAS = {'design':'figma','figma':'figma','copies':'copies','feature workbench':'feature','feature':'feature','animation workbench':'animation','animation':'animation','prototype':'phone','phone':'phone','ticket':'notion','notion':'notion'}
+P['links'] = {_ALIAS.get(k.lower(), k): v for k, v in (P.get('links') or {}).items() if v}
 commit = subprocess.run(['git','-C',root,'rev-parse','--short','HEAD'],capture_output=True,text=True).stdout.strip()
 
 def md(h):
