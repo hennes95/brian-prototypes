@@ -14,83 +14,163 @@ The ink-dot loader fills an attachment preview while the file uploads. The motio
 <!-- /motion:rules -->
 
 ````json motion:manifest
-{"format": "motion-package/1", "id": "br-7144-ink-loader", "title": "BR-7144 · Ink-dot loader", "screen": "AI Tutor chat, student message with attachments", "valuesRevision": 1, "artboard": {"w": 402, "h": 874, "statusBar": 40}, "fonts": "Nunito Sans 500 / 700 (Google Fonts); Inter 600 for the status-bar time", "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700&display=swap"], "variants": [{"id": "A", "name": "V1", "about": "Scatter: dots appear at random"}, {"id": "B", "name": "V2", "about": "Seep: ink soaks up the paper from the bottom"}, {"id": "C", "name": "V3", "about": "Grid: the feature workbench loader; the whole grid gets denser, smooth or stepped"}], "defaultVariant": "A", "defaultAnimation": "known", "animations": [{"id": "known", "name": "Progress known", "trigger": "message sent, upload progress reported"}, {"id": "unknown", "name": "Progress unknown", "trigger": "message sent, no progress reported"}], "interactionDefaults": {"pressMs": 150, "note": "one press / tap length for every UI interaction that starts an animation (the loader has none of its own)"}, "keyframeFormat": "frames[] = {t, density 0..1, dots 0..1 (dot layer opacity), file 0..1 (real file opacity)}; dots per surface follow from cells(variant, w, h, dotGap, seed)", "values": {"durKnown1": 2400, "snapKnown1": 220, "durUnknown1": 4800, "pulseMs1": 1600, "dMin1": 15, "dMax1": 85, "snapUnknown1": 220, "dotGap1": 4, "dotR1": 0.9, "steps1": 0, "gap1": 4, "rFrom1": 0.35, "rTo1": 1.5, "fillSpring1": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring1": {"visualDuration": 0.4, "bounce": 0}, "durKnown2": 2400, "snapKnown2": 220, "durUnknown2": 4800, "pulseMs2": 1600, "dMin2": 15, "dMax2": 85, "snapUnknown2": 220, "dotGap2": 4, "dotR2": 0.9, "steps2": 0, "gap2": 4, "rFrom2": 0.35, "rTo2": 1.5, "fillSpring2": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring2": {"visualDuration": 0.4, "bounce": 0}, "durKnown3": 2400, "snapKnown3": 220, "durUnknown3": 4800, "pulseMs3": 4800, "dMin3": 0, "dMax3": 100, "snapUnknown3": 220, "dotGap3": 4, "dotR3": 0.9, "steps3": 0, "gap3": 4, "rFrom3": 0.35, "rTo3": 1.5, "fillSpring3": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring3": {"visualDuration": 0.4, "bounce": 0}}, "vectors": {"A": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 282}, "B": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 315}, "C": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.104, 1, 0], [0.396, 1, 0], [0.703, 1, 0], [0.894, 1, 0], [0.972, 1, 0], [0.513, 1, 0], [0.022, 1, 0]]}, "cells": [[4, 0.47], [4, 0.81], [4, 1.15], [4, 1.5]]}}}
+{"format": "motion-package/1", "id": "br-7144-ink-loader", "title": "BR-7144 · Ink-dot loader", "screen": "AI Tutor chat, student message with attachments", "valuesRevision": 1, "artboard": {"w": 402, "h": 874, "statusBar": 40}, "native": true, "fonts": "Nunito Sans 500 / 700 (Google Fonts); Inter 600 for the status-bar time", "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700&display=swap"], "variants": [{"id": "A", "name": "V1", "about": "Scatter: dots appear at random"}, {"id": "B", "name": "V2", "about": "Seep: ink soaks up the paper from the bottom"}, {"id": "C", "name": "V3", "about": "Grid: the feature workbench loader; the whole grid gets denser, smooth or stepped"}], "defaultVariant": "A", "defaultAnimation": "known", "animations": [{"id": "known", "name": "Progress known", "trigger": "message sent, upload progress reported"}, {"id": "unknown", "name": "Progress unknown", "trigger": "message sent, no progress reported"}], "interactionDefaults": {"pressMs": 150, "note": "one press / tap length for every UI interaction that starts an animation (the loader has none of its own)"}, "keyframeFormat": "frames[] = {t, density 0..1, dots 0..1 (dot layer opacity), file 0..1 (real file opacity)}; dots per surface follow from cells(variant, w, h, dotGap, seed)", "values": {"durKnown1": 2400, "snapKnown1": 220, "durUnknown1": 4800, "pulseMs1": 1600, "dMin1": 15, "dMax1": 85, "snapUnknown1": 220, "dotGap1": 4, "dotR1": 0.9, "steps1": 0, "gap1": 4, "rFrom1": 0.35, "rTo1": 1.5, "fillSpring1": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring1": {"visualDuration": 0.4, "bounce": 0}, "durKnown2": 2400, "snapKnown2": 220, "durUnknown2": 4800, "pulseMs2": 1600, "dMin2": 15, "dMax2": 85, "snapUnknown2": 220, "dotGap2": 4, "dotR2": 0.9, "steps2": 0, "gap2": 4, "rFrom2": 0.35, "rTo2": 1.5, "fillSpring2": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring2": {"visualDuration": 0.4, "bounce": 0}, "durKnown3": 2400, "snapKnown3": 220, "durUnknown3": 4800, "pulseMs3": 4800, "dMin3": 0, "dMax3": 100, "snapUnknown3": 220, "dotGap3": 4, "dotR3": 0.9, "steps3": 0, "gap3": 4, "rFrom3": 0.35, "rTo3": 1.5, "fillSpring3": {"visualDuration": 0.5, "bounce": 0}, "pulseSpring3": {"visualDuration": 0.4, "bounce": 0}}, "vectors": {"A": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 282}, "B": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.414, 1, 0], [0.778, 1, 0], [0.712, 1, 0], [0.181, 1, 0], [0.737, 1, 0], [0.181, 1, 0], [0.21, 1, 0]]}, "cells": 315}, "C": {"T": [0, 200, 500, 900, 1400, 2000, 3000, 4500], "known": {"duration": 2400, "s": [[0, 1, 0], [0.122, 1, 0], [0.443, 1, 0], [0.752, 1, 0], [0.922, 1, 0], [0.983, 1, 0], [1, 0, 1], [1, 0, 1]]}, "unknown": {"duration": 4800, "s": [[0, 1, 0], [0.104, 1, 0], [0.396, 1, 0], [0.703, 1, 0], [0.894, 1, 0], [0.972, 1, 0], [0.513, 1, 0], [0.022, 1, 0]]}, "cells": [[4, 0.47], [4, 0.81], [4, 1.15], [4, 1.5]]}}}
 ````
 ````html motion:screen-html
-  <div id="phone">
-    <div id="touch"></div>
-    <div id="status">
-      <span class="time">9:41</span>
-      <svg style="right:17px;top:22px" width="64" height="12" viewBox="0 0 64 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect opacity="0.35" x="42.5" y="0.5" width="18.89" height="10.33" rx="2.17" stroke="#3A3A3A"/><path opacity="0.4" d="M62.8 3.67V7.67C63.53 7.33 64 6.54 64 5.67C64 4.79 63.53 4.01 62.8 3.67Z" fill="#3A3A3A"/><rect x="43.81" y="2" width="16.28" height="7.33" rx="1.33" fill="#3A3A3A"/><path d="M27.33 8.43C28.58 7.34 30.42 7.34 31.67 8.43C31.73 8.48 31.77 8.57 31.77 8.65C31.77 8.74 31.74 8.82 31.68 8.88L29.72 10.91C29.66 10.97 29.58 11 29.5 11C29.42 11 29.34 10.97 29.28 10.91L27.32 8.88C27.26 8.82 27.23 8.74 27.23 8.65C27.23 8.57 27.27 8.48 27.33 8.43ZM24.71 5.73C27.41 3.17 31.59 3.17 34.29 5.73C34.35 5.79 34.39 5.87 34.39 5.96C34.39 6.05 34.35 6.13 34.29 6.19L33.16 7.36C33.04 7.48 32.86 7.48 32.74 7.37C31.85 6.55 30.7 6.09 29.5 6.09C28.31 6.09 27.15 6.55 26.27 7.37C26.15 7.48 25.96 7.48 25.84 7.36L24.71 6.19C24.65 6.13 24.62 6.05 24.62 5.96C24.62 5.87 24.65 5.79 24.71 5.73ZM22.09 3.04C26.23 -1.01 32.77 -1.01 36.91 3.04C36.97 3.1 37 3.18 37 3.27C37 3.35 36.97 3.44 36.91 3.5L35.77 4.67C35.66 4.79 35.47 4.79 35.35 4.67C33.77 3.14 31.68 2.28 29.5 2.28C27.32 2.28 25.23 3.14 23.65 4.67C23.53 4.79 23.34 4.79 23.23 4.67L22.09 3.5C22.03 3.44 22 3.35 22 3.27C22 3.18 22.03 3.1 22.09 3.04Z" fill="#3A3A3A"/><path d="M1.88 6.67C2.4 6.67 2.82 7.11 2.82 7.67V9.67C2.82 10.22 2.4 10.67 1.88 10.67H0.94C0.42 10.67 0 10.22 0 9.67V7.67C0 7.11 0.42 6.67 0.94 6.67H1.88ZM6.27 4.67C6.79 4.67 7.22 5.11 7.22 5.67V9.67C7.22 10.22 6.79 10.67 6.27 10.67H5.33C4.81 10.67 4.39 10.22 4.39 9.67V5.67C4.39 5.11 4.81 4.67 5.33 4.67H6.27ZM10.67 2.33C11.19 2.33 11.61 2.78 11.61 3.33V9.67C11.61 10.22 11.19 10.67 10.67 10.67H9.73C9.21 10.67 8.78 10.22 8.78 9.67V3.33C8.78 2.78 9.21 2.33 9.73 2.33H10.67ZM15.06 0C15.58 0 16 0.45 16 1V9.67C16 10.22 15.58 10.67 15.06 10.67H14.12C13.6 10.67 13.18 10.22 13.18 9.67V1C13.18 0.45 13.6 0 14.12 0H15.06Z" fill="#3A3A3A"/></svg>
-    </div>
-
-    <div id="header">
-      <button class="ibtn" aria-label="Menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_12323_111)"><path d="M16.94 11.94H3.06" stroke="#3A3A3A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.17 15.83H3.06" stroke="#3A3A3A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.94 8.06H3.06" stroke="#3A3A3A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.94 4.17H3.06" stroke="#3A3A3A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="clip0_12323_111"><rect width="20" height="20" fill="white"/></clipPath></defs></svg>
-      </button>
-      <h1>AI-Tutor</h1>
-      <button class="ibtn" id="newChat" aria-label="New chat">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_12323_127)"><path d="M10 18.06C14.45 18.06 18.06 14.45 18.06 10C18.06 5.55 14.45 1.94 10 1.94C5.55 1.94 1.94 5.55 1.94 10C1.94 14.45 5.55 18.06 10 18.06Z" stroke="#3A3A3A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.39 10H13.61" stroke="#3A3A3A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 6.39V13.61" stroke="#3A3A3A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="clip0_12323_127"><rect width="20" height="20" fill="white"/></clipPath></defs></svg>
-      </button>
-    </div>
-
-    <div id="chat">
-      <div class="tm">Can you send me your worksheet and the photo of your sketch? Then we can check both together.</div>
-      <div class="sm" id="m1">
-        <div class="att doc" id="aDoc" data-el="att-doc">
-          <svg class="pg-back" viewBox="0 0 170 240" aria-hidden="true"><path d="M0 0H139.9L165.5 24.8L166.1 235.8H0Z" transform="translate(3 3)"/><path class="paper" d="M0 0H139.9L165.5 24.8L166.1 235.8H0Z"/></svg>
-          <div class="surf" style="clip-path:path('M0 0H139.9L165.5 24.8L166.1 235.8H0Z')"><img src="document-portrait.png" alt=""><canvas></canvas></div>
-          <svg class="pg-front" viewBox="0 0 170 240" aria-hidden="true"><path class="ln" d="M0 0H139.9L165.5 24.8L166.1 235.8H0Z"/><path class="sh" d="M143 3.3V27.7H168.2Z"/><path class="fold" d="M140 .3V24.7H165.2Z"/></svg>
-        </div>
-        <div class="tx">Here is my worksheet.</div><div class="wl"></div>
-      </div>
-      <div class="sm" id="m2">
-        <div class="att photo" id="aImg" data-el="att-image"><div class="surf"><img src="photo.png" alt=""><canvas></canvas></div></div>
-        <div class="tx">And my sketch.</div><div class="wl"></div>
-      </div>
-    </div>
-    <div id="input" aria-label="Input field (BR-7147, out of scope)"><div class="plus">+</div><div class="field">Or ask anything...</div></div>
+<!-- GENERATED by tools/snapshot_chat.py from the BR-7144 feature workbench. -->
+<div id="phone"><div id="touch"></div>
+<div class="phone bx  nocap pagetag portrait">
+    <div class="p-status"><span>9:41</span><svg width="66" height="12" viewBox="0 0 66 12" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".7"></rect><rect x="4.5" y="5" width="3" height="6" rx=".7"></rect><rect x="9" y="3" width="3" height="8" rx=".7"></rect><rect x="13.5" y="0" width="3" height="11" rx=".7"></rect><path d="M28 3.2a9 9 0 0 1 12 0l-1.2 1.3a7.2 7.2 0 0 0-9.6 0zM30.4 5.8a5.4 5.4 0 0 1 7.2 0L36.4 7a3.6 3.6 0 0 0-4.8 0zM34 10.6l-1.4-1.5a2 2 0 0 1 2.8 0z"></path><rect x="44" y=".5" width="20" height="11" rx="2.7" fill="none" stroke="currentColor"></rect><rect x="46" y="2.5" width="16" height="7" rx="1.3"></rect></svg></div><div class="tb"><div class="tb-row"><button aria-label="Chat history"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"><path d="M18.33 12.33H1.67M9 17H1.67M18.33 7.67H1.67M18.33 3H1.67"></path></svg></button><span class="t">AI-Tutor</span><button data-act="newchat" aria-label="New chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"><circle cx="12" cy="12" r="9.67"></circle><path d="M7.67 12h8.66M12 7.67v8.66"></path></svg></button></div></div>
+    <div class="p-chat"><div class="cx"><div class="tm" data-g=""><div class="tp"><p>Can you send me your worksheet and a photo of your sketch? Then we can check both together.</p></div><div class="act"><button data-act="speak" aria-label="Read aloud"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#858585" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M4.44 5.11H2c-.74 0-1.33.6-1.33 1.33v3.11c0 .74.6 1.34 1.33 1.34h2.44l4.88 3.12c.3.19.68-.02.68-.37V2.36c0-.35-.39-.56-.68-.37z"></path><path d="M12.36 6.75c.7.7.7 1.82 0 2.51M14.1 5.01a4.2 4.2 0 0 1 0 5.98"></path></svg></button></div></div><div class="sm short" data-g=""><div class="as as-doc"><span class="th th-doc  " data-ink="" data-ink-kind="doc"><svg class="docsvg" viewBox="0 0 170 240" preserveAspectRatio="none" role="img" aria-label="Document">
+    <defs><clipPath id="dpc120"><path d="M0 0H140.1L165.5 24.8L166.1 235.8H0Z"></path></clipPath></defs>
+    <g clip-path="url(#dpc120)"><rect width="170" height="240" fill="#fff"></rect><image href="document-portrait.png" width="166.1" height="235.8" preserveAspectRatio="xMidYMin slice" data-ink-file=""></image><rect width="170" height="240" fill="#000" opacity=".03"></rect></g>
+    <path class="dln" d="M0 0H140.1L165.5 24.8L166.1 235.8H0Z"></path>
+    <path class="dsh" d="M142.99999999999997 3.3V27.7H168.2Z"></path>
+    <path class="dfold" d="M139.99999999999997 .3V24.7H165.2Z"></path>
+  </svg><span class="pg tag" aria-label="3 pages" data-ink-file=""><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V11.78C2 12.76 2.8 13.56 3.78 13.56H10.44"></path><path d="M6.44 10.89H12.22C13.2 10.89 14 10.09 14 9.11V4.22C14 3.24 13.2 2.44 12.22 2.44H6.44C5.46 2.44 4.67 3.24 4.67 4.22V9.11C4.67 10.09 5.46 10.89 6.44 10.89Z"></path></svg>3</span><span class="dink" data-ink-surf=""><canvas></canvas></span></span><span class="cap">Worksheet · 3 pages</span></div><div class="ans"><div class="tx">Here is my worksheet.</div><div class="wl"></div></div></div><div class="sm short" data-g=""><div class="as as-image"><span class="th th-img  " data-ink="" data-ink-kind="photo"><span class="ph"><img src="photo-portrait.png" alt="Photo" data-ink-file=""><span class="isurf" data-ink-surf=""><canvas></canvas></span></span></span><span class="cap">line_sketch.jpg</span></div><div class="ans"><div class="tx">And a photo of my sketch.</div><div class="wl"></div></div></div></div></div>
+    <div class="ci"><button class="pl" data-act="plus" aria-label="Add attachment"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 4.33V19.67M4.33 12H19.67" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"></path></svg></button><label class="fld"><input type="text" placeholder="Or ask anything..." aria-label="Message" enterkeyhint="send"><button class="snd" data-act="send" aria-label="Send"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21.0894 10.5014L5.80142 2.56271C5.19742 2.25071 4.47208 2.32938 3.94809 2.76004C3.42542 3.19204 3.21209 3.89204 3.40409 4.54138L5.31742 11H11.8481C12.4001 11 12.8481 11.448 12.8481 12C12.8481 12.552 12.4001 13 11.8481 13H5.31742L3.40409 19.4587C3.21075 20.1094 3.42542 20.808 3.94809 21.24C4.25742 21.4947 4.63875 21.6267 5.02275 21.6267C5.28808 21.6267 5.55475 21.564 5.80142 21.436L21.0894 13.4974C21.6508 13.2054 22.0001 12.632 22.0001 11.9987C22.0001 11.3654 21.6508 10.7934 21.0894 10.5014Z" fill="currentColor"></path></svg></button></label></div><div class="p-tabs"><svg class="tline" viewBox="0 0 402 12" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="11.5" x2="402" y2="0.5" stroke="currentColor" stroke-width=".75"></line></svg><button aria-label="Map"><svg width="54" height="54" viewBox="0 0 54 54" fill="none"><path fill="currentColor" fill-rule="evenodd" d="M42.99 28.76c.02.06.02.13.01.19a.4.4 0 0 1-.16.29.4.4 0 0 1-.4.12.44.44 0 0 1-.36-.23 72 72 0 0 0-5-5.92c-.78-.8-1.57-1.6-2.42-2.32l-.43.3a.44.44 0 0 1-.64-.12L29.16 25.44l-8.22 8.07-8.1 7.98a.47.47 0 0 1-.38.09 2.47 2.47 0 0 1-1.9-1.84.45.45 0 0 1 .13-.44l4.58-4.5 8.12-7.99 8.03-7.9-.23-.22a.43.43 0 0 1-.1-.46c.07-.13.15-.24.29-.43-1.39-1.28-2.8-2.53-4.29-3.71a.45.45 0 0 1 0-.64l.86-.84c.13-.18.38-.24.59-.14.92.45 1.83.9 2.71 1.42.84.5 1.65 1.04 2.42 1.63.2-.14.41-.27.63-.4a.44.44 0 0 1 .61.1l.05.05.27-.3c.18-.18.37-.35.57-.5a.46.46 0 0 1 .46-.04c.39.21.74.48 1.04.8.17.17.33.35.47.55.12.17.21.36.25.56.01.12-.02.24-.1.33a4 4 0 0 1-.75.79l.12.12c.18.18.18.46 0 .64l-.16.24c.46.4.89.84 1.29 1.3 2.3 2.55 4.05 5.72 4.43 9.13zM34.53 15.9l1.98 1.92c-.36.6-.86 1.13-1.39 1.6-.42.39-.87.75-1.34 1.08a28 28 0 0 0-1.75-1.79 6.6 6.6 0 0 1 2.5-2.81zM28.46 13.23l-.43.43c1.32 1.06 2.6 2.2 3.85 3.34.33-.39.7-.75 1.09-1.08a28 28 0 0 0-4.51-2.69zM24.97 28.3l-8.2 8.06-4.37 4.3a2 2 0 0 1-.92-.86l7.96-7.83 8.11-7.98 3.8-3.73c-.02.5.1 1.01.34 1.46zM36.31 21.18l.2.19a62 62 0 0 1 5.26 5.83 14.6 14.6 0 0 0-5.04-8.12l-.29.32c.1.21.14.44.13.67-.01.39-.11.75-.26 1.11z"></path></svg></button><button class="sel" aria-label="AI Tutor"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"><path d="M20.78.44l1.55 5.2 5.23 1.55-5.23 1.55-1.55 5.2-1.56-5.2L14 7.19l5.22-1.55z" fill="var(--b-bg)"></path><path d="M7.22 14.06l1.56 5.2L14 20.8l-5.22 1.55-1.56 5.2-1.55-5.2L.44 20.8l5.23-1.55z" fill="var(--b-bg)"></path><path d="M3.33.44 4 2.66l2.22.66L4 3.98l-.67 2.22-.66-2.22L.44 3.32l2.23-.66zM24.67 21.8l.66 2.22 2.23.66-2.23.66-.66 2.22-.67-2.22-2.22-.66 2.22-.66z" fill="var(--b-bg)"></path><path d="M20.11 11.95l.67 2.1 1.55-5.2 5.23-1.55-3.12-.89c-2 1.22-3.55 3.21-4.33 5.54zM6.33 25.45l.67 2.1 1.56-5.2 5.22-1.55-3.11-.88c-2 1.22-3.56 3.21-4.34 5.53z" fill="currentColor" stroke="none"></path></svg></button><button aria-label="Statistics"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="14.16" cy="37.94" r="3.9"></circle><circle cx="26.75" cy="37.94" r="3.9"></circle><circle cx="39.69" cy="37.94" r="3.9"></circle><circle cx="20.44" cy="26.88" r="3.9"></circle><circle cx="33.25" cy="26.88" r="3.9"></circle><circle cx="26.75" cy="15.9" r="3.9"></circle></svg></button></div>
+    
   </div>
+</div>
+
 ````
 ````css motion:screen-css
-  :root{
-    --dark:#3a3a3a; --mono600:#858585; --white:#fff;
-    --font:"Nunito Sans","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  }
-  #phone{position:absolute;inset:0;background:#fff;border:.7px solid var(--dark);overflow:hidden;border-radius:2px;user-select:none;-webkit-user-select:none}
+/* GENERATED by tools/snapshot_chat.py from the BR-7144 feature workbench (v4-portrait). Do not edit by hand: change the feature pack and re-run. */
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,500;6..12,700&family=Inter:wght@600&display=swap");
+:root{--bg: #f3f3f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #76766f; --muted2: #a9a8a1; --line: #e2e1dc; --accent: #3b5bdb; --accent-soft: #e8edff; --ok: #2f9e44; --warn: #e67700; --open: #9a9a92; --ui: "IBM Plex Sans",system-ui,sans-serif; --mono: "IBM Plex Mono",ui-monospace,monospace; --b-ink: #3a3a3a; --b-muted: #858585; --b-bg: #ffffff; --b-font: "Nunito Sans",system-ui,sans-serif; color-scheme: light;}
+*{box-sizing: border-box;}
+button{font: inherit; color: inherit;}
+button{cursor: pointer;}
+@keyframes flash { 
+  0%, 40% { box-shadow: rgba(255, 212, 59, 0.9) 0px 0px 0px 4px; }
+  100% { box-shadow: rgba(255, 212, 59, 0) 0px 0px 0px 4px; }
+}
+@keyframes flashb { 
+  0%, 40% { background: rgba(120, 140, 255, 0.35); }
+  100% { background: transparent; }
+}
+@keyframes dotpulse { 
+  0% { box-shadow: rgba(255, 212, 59, 0.9) 0px 0px 0px 0px; }
+  100% { box-shadow: rgba(255, 212, 59, 0) 0px 0px 0px 14px; }
+}
+.bx{--b-line: #3a3a3a; --b-bg: #fff; --b-ink: #3a3a3a; --b-muted: #858585; background: var(--b-bg); color: var(--b-ink); font: 500 15px/1.4 var(--b-font);}
+.bx button{font: inherit; color: inherit;}
+.phone{width: 402px; height: 874px; border-radius: 46px; box-shadow: rgb(17, 17, 17) 0px 0px 0px 10px, rgba(0, 0, 0, 0.22) 0px 24px 60px; position: relative; overflow: hidden; display: flex; flex-direction: column;}
+.p-status{height: 40px; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 6px 32px 0px 40px; font: 600 15px / 22px Inter, system-ui, sans-serif;}
+.p-status svg{display: block;}
+.tb{flex: 0 0 auto; position: relative; padding-bottom: 8px; background: var(--b-bg); z-index: 2; transition: margin 0.2s;}
+.tb-row{display: flex; align-items: center; padding: 0px 24px;}
+.tb-row button{width: 24px; height: 24px; border: 0px; background: none; padding: 0px; display: grid; place-items: center; flex: 0 0 auto; color: var(--b-ink);}
+.tb-row .t{flex: 1 1 0%; min-width: 0px; text-align: center; padding: 12px 24px; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.tb::after{content: ""; position: absolute; left: 0px; right: 0px; bottom: 0px; height: 1px; background: var(--b-ink); transform: scaleY(0.75); transform-origin: 0px 100%;}
+.p-chat{flex: 1 1 0%; min-height: 0px; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain;}
+.p-chat::-webkit-scrollbar{display: none;}
+.cx{display: flex; flex-direction: column; gap: 8px; padding: 16px 0px 8px; min-height: 100%; justify-content: flex-end; box-sizing: border-box;}
+.tm{display: flex; flex-direction: column; gap: 12px; padding: 12px 0px 4px;}
+.tp{padding: 0px 24px; display: flex; flex-direction: column; gap: 8px;}
+.tp p{margin: 0px;}
+.tm .act{display: flex; gap: 16px; padding-left: 24px; height: 16px;}
+.tm .act button{border: 0px; background: none; padding: 0px; width: 16px; height: 16px; display: grid; place-items: center; color: var(--b-muted);}
+.tm .act svg{width: 16px; height: 16px;}
+.tm .act svg path{stroke: currentcolor;}
+.sm{display: flex; flex-direction: column; align-items: flex-end; gap: 16px; padding: 12px 24px 12px 64px;}
+.sm .ans{display: flex; flex-direction: column; gap: 8px; width: fit-content; max-width: 100%;}
+.sm .ans .tx{max-width: 100%;}
+.sm .tx{overflow-wrap: anywhere;}
+.sm.short .ans{width: auto;}
+.sm.short .tx{text-align: right;}
+.wl{height: 1px; background: var(--b-ink); transform: scaleY(0.75); transform-origin: 0px 0px;}
+.th-img, .tag, .fld{position: relative;}
+.th-img::before, .tag::before, .fld::before{content: ""; position: absolute; left: 0px; top: 0px; width: 133.334%; height: 133.334%; border: 1px solid var(--b-ink); transform: scale(0.75); transform-origin: 0px 0px; pointer-events: none; box-sizing: border-box; border-radius: inherit;}
+.fld::before{border-color: rgb(58, 58, 58);}
+.as{width: 100%; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;}
+.cap{font: 500 12px/1.4 var(--b-font); color: var(--b-muted); white-space: nowrap;}
+.th{display: block; width: 100%;}
+.th img{display: block; width: 100%; height: 100%; object-fit: cover;}
+.th-img{height: 179px; background: rgb(255, 255, 255); padding: 4px 4px 16px; box-sizing: border-box; box-shadow: 3px 3px 0 var(--b-ink);}
+.th-img .ph{display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden;}
+.th-doc{aspect-ratio: 321 / 183; position: relative;}
+.docsvg{position: absolute; inset: 0px; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 3px 0 var(--b-ink));}
+.docsvg .dsh{fill: var(--b-ink);}
+.docsvg .dln{fill: none; stroke: var(--b-ink); stroke-width: 0.75; vector-effect: non-scaling-stroke;}
+.docsvg .dfold{fill: rgb(255, 255, 255); stroke: var(--b-ink); stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke;}
+@keyframes sp { 
+  100% { transform: rotate(360deg); }
+}
+.tag{font-style: ; font-variant-ligatures: ; font-variant-caps: ; font-variant-numeric: ; font-variant-east-asian: ; font-variant-alternates: ; font-variant-position: ; font-variant-emoji: ; font-weight: ; font-stretch: ; font-size: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; padding: 8px; line-height: 1;}
+@keyframes bl { 
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.ci{flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 4px 24px 8px; background: none; z-index: 2; position: relative; margin-top: calc(-1 * var(--ci-h,68px));}
+.cx{padding-bottom: calc(8px + var(--ci-h,68px));}
+.ci .pl{width: 32px; height: 32px; border-radius: 50%; border: 0px; padding: 0px; background: var(--b-ink); color: var(--b-bg); display: grid; place-items: center; flex: 0 0 auto;}
+.ci .pl svg{width: 16px; height: 16px;}
+.ci .pl svg path{stroke: currentcolor;}
+.fld{flex: 1 1 0%; min-width: 0px; display: flex; align-items: center; gap: 8px; background: rgb(255, 255, 255); border-radius: 50px; padding: 6px 6px 6px 12px;}
+.fld input{flex: 1 1 0%; min-width: 0px; border: 0px; outline: 0px; background: none; font: 500 14px/1.4 var(--b-font); color: rgb(58, 58, 58); padding: 4px;}
+.fld input::placeholder{color: rgb(133, 133, 133);}
+.fld .snd{width: 30px; height: 30px; border-radius: 50%; border: 0px; padding: 0px; background: rgb(58, 58, 58); color: rgb(255, 255, 255); display: grid; place-items: center; flex: 0 0 auto;}
+.fld .snd svg{width: 16px; height: 16px;}
+.p-tabs{height: 92px; flex: 0 0 auto; margin-top: -12px; z-index: 3; clip-path: polygon(0px 11.2px, 100% 0.2px, 100% 100%, 0px 100%); display: flex; justify-content: center; gap: 12px; padding-top: 10px; padding-bottom: 26px; box-sizing: border-box; position: relative; background: var(--b-bg);}
+.p-tabs .tline{left: 0px; top: 0px; width: 100%; height: 12px; color: var(--b-ink); position: absolute !important;}
+.p-tabs button{width: 53px; height: 53px; border: 0px; background: none; padding: 0px; display: grid; place-items: center; position: relative;}
+.p-tabs .sel::before{content: ""; position: absolute; left: 3px; right: 4px; bottom: 6px; height: 22px; border-radius: 50%; background: radial-gradient(var(--b-ink) .9px,transparent 1.3px) 0 0/4px 4px; opacity: 0.55;}
+.p-tabs svg{position: relative;}
+.tb, .ci, .p-tabs{transition: margin 0.22s, opacity 0.22s;}
+.ci:has(+ .p-tabs){padding-bottom: 20px;}
+.as:not(:has(.ld)){cursor: pointer;}
+@keyframes vwin { 
+  0% { transform: translateY(30px); opacity: 0; }
+}
+@keyframes vwr { 
+  0% { transform: translateX(40%); opacity: 0; }
+}
+@keyframes vwl { 
+  0% { transform: translateX(-40%); opacity: 0; }
+}
+@keyframes inkinf { 
+  0% { background-image: radial-gradient(rgb(58, 58, 58) 0.8px, transparent 1.1px); background-size: 6px 6px; }
+  25% { background-image: radial-gradient(rgb(58, 58, 58) 1.1px, transparent 1.4px); background-size: 5px 5px; }
+  50% { background-image: radial-gradient(rgb(58, 58, 58) 1.3px, transparent 1.7px); background-size: 4px 4px; }
+  75%, 100% { background-image: radial-gradient(rgb(58, 58, 58) 1.5px, transparent 1.9px); background-size: 3px 3px; }
+}
+.phone{text-wrap: pretty;}
+.th-img::before{border-color: var(--b-line);}
+.docsvg .dln, .docsvg .dfold{stroke: var(--b-line);}
+.docsvg .dsh{fill: var(--b-line);}
+.phone.nocap .as .cap{display: none;}
+.th-doc .pg{display: none;}
+.phone.pagetag .th-doc .pg{display: block; position: absolute; right: 12px; bottom: 10px; z-index: 1; background: rgb(255, 255, 255); color: rgb(58, 58, 58);}
+.phone.pagetag .th-doc .pg::before{border-color: rgb(58, 58, 58);}
+.phone.portrait .as-doc .th-doc{width: 170px; aspect-ratio: 170 / 240;}
+.phone.portrait .as-image .th-img{width: 180px; height: 240px;}
+.th-doc .pg.tag{align-items: center; gap: 4px;}
+.phone.pagetag .th-doc .pg{display: flex;}
+.th-img, .fld{position: relative;}
+.th-img::before, .fld::before{content: ""; position: absolute; left: 0px; top: 0px; width: 133.334%; height: 133.334%; border: 1px solid var(--b-ink); transform: scale(0.75); transform-origin: 0px 0px; pointer-events: none; box-sizing: border-box; border-radius: inherit;}
+.th-doc .dink{position: absolute; inset: 0px; clip-path: polygon(0px 0px, 90.6% 0px, 90.6% 13.5%, 98.8% 13.5%, 98.8% 97.7%, 0px 97.7%); pointer-events: none;}
+.th-doc .dink .ink{display: block; width: 100%; height: 100%;}
+.ink{display: block; width: 100%; height: 100%; background-color: rgb(255, 255, 255); background-image: radial-gradient(rgb(58, 58, 58) 0.8px, transparent 1.1px); background-size: 6px 6px;}
+.ink.inf{animation: 2.4s steps(1) 0s infinite alternate none running inkinf;}
+ .th-doc .dink .ink{padding: 2px; box-sizing: border-box; background-color: transparent; background-clip: content-box; background-origin: content-box;}
+.phone.portrait .th-doc .dink{clip-path: polygon(0px 0px, 82.4% 0px, 82.4% 10.3%, 97.4% 10.3%, 97.4% 98.2%, 0px 98.2%);}
+body.native .phone{position: fixed; left: 0px; top: var(--vvtop,0px); width: 100vw; height: var(--vvh,100dvh); border-radius: 0px; box-shadow: none; padding-top: env(safe-area-inset-top);}
+body.native .p-tabs{padding-top: 10px; padding-bottom: 26px; height: 92px;}
+body.native .p-status{display: none;}
+@media (prefers-reduced-motion: reduce){.tb, .ci, .p-tabs{transition: opacity 0.15s;}
+.ink.inf{animation: auto ease 0s 1 normal none running none; background-image: radial-gradient(rgb(58, 58, 58) 1.1px, transparent 1.4px); background-size: 5px 5px;}}
+/* ---- motion workbench frame (own rules; everything above is taken from the feature workbench) ---- */
+#phone{position:absolute;inset:0;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
+#phone > .phone{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none!important;top:0!important;padding-top:0}
+body.native #phone > .phone{padding-top:env(safe-area-inset-top)}
+body.native #phone > .phone .p-status{display:none}
+[data-ink]{cursor:pointer}
+.th-img .ph{position:relative}
+[data-ink-surf]{position:absolute;inset:0;pointer-events:none}
+[data-ink-surf] canvas{display:block;width:100%;height:100%}
+#touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(58,58,58,.18);pointer-events:none;opacity:0;z-index:20}
 
-  /* ---------- status bar + header ---------- */
-  #status{position:absolute;left:0;top:0;width:100%;height:40px}
-  #status .time{position:absolute;left:30px;top:15px;font:600 15px/22px Inter,system-ui,sans-serif}
-  #status svg{position:absolute;right:12px;top:22px}
-  #header{position:absolute;left:0;top:72px;width:100%;height:38px;display:flex;align-items:center;padding:0 24px}
-  #header h1{flex:1;text-align:center;font:700 20px/1.2 var(--font)}
-  .ibtn{background:none;border:0;cursor:pointer;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--dark)}
-
-  /* ---------- BR-7144 chat (Figma: Chat_TutorMessage / Chat_StudentMessage, attachment previews 12495:98454) ---------- */
-  #chat{position:absolute;left:0;right:0;top:130px;bottom:110px;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:0 24px}
-  #chat .tm{font:500 15px/1.4 var(--font);color:var(--dark)}
-  .sm{display:flex;flex-direction:column;align-items:flex-end;gap:16px;padding-left:40px}
-  .sm .tx{font:500 15px/1.4 var(--font);color:var(--dark)}
-  .sm .wl{align-self:stretch;height:.75px;background:var(--dark);margin-top:-8px}
-  .att{position:relative;cursor:pointer}
-  .att .surf{position:absolute;overflow:hidden}
-  .att img,.att canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-  .att img{object-fit:cover;object-position:top}
-  .att.doc{width:170px;height:240px}
-  .att.doc .surf{left:0;top:0;width:166.1px;height:235.8px}
-  .att.doc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-  .att.doc .pg-back path{fill:var(--dark)} .att.doc .pg-back path.paper{fill:#fff}
-  .att.doc .pg-front .ln{fill:none;stroke:var(--dark);stroke-width:.75} .att.doc .pg-front .sh{fill:var(--dark)} .att.doc .pg-front .fold{fill:#fff;stroke:var(--dark);stroke-width:.75}
-  .att.photo{width:200px;height:200px;background:#fff;box-shadow:3px 3px 0 var(--dark)}
-  .att.photo::after{content:"";position:absolute;left:0;top:0;width:133.334%;height:133.334%;border:1px solid var(--dark);transform:scale(.75);transform-origin:0 0;pointer-events:none;box-sizing:border-box}
-  .att.photo .surf{left:4px;top:4px;right:4px;bottom:16px}
-  /* input field: BR-7147, out of scope here, so drawn as a quiet placeholder */
-  #input{position:absolute;left:24px;right:24px;bottom:44px;display:flex;gap:12px;align-items:center;opacity:.35}
-  #input .plus{width:42px;height:42px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font:400 22px/1 var(--font)}
-  #input .field{flex:1;height:48px;border:1px solid var(--dark);border-radius:24px;display:flex;align-items:center;padding:0 20px;font:500 15px var(--font);color:var(--mono600)}
-  #touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(58,58,58,.18);pointer-events:none;opacity:0;z-index:20}
 ````
 ````js motion:engine
 /* motion:engine — BR-7144 · ink-dot loader for attachment previews (Animation Workbench contract animation@1.0.0)
@@ -184,8 +264,10 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
 
   /* ---------- view ---------- */
   function mount(phone, api){
-    const surfs = [...phone.querySelectorAll('.att')].map(a=>{ const sf = a.querySelector('.surf'), cv = a.querySelector('canvas'), img = a.querySelector('img');
-      return {a, sf, cv, img, ctx:cv.getContext('2d'), w:0, h:0, cache:{}}; });
+    /* the screen is the feature workbench's own chat (tools/snapshot_chat.py): [data-ink] attachment, [data-ink-surf] canvas area,
+       [data-ink-file] the parts of the real file that fade in (image, page tag) */
+    const surfs = [...phone.querySelectorAll('[data-ink]')].map(a=>{ const sf = a.querySelector('[data-ink-surf]'), cv = sf.querySelector('canvas'), files = [...a.querySelectorAll('[data-ink-file]')];
+      return {a, sf, cv, img:{style:{set opacity(v){ files.forEach(f=>{ f.style.opacity = v; }); }}}, ctx:cv.getContext('2d'), w:0, h:0, cache:{}}; });
     const dpr = 3;
     function size(o){ const w = o.sf.offsetWidth, h = o.sf.offsetHeight; if(w!==o.w || h!==o.h){ o.w = w; o.h = h; o.cv.width = Math.round(w*dpr); o.cv.height = Math.round(h*dpr); o.ctx.setTransform(dpr,0,0,dpr,0,0); o.cache = {}; } }
     function paint(o, vr, seed, fr){
@@ -207,10 +289,13 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
       const ox = (o.w % g.gap)/2 + g.gap/2, oy = (o.h % g.gap)/2 + g.gap/2;
       for(let y=oy; y<o.h; y+=g.gap) for(let x=ox; x<o.w; x+=g.gap){ c.beginPath(); c.arc(x, y, g.r, 0, 6.2832); c.fill(); }
       c.globalAlpha = 1; }
+    /* like the feature workbench: the chat sits scrolled to the newest message */
+    const ch = phone.querySelector('.p-chat'), toEnd = ()=>{ if(ch) ch.scrollTop = ch.scrollHeight; };
+    toEnd(); requestAnimationFrame(toEnd); window.addEventListener('resize', toEnd); phone.querySelectorAll('img').forEach(i=>i.addEventListener('load', toEnd));
     surfs.forEach(o=>o.a.addEventListener('click',()=>api.play(api.kind(), undefined, true)));   // tap an attachment: send again
     function rest(){ surfs.forEach(o=>{ size(o); o.ctx.clearRect(0,0,o.w,o.h); o.img.style.opacity = 1; }); }
     return { enter(){}, draw(model, fr){ const vr = api.variant(); surfs.forEach((o,i)=>paint(o, vr, (model.seed||1)+i, fr)); }, reset: rest,
-      specTargets(){ return [['Document preview', phone.querySelector('.att.doc')], ['Photo preview', phone.querySelector('.att.photo')], ['Student text', phone.querySelector('.sm .tx')]]; } }; }
+      specTargets(){ return [['Document preview', phone.querySelector('[data-ink-kind=doc]')], ['Photo preview', phone.querySelector('[data-ink-kind=photo]')], ['Student text', phone.querySelector('.sm .tx')]]; } }; }
 
   const resetAfter = ()=>false;                     // the loader ends on the sent message (real files visible)
   function elements(){ return {surfaces:['document preview (portrait page, inside the page outline)','photo preview (inside the white frame)'], triggers:{all:'the message is sent'}}; }

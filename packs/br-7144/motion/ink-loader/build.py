@@ -7,7 +7,7 @@ rd = lambda p: open(p, encoding='utf-8').read()
 engine = rd('source/engine.js')
 open('out/motion-engine.js','w').write(engine)
 manifest = {"format":"motion-package/1","id":"br-7144-ink-loader","title":"BR-7144 · Ink-dot loader","screen":"AI Tutor chat, student message with attachments",
-  "valuesRevision":1,"artboard":{"w":402,"h":874,"statusBar":40},"fonts":"Nunito Sans 500 / 700 (Google Fonts); Inter 600 for the status-bar time",
+  "valuesRevision":1,"artboard":{"w":402,"h":874,"statusBar":40},"native":True,"fonts":"Nunito Sans 500 / 700 (Google Fonts); Inter 600 for the status-bar time",
   "fontLinks":["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700&display=swap"],
   "variants":[{"id":"A","name":"V1","about":"Scatter: dots appear at random"},{"id":"B","name":"V2","about":"Seep: ink soaks up the paper from the bottom"},{"id":"C","name":"V3","about":"Grid: the feature workbench loader; the whole grid gets denser, smooth or stepped"}],
   "defaultVariant":"A","defaultAnimation":"known",

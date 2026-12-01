@@ -32,3 +32,6 @@ Optional hooks (only when the screen needs them):
 - `prepareRun(variant, kind, runs, newSeed)`: what a chip replay needs (e.g. Back needs an Open)
 - `resetAfter(kind)` (or `resetAtEnd` in the manifest): end on the resting screen
 - `compareVectors(ref, got)` → `{n, bad}`; `keyframe(frame, t)`, `keyframeHead(model)`; `layoutStates(variant)`; `packageMarkdown(ctx)`; `elements()`, `refParams()`
+
+## Native phone view (1.0.5)
+Set `"native": true` in the manifest when the screen lays out fluidly (flex, no fixed 402 × 874 positions). On a phone (`#prototype`, width ≤ 600) the stage then fills the visual viewport unscaled and `body.native` is set; the screen hides its own status bar there and pads the top with `env(safe-area-inset-top)`. Easiest way to get a fluid screen: take it from the feature workbench (see packs/br-7144/motion/ink-loader/tools/snapshot_chat.py).

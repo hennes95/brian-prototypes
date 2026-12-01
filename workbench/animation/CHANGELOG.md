@@ -1,4 +1,6 @@
 # Animation Workbench shell
+## 1.0.5 (01.12.26)
+- Native phone view like the feature workbench: with `manifest.native: true` the prototype on a phone fills the screen at 100 % (full width, visual-viewport height, real status bar, safe areas) instead of a scaled artboard. Fixed artboards without the flag keep the scaled view.
 ## 1.0.4 (01.12.26)
 - Shorter phone link: values travel as plain `key:value` pairs (curves as `duration_bounce`) instead of base64 JSON, and the QR code uses error-correction level L. About half the length; old `&s=` links still open.
 ## 1.0.3 (01.12.26)

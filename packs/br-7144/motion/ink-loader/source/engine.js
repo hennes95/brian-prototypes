@@ -89,8 +89,10 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
 
   /* ---------- view ---------- */
   function mount(phone, api){
-    const surfs = [...phone.querySelectorAll('.att')].map(a=>{ const sf = a.querySelector('.surf'), cv = a.querySelector('canvas'), img = a.querySelector('img');
-      return {a, sf, cv, img, ctx:cv.getContext('2d'), w:0, h:0, cache:{}}; });
+    /* the screen is the feature workbench's own chat (tools/snapshot_chat.py): [data-ink] attachment, [data-ink-surf] canvas area,
+       [data-ink-file] the parts of the real file that fade in (image, page tag) */
+    const surfs = [...phone.querySelectorAll('[data-ink]')].map(a=>{ const sf = a.querySelector('[data-ink-surf]'), cv = sf.querySelector('canvas'), files = [...a.querySelectorAll('[data-ink-file]')];
+      return {a, sf, cv, img:{style:{set opacity(v){ files.forEach(f=>{ f.style.opacity = v; }); }}}, ctx:cv.getContext('2d'), w:0, h:0, cache:{}}; });
     const dpr = 3;
     function size(o){ const w = o.sf.offsetWidth, h = o.sf.offsetHeight; if(w!==o.w || h!==o.h){ o.w = w; o.h = h; o.cv.width = Math.round(w*dpr); o.cv.height = Math.round(h*dpr); o.ctx.setTransform(dpr,0,0,dpr,0,0); o.cache = {}; } }
     function paint(o, vr, seed, fr){
@@ -112,10 +114,13 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
       const ox = (o.w % g.gap)/2 + g.gap/2, oy = (o.h % g.gap)/2 + g.gap/2;
       for(let y=oy; y<o.h; y+=g.gap) for(let x=ox; x<o.w; x+=g.gap){ c.beginPath(); c.arc(x, y, g.r, 0, 6.2832); c.fill(); }
       c.globalAlpha = 1; }
+    /* like the feature workbench: the chat sits scrolled to the newest message */
+    const ch = phone.querySelector('.p-chat'), toEnd = ()=>{ if(ch) ch.scrollTop = ch.scrollHeight; };
+    toEnd(); requestAnimationFrame(toEnd); window.addEventListener('resize', toEnd); phone.querySelectorAll('img').forEach(i=>i.addEventListener('load', toEnd));
     surfs.forEach(o=>o.a.addEventListener('click',()=>api.play(api.kind(), undefined, true)));   // tap an attachment: send again
     function rest(){ surfs.forEach(o=>{ size(o); o.ctx.clearRect(0,0,o.w,o.h); o.img.style.opacity = 1; }); }
     return { enter(){}, draw(model, fr){ const vr = api.variant(); surfs.forEach((o,i)=>paint(o, vr, (model.seed||1)+i, fr)); }, reset: rest,
-      specTargets(){ return [['Document preview', phone.querySelector('.att.doc')], ['Photo preview', phone.querySelector('.att.photo')], ['Student text', phone.querySelector('.sm .tx')]]; } }; }
+      specTargets(){ return [['Document preview', phone.querySelector('[data-ink-kind=doc]')], ['Photo preview', phone.querySelector('[data-ink-kind=photo]')], ['Student text', phone.querySelector('.sm .tx')]]; } }; }
 
   const resetAfter = ()=>false;                     // the loader ends on the sent message (real files visible)
   function elements(){ return {surfaces:['document preview (portrait page, inside the page outline)','photo preview (inside the white frame)'], triggers:{all:'the message is sent'}}; }

@@ -11608,7 +11608,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 }</script>
 <script>
-/* Animation Workbench shell (animation@1.0.4). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.5). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -12042,6 +12042,13 @@ Apply these values as the new defaults in the ${hookName} call.`;
   function fit(){
     const tl = $('tl'), tlh = tl.offsetHeight+24; document.body.style.setProperty('--tlh', tlh+'px');
     if(!pkg) return; const a = pkg.manifest.artboard;
+    /* 1.0.5 native phone view, same as the feature workbench: on a phone the screen IS the app (full width, real status bar,
+       no scaling). Only for packages whose screen lays out fluidly (manifest.native:true); fixed artboards keep the scaled view. */
+    const nat = PROTO && !!pkg.manifest.native && window.innerWidth<=600; document.body.classList.toggle('native', nat);
+    if(nat){ const vv = window.visualViewport, st = $('stage'), de = document.documentElement.style;
+      de.setProperty('--vvh', (vv ? vv.height : innerHeight)+'px'); de.setProperty('--vvtop', (vv ? vv.offsetTop : 0)+'px');
+      st.style.cssText += ';position:fixed;left:0;top:var(--vvtop,0px);width:100vw;height:var(--vvh,100dvh);transform:none';
+      protoK = 1; if(REALKB && (window.scrollY || window.scrollX)) window.scrollTo(0,0); return; }
     if(PROTO){ // on the home screen iOS draws the real status bar above the page, so the artboard's own status-bar strip is cropped
       const home = navigator.standalone===true || matchMedia('(display-mode: standalone)').matches, sb = home ? (a.statusBar||0) : 0;
       const typing = REALKB && document.activeElement && document.activeElement.tagName==='INPUT';
@@ -12372,9 +12379,13 @@ body.proto #phone{box-shadow:none!important}
 
 body.proto #touch{display:none!important}
 
+/* 1.0.5 native phone view (manifest.native): the screen fills the phone, page never scrolls */
+html:has(body.native),body.native{overflow:hidden;height:100%;overscroll-behavior:none;background:#fff}
+body.native #wrap,body.native .wrap{transform:none!important}
+
 </style>
 <script>
-/* Animation Workbench UI layer (animation@1.0.4). Generic: everything about dials and clips comes from the engine
+/* Animation Workbench UI layer (animation@1.0.5). Generic: everything about dials and clips comes from the engine
    (panel(...).tweaks[].role and timeline(...)); nothing here knows a dial name. */
 (function(){
   const $ = id=>document.getElementById(id);
