@@ -11608,7 +11608,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 }</script>
 <script>
-/* Animation Workbench shell (animation@1.0.2). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.3). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -11783,6 +11783,52 @@ Apply these values as the new defaults in the ${hookName} call.`;
       clearTimeout(dkTimer); dkTimer = setTimeout(()=>{ if(model){ tNow = 0; play(); } },90);   // every change replays the animation
     });
   }
+
+  /* ================= COPY / PASTE a panel (Hannes 01.12): the panel's copy icon also keeps its values here; ⌘V on any other
+     animation or variant of this workbench pastes every value that has a match (same name and unit; curves onto curves).
+     Total duration and interaction values stay with their own animation. Nothing is saved: the regular Save flow applies. */
+  let MACRO = null;
+  const cl = v=>JSON.parse(JSON.stringify(v));
+  const norm = l=>String(l||'').toLowerCase().replace(/\s*\([^)]*\)\s*$/,'').trim();
+  function macroItems(vr,kd){ const p = (E.panelAll||E.panel)(vr,kd) || {tweaks:[],springs:[]};
+    return {tw:p.tweaks.filter(t=>t.role!=='duration' && t.role!=='interaction'), sp:p.springs||[]}; }
+  function copyMacro(){ if(!pkg || !E) return; const it = macroItems(variant,kind);
+    MACRO = {from:vName(variant)+' · '+aName(kind), tw:it.tw.map(t=>({label:norm(t.label), unit:t.unit||'', v:cl(V[t.k])})), sp:it.sp.map(s=>({label:norm(s.label), v:cl(V[s.k])}))};
+    toast('Copied '+MACRO.from+'. Press ⌘V on another animation or variant to paste.'); }
+  function pasteMacro(){
+    if(!MACRO){ toast('Nothing copied yet: click the copy icon of a panel first.'); return; }
+    const it = macroItems(variant,kind), prev = {}, set = (k,v)=>{ prev[k] = cl(V[k]); V[k] = v; };   // V is set here and again via the panel in apply()
+    let n = 0;
+    it.tw.forEach(t=>{ const m = MACRO.tw.find(x=>x.label===norm(t.label) && x.unit===(t.unit||'')); if(!m) return;
+      const v = typeof m.v==='number' && t.min!==undefined ? clamp(m.v, t.min, t.max) : cl(m.v); set(t.k, v); n++; });
+    const freeSrc = MACRO.sp.slice(), unmatched = [];
+    it.sp.forEach(s=>{ const i = freeSrc.findIndex(x=>x.label===norm(s.label)); if(i>=0){ set(s.k, cl(freeSrc[i].v)); freeSrc.splice(i,1); n++; } else unmatched.push(s); });
+    unmatched.forEach((s,i)=>{ if(freeSrc[i]){ set(s.k, cl(freeSrc[i].v)); n++; } });   // curve onto curve, in panel order
+    const total = it.tw.length + it.sp.length;
+    if(!n){ toast('Nothing in '+vName(variant)+' · '+aName(kind)+' matches the values from '+MACRO.from+'.'); return; }
+    const now = {}; Object.keys(prev).forEach(k=>{ now[k] = cl(V[k]); });
+    /* write through the open panel (DialKit keeps its own copy of a panel's values), so the sliders and V stay in step */
+    const apply = vals=>{ const byKey = {}; Object.keys(LAB).forEach(l=>{ byKey[LAB[l]] = l; }); const dk = {};
+      Object.keys(vals).forEach(k=>{ V[k] = cl(vals[k]); if(byKey[k]) dk[byKey[k]] = SPR[k] ? Object.assign({type:'spring'}, vals[k]) : vals[k]; });
+      try{ if(dkKit && Object.keys(dk).length) dkKit.setValues(dk); }catch(e){}
+      save(); onTweak(); if(model){ tNow = 0; play(); } };
+    apply(now);
+    toast('Pasted '+n+' of '+total+' values from '+MACRO.from+'.', 'Undo', ()=>{ apply(prev); toast('Paste undone.'); });
+  }
+  document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('button[title="Copy parameters"]'); if(b) copyMacro(); }, true);
+  document.addEventListener('keydown', e=>{
+    if(PROTO || !(e.metaKey||e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase()!=='v') return;
+    const t = e.target; if(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault(); pasteMacro(); });
+  function toast(msg, action, onAction){
+    let el = $('mwbToast'); if(!el){ el = document.createElement('div'); el.id = 'mwbToast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:calc(var(--tlh,100px) + 16px);transform:translateX(-50%);z-index:2147483602;display:flex;gap:12px;align-items:center;background:#222;color:#fff;border-radius:10px;padding:9px 12px;font:500 12px/1.4 var(--ui,system-ui);box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:min(560px,calc(100vw - 32px))';
+      document.body.appendChild(el); }
+    el.innerHTML = ''; const sp = document.createElement('span'); sp.textContent = msg; el.appendChild(sp);
+    if(action){ const b = document.createElement('button'); b.type = 'button'; b.textContent = action;
+      b.style.cssText = 'background:#fff;color:#000;border:0;border-radius:6px;padding:4px 10px;font:600 12px var(--ui,system-ui);cursor:pointer';
+      b.addEventListener('click', ()=>{ el.hidden = true; onAction(); }); el.appendChild(b); }
+    el.hidden = false; clearTimeout(el._t); el._t = setTimeout(()=>{ el.hidden = true; }, action ? 6000 : 3500); }
 
   /* ================= PERSISTENCE: browser + artifact db (so Claude can read the values) ================= */
   let dbDoc = null, syncT = null;
@@ -12008,7 +12054,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
   window.__mwb = { model:()=>model, V:()=>V, dk:()=>dkKit, LAB:()=>LAB, pkg:()=>pkg, play, pause, gotoKind, setVariant,
     seek:t=>{ if(!model) return; if(!tlMode) enterTimeline(); pause(); tNow = t; draw(); updateBar(); },
     retime:()=>{ save(); onTweak(); clearTimeout(dkTimer); dkTimer = setTimeout(()=>{ if(model){ tNow = 0; play(); } },90); },
-    packageMarkdown, exportJSON:m=>exportJSON(m), engine:()=>E, values:()=>V, setRun:(vr,kd,run)=>{ ks[vr][kd] = run; },
+    copyMacro, pasteMacro, packageMarkdown, exportJSON:m=>exportJSON(m), engine:()=>E, values:()=>V, setRun:(vr,kd,run)=>{ ks[vr][kd] = run; },
     show:(vr,kd,run,t)=>{ if(variant!==vr){ variant = vr; buildTabs(); } ks[vr][kd] = run; const kc = kind!==kd; kind = kd; model = modelFor(vr,kd); if(kc) renderPanel(); pause(); enterTimeline(); tNow = t; draw(); updateBar(); return model.dur; }, modelFor:(vr,kd,K)=>E.modelFor(vr,kd,K), state:()=>({variant,kind,tNow,opened,tlMode})};
   updateBar(); fit(); boot();
 })();
@@ -12321,7 +12367,7 @@ body.proto #touch{display:none!important}
 
 </style>
 <script>
-/* Animation Workbench UI layer (animation@1.0.2). Generic: everything about dials and clips comes from the engine
+/* Animation Workbench UI layer (animation@1.0.3). Generic: everything about dials and clips comes from the engine
    (panel(...).tweaks[].role and timeline(...)); nothing here knows a dial name. */
 (function(){
   const $ = id=>document.getElementById(id);

@@ -1,4 +1,6 @@
 # Animation Workbench shell
+## 1.0.3 (01.12.26)
+- Copy / paste a panel within one workbench: the panel's copy icon also keeps its values; ⌘V on any other animation or variant pastes every value with a match (same name and unit; curves onto curves), skipping total duration and interaction values. Toast "Pasted n of m values from …" with Undo; nothing is saved automatically.
 ## 1.0.2 (01.12.26)
 - Phone view: two-finger tap shows the animations (top) and variants (bottom) to switch, like the feature workbench's phone build (`_shared/phonesw.js`, now configurable via `window.PSW`). Tap a pill to switch, tap outside to hide.
 ## 1.0.1 (01.12.26)
