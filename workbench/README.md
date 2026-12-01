@@ -34,3 +34,9 @@ See `workbench/feature/PACK-API.md`.
 ## Design systems
 
 Teacher screens in a pack use the Brian Teacher Design System by default (Hannes 24.11): add `"designSystems": ["brian-teacher"]` to `pack.json` and put `ds-teacher` on the root of each teacher screen. Student screens never get it. See `design-systems/README.md`.
+
+## Animation workbench
+- Shell: `workbench/animation/<version>/` (base page, `shell.js`, `ui.js`, `ui.css`). Never contains anything about a ticket.
+- Per animation a motion package in the ticket's pack (`packs/<ticket>/motion/<animation>/workbench.json`); contract: `workbench/animation/MOTION-API.md`.
+- `python3 tools/assemble_motion.py <workbench.json>` → `dist/<out>/`; publish its contents as the animation's artifact.
+- 1.0.0 was extracted from the BR-7001 workbench (its ticket-specific parts moved into the BR-7001 engine); BR-7001 builds on it unchanged (same vectors, same package export).

@@ -7,4 +7,5 @@ python3 gen_ref.py                          # values.json -> out/ref_v3.out.ts +
 node --experimental-strip-types --no-warnings check/parity.mjs   # TS port vs engine test vectors (stops on mismatch)
 tsc --noEmit --strict --target es2022 --lib es2022,dom out/ref_check.ts && rm -f out/ref_check.ts && echo "Types: OK"
 python3 assemble.py                         # -> out/motion-package.md + out/index.html (workbench)
+python3 ../../../tools/assemble_motion.py workbench.json   # -> dist/br-7001-motion/ on the shared shell (workbench/animation/)
 if [ "${1:-}" = "--push-phone" ]; then python3 push_phone.py; fi   # -> br-7001/motion/use-case-blocks/ (phone build)

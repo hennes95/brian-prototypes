@@ -1,0 +1,34 @@
+# Animation Workbench · motion package contract (animation@1.0.0)
+
+The shell (`workbench/animation/<version>/`) is the same for every ticket. A ticket only brings a **motion package**:
+what animations exist (the chips), the variants, the dials and their values, the screen and the engine.
+
+## Files per animation (in the ticket's pack, e.g. `packs/br-7144/motion/ink-loader/`)
+- `workbench.json`: `{shell:"animation@1.0.0", ticket, title, package, engine, out, assets?, artifact?, phone?, feature?}`
+- the package (`motion-package.md`) and its engine as a file (`motion-engine.js`), usually built from `source/` by the pack's `build.py`
+- Build: `python3 tools/assemble_motion.py packs/<ticket>/motion/<animation>/workbench.json` → `dist/<out>/` (publish its contents)
+
+## motion-package.md
+Fenced blocks ` ````<lang> motion:<name> ` … ` ```` `:
+- `manifest` (JSON): `format:"motion-package/1"`, `id`, `title`, `artboard:{w,h,statusBar}`, `fontLinks`, `variants:[{id,name,about}]`,
+  `defaultVariant`, `defaultAnimation`, `animations:[{id,name,trigger,variants?,resetAtEnd?}]`, `interactionDefaults:{pressMs}`,
+  `values` (all dial values), `vectors` (test vectors per variant), `keyframeFormat`
+- `screen-html`, `screen-css`: the screen; must contain `#phone`
+- `engine` (JS): defines `MotionEngine.create(ctx)`; `ctx.spring` = Motion's `spring()`
+- optional: `screen-dart`, `screen-react`, `ref-ts`, `ref-dart` (passed through to the export)
+- prose `<!-- motion:rules -->…<!-- /motion:rules -->`: rules for developers
+
+## Engine (returned by `create`)
+Required:
+- `setValues(V)`, `values()`, `defaults()`
+- `panel(variant, animation)` → `{tweaks:[{k,label,def,min,max,step,unit,what,role}], springs:[{k,label,def}]}`; role = `duration` (first, key starts with `dur`) · `feel` · `timing` (timeline only) · `interaction` (settings popover)
+- `timeline(variant, animation)` → `{tap?:{k}, total:{k,natural}, lanes:[{lane,a,b,locked?,note?,start?:{k,base,per},end?:{k,base,per}}]}`; a draggable edge sets `value = (t − base) / per`
+- `modelFor(variant, animation, runs)` → `{kind, dur, motionEnd, tapLead, seed, at(t) → frame}` (pure function of time; `runs[variant][animation]` holds the seed and trigger data)
+- `vectors(variant, values)` → JSON; the shell compares every number with the manifest's `vectors` (tolerance 0.011)
+- `mount(phoneEl, api)` → `{enter(model), draw(model, frame), reset(), specTargets?(state)}`
+
+Optional hooks (only when the screen needs them):
+- `handlers(api)` → screen events (e.g. `onBlock`), merged into `api` for `mount`. `api` = `play(kind, extra, real)`, `rest()`, `runs()`, `model()`, `kind()`, `tNow()`, `tlMode()`, `opened()`, `variant()`, `modelFor(kind, runs?)`, `realKeyboard`, `scale()`
+- `prepareRun(variant, kind, runs, newSeed)`: what a chip replay needs (e.g. Back needs an Open)
+- `resetAfter(kind)` (or `resetAtEnd` in the manifest): end on the resting screen
+- `compareVectors(ref, got)` → `{n, bad}`; `keyframe(frame, t)`, `keyframeHead(model)`; `layoutStates(variant)`; `packageMarkdown(ctx)`; `elements()`, `refParams()`

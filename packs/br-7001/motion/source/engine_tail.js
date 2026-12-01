@@ -536,7 +536,127 @@ __CHAT__
     textLayers:['intro (headline + illustration + subtitle)','student message (avatar + name, text)','tutor message (avatar + name, dots → reply)'],
     triggers:{open:'tap a block (touch point = block centre)', back:'tap “+” in the header at ['+PLUS_PT+']', enter:'tap the AI Tutor tab at ['+TAB_PT+']'}}; }
 
-  return { id:'ai-tutor-blocks', setValues, values:()=>V, defaults:()=>JSON.parse(JSON.stringify(DEF)), catalogue:()=>CAT,
+
+  /* ================= WORKBENCH ADAPTER (animation@1.0.0): what is specific to this screen, kept out of the shell ================= */
+  // what a tap on the screen starts (the shell passes a generic api: play, rest, runs, model, kind, tNow, tlMode, opened, variant, modelFor)
+  function handlers(api){
+    const ks = ()=>api.runs(), m = ()=>api.model();
+    return {
+      onBlock: i=>{ if(api.opened()) return; api.play('open',{i},true); },
+      onPlus: ()=>{ if(!api.opened()) return;
+        if(api.tlMode() && m() && m().kind!=='open'){ api.rest(); return; }
+        if(m() && m().kind==='send' && ks().send){ api.play('back',{from:'send',fromT:api.tNow()},true); return; }
+        if(m() && m().kind==='focus'){ api.play('blur',{fromT:api.tNow()},true); return; }
+        if(ks().open) api.play('back',{fromT:(api.tlMode()&&api.kind()==='open') ? api.tNow() : Infinity},true); else api.rest(); },
+      onTab: ()=>api.play('enter',undefined,true),
+      onField: ()=>{ if(!api.modelFor('focus',{[api.variant()]:{focus:{seed:1}}})) return;              // only variants that have Focus
+        if(!api.opened() || (m() && (m().kind==='blur' || m().kind==='enter'))) api.play('focus',undefined,true); },
+      onSend: text=>{ if(api.opened() && m() && m().kind==='focus' && text) api.play('send',{text},true); },
+      onOutside: ()=>{ if(api.opened() && m() && m().kind==='focus') api.play('blur',{fromT:api.tNow()},true); } };
+  }
+  // a chip replay needs its prerequisites (Back plays from an Open, Back out from a Focus)
+  function prepareRun(vr, kd, runs, newSeed){
+    if(kd==='back' && !runs.open) runs.open = {seed:newSeed(),i:0};
+    if(kd==='back' && runs.back) delete runs.back.from;
+    if(kd==='blur' && !runs.focus) runs.focus = {seed:newSeed()};
+    if(!runs[kd]) runs[kd] = kd==='open' ? {seed:newSeed(),i:0} : {seed:newSeed(),fromT:Infinity};
+  }
+  const resetAfter = kd=>['back','enter','blur'].includes(kd);       // these end on the resting home screen
+  function compareVectors(ref, got){ let n = 0, bad = 0;
+    ['open','back','enter'].forEach(kd=>{ const a = ref[kd], g = got[kd]; if(!a) return;
+      n++; if(Math.abs(a.duration-g.duration)>.011) bad++;
+      a.s.forEach((s,si)=>{ s.b.forEach((bb,j)=>bb.forEach((v,q)=>{ n++; if(Math.abs(v-g.s[si].b[j][q])>.011) bad++; }));
+        ['intro','stu','tut'].forEach(k=>{ n++; if(Math.abs(s[k]-g.s[si][k])>.011) bad++; }); }); });
+    return {n, bad}; }
+  const r1 = v=>Math.round(v*10)/10, r2 = v=>Math.round(v*100)/100;
+  function keyframe(st, t){
+    const f = {t:Math.round(t),blocks:st.blocks.map(b=>[r1(b.cx),r1(b.cy),r1(b.r),r2(b.s),r2(b.o)]),
+      intro:r2(st.intro),touch:st.touch?[r1(st.touch.x),r1(st.touch.y),r2(st.touch.s),r2(st.touch.o),st.touch.cur?'cursor':'finger']:null,pressed:!!st.pressed,hover:st.hover===undefined?-1:st.hover,
+      chat:[r2(st.stu),r2(st.tut),st.done?1:0],shake:[r1(st.shake[0]),r1(st.shake[1])]};
+    if(st.morph) f.morph = {block:st.morph.i,surface:r2(st.morph.surface),chipLabel:[r2(st.morph.chip),r2(st.morph.chipScale)],messageLabel:[r2(st.morph.msg),r2(st.morph.msgScale)],studentText:st.stuText};
+    return f; }
+  function keyframeHead(model){ const el = elements();
+    return {clicked:model.kind==='open'?{index:model.i,label:el.blocks[model.i].label}:null, blockSize:el.size,
+      blocks:el.blocks.map(b=>({label:b.label,icon:b.icon,rest:[b.rest.cx,b.rest.cy,b.rest.r]}))}; }
+  const layoutStates = ()=>[{name:'home'},{name:'chat',kind:'open',run:{i:1}}];
+  function packageMarkdown(ctx){
+    ctx.man.vectorSeeds = {open:{block:1,seed:12345}, back:{seed:777, from:'open run above, played to the end'}, enter:{seed:999}};
+
+    const {man, pkg, layout, mdTable, fmtV, view} = ctx, el = elements(), engineText = ctx.engineText;
+    man.vectorSeeds = {open:{block:1,seed:12345}, back:{seed:777, from:'open run above, played to the end'}, enter:{seed:999}};
+        const lay = rows=>ctx.layoutMd(rows); const _lay_unused = rows=>mdTable(['Element','x','y','w','h','Type','Color','Fill','Border / radius','Content'],
+      rows.map(r=>[r.name,r.x,r.y,r.w,r.h,r.font,r.color,r.fill,[r.border,r.radius&&('r '+r.radius)].filter(Boolean).join(', '),r.text]));
+    const vals = man.variants.map(x=>'### '+x.name+(x.about?' · '+x.about:'')+'\n\n'+man.animations.map(a=>{ const pn = panel(x.id,a.id);
+      return '**'+a.name+'** ('+a.trigger+')\n\n'+mdTable(['Tweak','Value','Default','Range','Key'],
+        pn.tweaks.map(t=>[t.label, man.values[t.k], t.def, t.min+' … '+t.max, t.k]).concat(pn.springs.map(s=>[s.label, fmtV(man.values[s.k]), fmtV(s.def), '', s.k]))); }).join('\n\n')).join('\n\n');
+    const durs = mdTable(['Variant','Open','Back','Enter'], man.variants.map(x=>[x.name].concat(['open','back','enter'].map(k=>man.vectors[x.id][k].duration+' ms'))));
+    const assetsMd = ()=>{
+      const as = view.assets ? view.assets() : {}, names = Object.keys(as).filter(k=>as[k]);
+      const size = (k,d)=>{ if(/\.png$/.test(k)) return 'PNG, '+(d.length/1.37/1024).toFixed(1)+' KB'; const w = /width="([\d.]+)"/.exec(d), h = /height="([\d.]+)"/.exec(d); return 'SVG'+(w&&h?', '+w[1]+' × '+h[1]:''); };
+      return 'Save each file as `assets/ai_tutor/<name>` (the paths the code above uses). SVGs are the exact artwork from the screen; the PNG is a base64 data URI to decode into the file.\n\n'
+        + mdTable(['File','Format'], names.map(k=>['`'+k+'`', size(k,as[k])])) + '\n\n'
+        + names.map(k=>'**'+k+'**\n\n```'+(/\.png$/.test(k)?'text':'svg')+'\n'+as[k]+'\n```').join('\n\n');
+    };
+    const rp = refParams(), sub =(src,txt)=>src.replace(/\/\/ <<PARAMS[\s\S]*?\/\/ PARAMS>>/,()=>txt.trim());
+    const F = '````';
+    return [
+      '# '+man.title+' · motion package',
+      '',
+      '> One file for the developer and for the Motion Workbench. People read the sections; the workbench loads the blocks tagged `motion:…` (manifest, screen-html, screen-css, engine). Exported '+man.exportedAt.slice(0,16).replace('T',' ')+' UTC · package `'+man.id+'` · format `'+man.format+'`.',
+      '',
+      '## 1. Screen: '+(man.screen||'layout'),
+      '',
+      'Artboard '+man.artboard.w+' × '+man.artboard.h+' px; scale the whole artboard once (width / '+man.artboard.w+'), never per element. Fonts: '+(man.fonts||'see screen-css')+'.',
+      '',
+      ...(pkg.blocks['screen-dart']||pkg.blocks['screen-react'] ? [
+        'The screen as code, for Flutter and for the web (React). Both place every element at its designed position on the artboard and take the engine’s frame (`modelFor(variant, kind, runs).at(t)`, section 6) as input, so only the animated parts move; with `frame = null` they show the resting home screen. The asset files they load are in 1c.',
+        '',
+        ...(pkg.blocks['screen-dart'] ? ['### 1a. Flutter (ai_tutor_screen.dart)', '', F+'dart motion:screen-dart', pkg.blocks['screen-dart'], F, ''] : []),
+        ...(pkg.blocks['screen-react'] ? ['### 1b. Web / React (AiTutorScreen.tsx)', '', F+'tsx motion:screen-react', pkg.blocks['screen-react'], F, ''] : []),
+        '### 1c. Assets', '', assetsMd(), ''
+      ] : [
+        'Positions are the element’s top-left in artboard px, measured from the screen markup in section 6.', '',
+        '### Home (empty state, blocks at rest)', '', lay(layout.home), '',
+        '### Chat (after Open)', '', lay(layout.chat), ''
+      ]),
+      '## 2. Animated elements (element contract)',
+      '',
+      'Each block is '+el.size[0]+' × '+el.size[1]+' px. The engine only outputs a pose per block index (centre x/y, rotation, resize factor, opacity) and opacity / offset for the text layers; content and styling stay in the screen.',
+      '',
+      mdTable(['#','Label','Icon','Rest centre x','Rest centre y','Rotation'], el.blocks.map(b=>[b.index,b.label,b.icon,b.rest.cx,b.rest.cy,b.rest.r+'°'])),
+      '',
+      'Text layers: '+el.textLayers.join('; ')+'. Triggers: '+Object.entries(el.triggers).map(([k,v])=>k+' = '+v).join('; ')+'.',
+      '',
+      '## 3. Animations and rules',
+      '',
+      '<!-- motion:rules -->', (pkg.prose.rules||'').trim(), '<!-- /motion:rules -->',
+      '',
+      '## 4. Values (current)',
+      '', vals, '',
+      '## 5. Test vectors',
+      '',
+      'Sampled with the values above and fixed seeds (Open: block 1, seed 12345 · Back: seed 777 after that Open · Enter: seed 999) at T = '+man.vectors[man.variants[0].id].T.join(', ')+' ms (tap lead included). Each frame: blocks [cx, cy, rotation°, scale, opacity] + intro / student / tutor opacity. Data: `vectors` in the manifest. An implementation matches when every value is within 0.01. Durations:',
+      '', durs, '',
+      '## 6. Machine-readable blocks',
+      '',
+      'Keep these four blocks intact: the Motion Workbench loads them. `engine` is plain JS (reference implementation); it needs Motion’s `spring()` generator (`motion` package) passed in as `ctx.spring`.',
+      '',
+      F+'json motion:manifest', JSON.stringify(man), F, '',
+      F+'html motion:screen-html', pkg.blocks['screen-html'], F, '',
+      F+'css motion:screen-css', pkg.blocks['screen-css'], F, '',
+      F+'js motion:engine', engineText.trim(), F, '',
+      '## 7. Reference code (V2 handoff, current V2 values)',
+      '',
+      'Ported reference implementations of variant V2 for web and Flutter, same maths as the engine. Not read by the workbench.',
+      '',
+      rp.table, '',
+      F+'ts motion:ref-ts', sub(pkg.blocks['ref-ts']||'', rp.ts), F, '',
+      F+'dart motion:ref-dart', sub(pkg.blocks['ref-dart']||'', rp.dart), F, ''
+    ].join('\n');
+  
+  }
+
+  return { id:'ai-tutor-blocks', handlers, prepareRun, resetAfter, compareVectors, keyframe, keyframeHead, layoutStates, packageMarkdown, setValues, values:()=>V, defaults:()=>JSON.parse(JSON.stringify(DEF)), catalogue:()=>CAT,
            panel, timeline, modelFor, vectors, refParams, mount, elements };
 }};
 })(typeof window!=='undefined' ? window : globalThis);
