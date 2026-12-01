@@ -177,24 +177,24 @@ function docSVG(loading){
   </svg>`;
 }
 /* portrait A4 (variant v4): same page, fold and shadow as docSVG, upright 170×240 */
-function docSVGp(loading,W=170,H=240,blank=false){
-  const id="dpc"+(++docN), page=`M0 0H${W-29.9}L${W-4.5} 24.8L${W-3.9} ${H-4.2}H0Z`;
+function docSVGp(loading,W=170,H=240,blank=false,F=24.8){  /* F = fold size; smaller on the 84px no-preview page (Hannes 01.12) */
+  const id="dpc"+(++docN), page=`M0 0H${W-4.5-F-.6}L${W-4.5} ${F}L${W-3.9} ${H-4.2}H0Z`;
   return `<svg class="docsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" ${loading?'aria-hidden="true"':'role="img" aria-label="Document"'}>
     <defs><clipPath id="${id}"><path d="${page}"/></clipPath></defs>
     <g clip-path="url(#${id})"><rect width="${W}" height="${H}" fill="#fff"/>${loading||blank?"":`<image href="assets/document-portrait.png" width="${W-3.9}" height="${H-4.2}" preserveAspectRatio="xMidYMin slice"/><rect width="${W}" height="${H}" fill="#000" opacity=".03"/>`}</g>
     <path class="dln" d="${page}"/>
-    <path class="dsh" d="M${W-27} 3.3V27.7H${W-1.8}Z"/>
-    <path class="dfold" d="M${W-30} .3V24.7H${W-4.8}Z"/>
+    <path class="dsh" d="M${W-1.8-F-.4} 3.3V${F+2.9}H${W-1.8}Z"/>
+    <path class="dfold" d="M${W-4.8-F-.4} .3V${F-.1}H${W-4.8}Z"/>
   </svg>`;
 }
 /* Loading = ink dots (variant B, Hannes 23.11): the surface inside the attachment's own boundary fills with dots;
    frame, line and shadow stay as in the sent state (the document keeps its outline and fold).
    loading===true → B∞, no progress known: density loops. loading=1…4 → B, density follows the upload, then the file snaps in. */
 const ink=lv=>`<span class="ink ${typeof lv==="number"?"d"+lv:"inf"}" role="img" aria-label="Uploading"></span>`;
-/* page count tag: Nucleo/FileText (outline, Brian DS) + number, instead of the word "pages" (Hannes 01.12) */
-const PG_IC=`<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.11 6H6.89M5.11 8.67H10.89M5.11 11.33H10.89"/><path d="M2.44 12.67V3.33c0-.98.8-1.78 1.78-1.78h4.97c.24 0 .46.1.63.26l3.48 3.48c.17.17.26.39.26.63v6.75c0 .98-.8 1.78-1.78 1.78H4.22c-.98 0-1.78-.8-1.78-1.78z"/><path d="M13.48 5.56h-3.04a.89.89 0 0 1-.89-.89V1.64"/></svg>`;
+/* page count tag: Nucleo/Copy (outline, Brian DS; picked by Hannes 01.12 over FileText, which doubled the document) + number, instead of the word "pages" (Hannes 01.12) */
+const PG_IC=`<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V11.78C2 12.76 2.8 13.56 3.78 13.56H10.44"/><path d="M6.44 10.89H12.22C13.2 10.89 14 10.09 14 9.11V4.22C14 3.24 13.2 2.44 12.22 2.44H6.44C5.46 2.44 4.67 3.24 4.67 4.22V9.11C4.67 10.09 5.46 10.89 6.44 10.89Z"/></svg>`;
 function thumb(k,loading,cls=""){
-  if(k==="file") return `<span class="th th-doc th-file">${docSVGp(false,84,84,true)}<span class="fx">${esc(cls)}</span></span>`;  /* cls = file type label */
+  if(k==="file") return `<span class="th th-doc th-file">${docSVGp(false,84,84,true,14)}<span class="fx">${esc(cls)}</span></span>`;  /* cls = file type label */
   const ld=loading!==false&&loading!=null;
   if(k==="image") return `<span class="th th-img ${cls} ${ld?"ld":""}"><span class="ph">${ld?ink(loading):`<img src="assets/${PORTRAIT()?"photo-portrait":"photo"}.png" alt="Photo">`}</span></span>`;
   if(k==="drawing") return `<span class="th th-draw ${cls} ${ld?"ld":""}">${ld?ink(loading):`<img src="assets/drawing.png" alt="Canvas">`}</span>`;

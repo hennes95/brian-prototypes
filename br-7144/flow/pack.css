@@ -261,5 +261,5 @@ body.native .vw-hd{padding-top:env(safe-area-inset-top)}
 .phone.square .as.as-file > .th.th-file{width:84px;height:84px}
 
 /* file type inside the blank page, like the BR-7147 "No preview" miniature (bold body-md, centered low on the page); name closer to the page (Hannes 01.12) */
-.th-file .fx{position:absolute;left:0;right:4px;top:52%;text-align:center;font:700 15px/1 var(--b-font);color:#3a3a3a;letter-spacing:0}
+.th-file .fx{position:absolute;left:0;right:4px;top:calc(50% - 2px);transform:translateY(-50%);text-align:center;font:700 15px/1 var(--b-font);color:#3a3a3a;letter-spacing:0}
 .as.as-file{gap:4px}
