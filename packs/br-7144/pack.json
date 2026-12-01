@@ -5,7 +5,14 @@
   "notes": "Component ticket. Stage = one AI Tutor chat holding every new component; each spec state has an anchor (data-g) that the chat scrolls to and highlights. Spec from the Notion ticket (19.11.26); after handover (24.11.26) the Notion ticket holds the real version.",
   "links": {
     "feature": "https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm",
-    "animation": null,
+    "animation": {
+      "ink-loader": {
+        "artifact": "https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq",
+        "slug": "7c6c1ec6-7d9b-4282-83df-211fc10f66bc",
+        "pages": "https://hennes95.github.io/brian-prototypes/br-7144/motion/ink-loader/",
+        "source": "br-7144/motion/ink-loader/"
+      }
+    },
     "phone": "https://hennes95.github.io/brian-prototypes/br-7144/flow/",
     "notion": "https://app.notion.com/p/407fca9f403c8006a1ffc36589b5fdee",
     "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12117-80"
