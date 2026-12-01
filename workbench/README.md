@@ -39,4 +39,5 @@ Teacher screens in a pack use the Brian Teacher Design System by default (Hannes
 - Shell: `workbench/animation/<version>/` (base page, `shell.js`, `ui.js`, `ui.css`). Never contains anything about a ticket.
 - Per animation a motion package in the ticket's pack (`packs/<ticket>/motion/<animation>/workbench.json`); contract: `workbench/animation/MOTION-API.md`.
 - `python3 tools/assemble_motion.py <workbench.json>` → `dist/<out>/`; publish its contents as the animation's artifact.
+- With `phoneDir` in `workbench.json` the same build also goes to GitHub Pages (`app.html` + a loader `index.html` that always opens the newest build); the QR link carries the current values (`#prototype&s=…`).
 - 1.0.0 was extracted from the BR-7001 workbench (its ticket-specific parts moved into the BR-7001 engine); BR-7001 builds on it unchanged (same vectors, same package export).

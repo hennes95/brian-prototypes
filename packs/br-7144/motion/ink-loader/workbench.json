@@ -1,6 +1,16 @@
-{"shell":"animation@1.0.1","ticket":"BR-7144","title":"BR-7144 · Ink-dot loader · Animation Workbench",
- "package":"out/motion-package.md","engine":"out/motion-engine.js","out":"br-7144-motion-ink-loader",
- "assets":["document-portrait.png","photo.png"],
- "artifact":"https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq",
- "phone":"https://hennes95.github.io/brian-prototypes/br-7144/motion/ink-loader/",
- "feature":"https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm"}
+{
+ "shell": "animation@1.0.1",
+ "ticket": "BR-7144",
+ "title": "BR-7144 · Ink-dot loader · Animation Workbench",
+ "package": "out/motion-package.md",
+ "engine": "out/motion-engine.js",
+ "out": "br-7144-motion-ink-loader",
+ "assets": [
+  "document-portrait.png",
+  "photo.png"
+ ],
+ "artifact": "https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq",
+ "phone": "https://hennes95.github.io/brian-prototypes/br-7144/motion/ink-loader/",
+ "feature": "https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm",
+ "phoneDir": "br-7144/motion/ink-loader"
+}
