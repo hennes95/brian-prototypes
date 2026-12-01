@@ -11544,7 +11544,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 </script>
 <script>
-/* Animation Workbench shell (animation@1.0.0). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.1). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -11562,7 +11562,10 @@ Apply these values as the new defaults in the ${hookName} call.`;
   let variant = null, kind = null, model = null, tNow = 0, playing = false, lastNow = 0, tlMode = false, raf = 0, opened = false;
   let ks = {};
   const STANDALONE = window.MWB_STANDALONE || null;   // pushed phone build: values baked in, no workbench
-  const PROTO = !!STANDALONE || location.hash==='#prototype';     // controls-free view for phones / user tests (open via QR or link)
+  /* values carried in the link (QR "Preview on phone"): #prototype&s=<base64url JSON {v: variant, k: animation, c: values changed from the package}> */
+  const HASHV = (()=>{ const m = /[#&]s=([^&]+)/.exec(location.hash); if(!m) return null;
+    try{ return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ return null; } })();
+  const PROTO = !!STANDALONE || /^#prototype/.test(location.hash);  // controls-free view for phones / user tests (open via QR or link)
   if(PROTO) document.body.classList.add('proto');
 
   /* ================= PACKAGE: parse / load ================= */
@@ -11599,7 +11602,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
     V = Object.assign({}, DEF, JSON.parse(JSON.stringify(man.values||{})));
     variant = man.defaultVariant || man.variants[0].id;
     try{                                      // the viewer's own dial values win, unless the package was re-primed with newer values
-      const s = JSON.parse(localStorage.getItem(LS())||'null');
+      const s = (PROTO && p.remote) ? null : JSON.parse(localStorage.getItem(LS())||'null');   // a link with values wins over this phone's old values
       if(s && (s.rev||0) >= (man.valuesRevision||0)){ if(s.V) Object.assign(V, s.V); if(s.variant && man.variants.some(x=>x.id===s.variant)) variant = s.variant; }
     }catch(e){}
     if(p.remote && p.remote.values){ Object.assign(V, p.remote.values); if(p.remote.variant && man.variants.some(x=>x.id===p.remote.variant)) variant = p.remote.variant; }
@@ -11607,7 +11610,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
     E.setValues(V);
     ks = {}; man.variants.forEach(x=>ks[x.id] = {});
     model = null; tNow = 0; tlMode = false; opened = false;
-    kind = startKind();
+    kind = (p.remote && p.remote.kind && man.animations.some(a=>a.id===p.remote.kind)) ? p.remote.kind : startKind();
     /* the screen talks to the player only through this API; what a tap on the screen means is the engine's business (E.handlers) */
     const api = { play:(kd,extra,real)=>playKind(kd,extra,real), goto:kd=>gotoKind(kd), rest:()=>{ pause(); hardReset(); updateBar(); },
       runs:()=>ks[variant], model:()=>model, kind:()=>kind, tNow:()=>tNow, tlMode:()=>tlMode,
@@ -11642,7 +11645,8 @@ Apply these values as the new defaults in the ${hookName} call.`;
       try{ await loadEngineText(p.blocks.engine); engineText = p.blocks.engine; }
       catch(e){ if(!window.MotionEngine){ fail(e.message); return; } note('motion-engine.js differs from the package engine; using motion-engine.js.'); }
     }
-    if(STANDALONE){ p.remote = STANDALONE; }
+    if(HASHV){ p.remote = {values:Object.assign({}, (STANDALONE&&STANDALONE.values)||{}, HASHV.c||{}), variant:HASHV.v, kind:HASHV.k}; }
+    else if(STANDALONE){ p.remote = STANDALONE; }
     else if(PROTO){ const r = await remoteValues(); if(r){ p.remote = r.data;
         r.doc.onSnapshot(sn=>{ if(!sn.exists || !pkg) return; const d = sn.data(); if(!d || !d.values) return;
           Object.assign(V, JSON.parse(JSON.stringify(d.values))); applyInteractionDefaults(pkg.manifest, V);
@@ -12252,7 +12256,7 @@ body.proto #touch{display:none!important}
 
 </style>
 <script>
-/* Animation Workbench UI layer (animation@1.0.0). Generic: everything about dials and clips comes from the engine
+/* Animation Workbench UI layer (animation@1.0.1). Generic: everything about dials and clips comes from the engine
    (panel(...).tweaks[].role and timeline(...)); nothing here knows a dial name. */
 (function(){
   const $ = id=>document.getElementById(id);
@@ -12473,13 +12477,19 @@ body.proto #touch{display:none!important}
   const pv = document.createElement('button'); pv.type = 'button'; pv.className = 'mk-prev'; pv.textContent = 'Preview on phone'; $('vtabs').appendChild(pv); { const st_ = document.querySelector('.mk-set'); if(st_) $('vtabs').appendChild(st_); }
   const modal = document.createElement('div'); modal.className = 'mk-modal'; modal.hidden = true; document.body.appendChild(modal);
   const qr = document.createElement('div'); qr.className = 'mk-qr'; qr.setAttribute('role','dialog'); qr.setAttribute('aria-modal','true'); qr.setAttribute('aria-label','Preview on phone'); modal.appendChild(qr);
-  const link = window.MWB_PHONE_URL || ((window.MWB_URL || '') + '#prototype');
+  const base = window.MWB_PHONE_URL || window.MWB_URL || '';
+  /* the link carries the values on screen right now (variant, animation, every value changed from the package), so the phone shows exactly this */
+  const linkNow = ()=>{ const m = __mwb.pkg().manifest, pv = m.values||{}, V = __mwb.V(), st = __mwb.state(), c = {};
+    Object.keys(V).forEach(k=>{ if(JSON.stringify(V[k])!==JSON.stringify(pv[k])) c[k] = V[k]; });
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify({v:st.variant, k:st.kind, c})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return base.replace(/#.*$/,'') + '#prototype&s=' + b64; };
+  let link = base;
   const closeQr = ()=>{ modal.hidden = true; };
-  pv.addEventListener('click', e=>{ e.stopPropagation();
+  pv.addEventListener('click', e=>{ e.stopPropagation(); link = linkNow(); qr._done = 0;   // rebuilt every time: always the current values
     if(!qr._done){
       qr.innerHTML = '<div class="mk-qr-h"><span>Preview on phone</span><button type="button" class="mk-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'
-        + '<div id="mkQrCode"></div><p>Scan with your phone camera. It opens the last pushed version; ask Claude to push your latest values.</p>'
-        + '<div class="mk-qr-link"><code>'+link+'</code><button type="button" class="mk-copy">Copy link</button></div>';
+        + '<div id="mkQrCode"></div><p>Scan with your phone camera. It opens this variant and animation with the values you see now.</p>'
+        + '<div class="mk-qr-link"><code>'+(link.length>90 ? link.slice(0,90)+'…' : link)+'</code><button type="button" class="mk-copy">Copy link</button></div>';
       try{ new QRCode(qr.querySelector('#mkQrCode'), {text:link, width:184, height:184, colorDark:'#000000', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M}); }
       catch(err){ qr.querySelector('#mkQrCode').textContent = 'The QR code could not load. Use Copy link.'; }
       qr.querySelector('.mk-x').addEventListener('click', closeQr);
