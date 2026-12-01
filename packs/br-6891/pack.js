@@ -25,7 +25,7 @@ const FILES = [
 /* V2 (27.11.): three states. m.hidden[id] = "h" (Hidden) | "x" (Excluded) | nothing (Visible); true from older models = Hidden */
 const ACC = (m, id) => { const v = m.hidden && m.hidden[id]; return v === "x" ? "x" : v ? "h" : "v"; };
 const ACC_NAME = { v:"Visible", h:"Hidden", x:"Excluded" };
-const ACC_SUB = { v:"Students can view and download the document.", h:"Brian uses it in student chats, but students can't view or download the document.", x:"Only for creating activities. Brian never uses it in student chats." };
+const ACC_SUB = { v:"Students can view and download the document.", h:"Brian uses it in student chats, but students can't view or download the document.", x:"Brian never uses it in any student chat. Only for creating activities." };
 const NEW_FILE = { id:"n", name:"Access 3 – Unit 7 Solutions.pdf", usedIn:"–" };
 
 /* esc() comes from the shell */
@@ -88,8 +88,13 @@ const optTip = (k) => k === "x" || k === "qx" ? `<div class="htip otip" role="to
 const SPK = `<svg class="htip-spk" aria-hidden="true" width="7" height="7" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M1.5 6h2.5l4-3v10l-4-3H1.5z"/><path d="M10.5 6.2c.6.5.6 3.1 0 3.6M12.5 4.8c1.4 1.3 1.4 5.1 0 6.4"/></svg>`;
 /* eye icon for hidden material: same tooltip on hover (R6) */
 const BAN = (w=16) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M3.8 12.2l8.4-8.4"/></svg>`;
-const ACC_IC = { v:(w)=>IC.eye(w||16), h:(w)=>IC.eyeOff(w||16), x:(w)=>BAN(w||16) };
-const hidEye = (cls, attrs, k) => `<span class="${cls} heye" tabindex="0" role="img" aria-label="${k==="x"?"Excluded":"Hidden from students"}"${attrs||""}>${(k==="x"?BAN:IC.eyeOff)(16)}</span>`;
+/* Nucleo Eye / Hidden / Prohibit, exported from Figma (01.12.): Hidden and Prohibit slashes are parallel */
+const NUC = (d, w) => `<svg aria-hidden="true" width="${w||16}" height="${w||16}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round">${d.map(x=>`<path d="${x}"/>`).join("")}</svg>`;
+IC.eye = w => NUC(["M7.99913 10.4446C9.35024 10.4446 10.4436 9.35122 10.4436 8.00011C10.4436 6.649 9.35024 5.55566 7.99913 5.55566C6.64802 5.55566 5.55469 6.649 5.55469 8.00011C5.55469 9.35122 6.64802 10.4446 7.99913 10.4446Z","M14.1861 7.01355C14.5327 7.62688 14.5327 8.37355 14.1861 8.98688C13.3416 10.4713 11.3683 12.8891 7.9994 12.8891C4.63051 12.8891 2.65718 10.4713 1.81273 8.98688C1.46607 8.37355 1.46607 7.62688 1.81273 7.01355C2.65718 5.52022 4.63051 3.11133 7.9994 3.11133C11.3683 3.11133 13.3416 5.52022 14.1861 7.01355Z"], w);
+IC.eyeOff = w => NUC(["M4.27496 11.7237C3.08385 10.9059 2.27496 9.80368 1.81273 8.98591C1.46607 8.37257 1.46607 7.62591 1.81273 7.01257C2.65718 5.52813 4.63051 3.11035 7.9994 3.11035C9.5194 3.11035 10.755 3.59924 11.7238 4.2748","M13.6257 6.15039C13.8479 6.45261 14.0345 6.74595 14.1857 7.01261C14.5323 7.62595 14.5323 8.37261 14.1857 8.98595C13.3412 10.4704 11.3679 12.8882 7.99898 12.8882C7.63454 12.8882 7.28787 12.8615 6.95898 12.8082","M6.27469 9.72358C5.83024 9.28802 5.55469 8.67469 5.55469 7.99913C5.55469 6.64802 6.64802 5.55469 7.99913 5.55469C8.67469 5.55469 9.28802 5.83024 9.72358 6.27469","M1.77734 14.2218L14.2218 1.77734"], w);
+const BAN_N = w => NUC(["M3.43945 12.5603L12.5506 3.44922","M14.4436 8.00011C14.4436 11.5593 11.5583 14.4446 7.99913 14.4446C4.43996 14.4446 1.55469 11.5593 1.55469 8.00011C1.55469 4.44094 4.43996 1.55566 7.99913 1.55566C11.5583 1.55566 14.4436 4.44094 14.4436 8.00011Z"], w);
+const ACC_IC = { v:(w)=>IC.eye(w||16), h:(w)=>IC.eyeOff(w||16), x:(w)=>BAN_N(w||16) };
+const hidEye = (cls, attrs, k) => `<span class="${cls} heye" tabindex="0" role="img" aria-label="${k==="x"?"Excluded":"Hidden from students"}"${attrs||""}>${(k==="x"?BAN_N:IC.eyeOff)(16)}</span>`;
 /* Brian dropdown (draft component "Dropdown / List" + "Dropdown / Option", Figma V2 section) */
 const CHECK = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>`;
 const INFO16 = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4M8 4.9v.1" stroke-linecap="round" stroke-width="1.6"/></svg>`;
@@ -166,15 +171,15 @@ function courseMaterials(variant, m){
     return `<tr class="${m.selected[f.id]?"sel":""} ${m.hover===f.id||open?"hov":""}">
       <td class="c-cb"><input type="checkbox" data-act="sel" data-id="${f.id}" ${m.selected[f.id]?"checked":""} aria-label="Select ${esc(f.name)}"></td>
       <td><div class="c-fn">${TI.doc()}<span class="c-tx">${esc(f.name)}</span></div></td>
-      <td><span class="c-tx">11.09.2026</span></td><td><span class="c-tx">Klasse 7</span></td><td><span class="c-tx">${esc(f.usedIn)}</span></td>
+      <td><span class="c-tx">11.09.2026</span></td><td><span class="c-tx">Klasse 7</span></td>
       <td>${accessCell(f, k, variant, open)}</td>
       <td><button class="btn ghost c-dl" aria-label="Download ${esc(f.name)}">${TI.download}</button></td></tr>`;
   }).join("");
   const tip = m.tip ? hidTip("c-tip", true) : "";
   return `<div class="t-cm ${variant}">
-    <div class="t-tablewrap"><table class="table t-table" aria-label="Course materials"><colgroup><col style="width:28px"><col style="width:26%"><col><col><col style="width:20%"><col style="width:15%"><col style="width:96px"></colgroup><thead><tr>
+    <div class="t-tablewrap"><table class="table t-table" aria-label="Course materials"><colgroup><col style="width:28px"><col style="width:34%"><col><col><col style="width:20%"><col style="width:96px"></colgroup><thead><tr>
       <th class="c-cb"><input type="checkbox" data-act="sel-all" ${all?"checked":""} aria-label="Select all files"></th>
-      <th>Filename</th><th>Uploaded</th><th>Tags</th><th><div class="c-sort">Used In${TI.arrowDown}</div></th>
+      <th>Filename</th><th>Uploaded</th><th>Tags</th>
       <th><div class="c-acc"><span data-el="cm.col" data-label="Column name">${colName}</span><button class="info-icon" data-act="tip" aria-expanded="${!!m.tip}" aria-label="What does student access mean?" data-el="cm.info" data-label="Info icon">${TI.info}</button>${tip}</div></th>
       <th>Download</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${sel.length ? bulk : `<div class="t-foot"><button class="btn" data-act="add" data-el="cm.add" data-label="Add Course Material">${TI.add}Add Course Material</button></div>`}</div>`;
