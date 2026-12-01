@@ -251,3 +251,11 @@ body.native .vw-hd{padding-top:env(safe-area-inset-top)}
 .phone.square .as-two .th-doc,.phone.square .as-two .th-draw{width:140px;height:140px;aspect-ratio:auto}
 .phone.square .as-more .st{width:84px;height:84px;margin-right:-36px}
 .phone.square .as-more .st.last{margin-right:0}
+
+/* page tag with icon (Hannes 01.12) */
+.th-doc .pg.tag{align-items:center;gap:4px}
+.phone.pagetag .th-doc .pg{display:flex}
+/* file without a preview (Hannes 01.12): small square blank page with fold; the name stays below even in variants without subtitles */
+.as-file .th-file{width:84px;height:84px;aspect-ratio:auto}
+.phone.nocap .as-file .cap{display:block}
+.phone.square .as.as-file > .th.th-file{width:84px;height:84px}

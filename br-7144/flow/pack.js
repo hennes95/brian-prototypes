@@ -13,7 +13,7 @@ const PACK={
     {label:"Handoff", name:"added at handover", url:""}],
   protoUrl:"https://hennes95.github.io/brian-prototypes/br-7144/flow/",
   dbDoc:"workbench/br-7144", lsKey:"wb-br7144",
-  ui:{sel:{kind:"state",mode:"layout",state:"layout-msgs"},variant:"v3-pagetag",context:"tutor"},
+  ui:{sel:{kind:"state",mode:"layout",state:"layout-msgs"},variant:"v4-portrait",context:"tutor"},
   protoStartKind:"layout"
 };
 
@@ -75,9 +75,9 @@ const DEFAULT = {
     +`<ul><li>${ai("Top bar gets shorter; title and icons follow the design system (Figma COMPONENT UPDATE)")}</li></ul>`}]}
  ]
 };
-const VARIANTS=[{id:"v3-pagetag",name:"Page count tag on documents"},{id:"v4-portrait",name:"Portrait documents & photos"},{id:"v2-nocap",name:"No attachment subtitles"},{id:"v5-square",name:"Square visuals"}];  /* v5: every attachment preview square, page tag, no subtitles (Hannes 27.11) */
+const VARIANTS=[{id:"v4-portrait",name:"Portrait documents & photos"},{id:"v5-square",name:"Square visuals"}];  /* v5: every attachment preview square, page tag, no subtitles (Hannes 27.11) */
 /* Archived 26.11 (Hannes): Design V1 (subtitles under every attachment). Code stays, so it still renders if put back into VARIANTS. */
-const VARIANTS_ARCHIVED=[{id:"v1",name:"Design V1",figma:FIG("12117-83")}];  /* v3: no subtitles, documents carry their page count as a tag (Hannes 26.11); v4: A4 upright and a portrait photo (Hannes 26.11) */  /* exploration (Hannes 26.11): how much do the name/info lines under attachments add? */
+const VARIANTS_ARCHIVED=[{id:"v1",name:"Design V1",figma:FIG("12117-83")},{id:"v2-nocap",name:"No attachment subtitles"},{id:"v3-pagetag",name:"Page count tag on documents"}];  /* v2, v3 archived 01.12 (Hannes): only portrait and square stay */  /* v3: no subtitles, documents carry their page count as a tag (Hannes 26.11); v4: A4 upright and a portrait photo (Hannes 26.11) */  /* exploration (Hannes 26.11): how much do the name/info lines under attachments add? */
 const CONTEXTS=[
  {id:"tutor",name:"AI Tutor",ctx:"tutor",figma:FIG("12126-163424")},
  {id:"dialog",name:"AI Dialog",ctx:"dialog",figma:FIG("12495-101166")},
@@ -147,6 +147,8 @@ const CHAT=[
  {t:"t",p:[`Thanks, I can see all four exercises.`]},
  {t:"s",g:"asset-multi",asset:{k:"more",n:6},text:"And the two from my homework."},
  {t:"t",p:[`Got all six. Exercise 3 needs another look.`]},
+ {t:"s",g:"asset-doc",asset:{k:"file",name:"plot_line.py"},text:"I also wrote a small script that draws the line."},
+ {t:"t",p:[`Nice idea. The script uses m = 2 and b = 3, same as your worksheet.`]},
  {t:"s",g:"asset-loading",asset:{k:"image",loading:true},text:"One more photo of exercise 3."},
  {t:"brian",g:"loading"}
 ];
@@ -175,11 +177,11 @@ function docSVG(loading){
   </svg>`;
 }
 /* portrait A4 (variant v4): same page, fold and shadow as docSVG, upright 170×240 */
-function docSVGp(loading,W=170,H=240){
+function docSVGp(loading,W=170,H=240,blank=false){
   const id="dpc"+(++docN), page=`M0 0H${W-29.9}L${W-4.5} 24.8L${W-3.9} ${H-4.2}H0Z`;
   return `<svg class="docsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" ${loading?'aria-hidden="true"':'role="img" aria-label="Document"'}>
     <defs><clipPath id="${id}"><path d="${page}"/></clipPath></defs>
-    <g clip-path="url(#${id})"><rect width="${W}" height="${H}" fill="#fff"/>${loading?"":`<image href="assets/document-portrait.png" width="${W-3.9}" height="${H-4.2}" preserveAspectRatio="xMidYMin slice"/><rect width="${W}" height="${H}" fill="#000" opacity=".03"/>`}</g>
+    <g clip-path="url(#${id})"><rect width="${W}" height="${H}" fill="#fff"/>${loading||blank?"":`<image href="assets/document-portrait.png" width="${W-3.9}" height="${H-4.2}" preserveAspectRatio="xMidYMin slice"/><rect width="${W}" height="${H}" fill="#000" opacity=".03"/>`}</g>
     <path class="dln" d="${page}"/>
     <path class="dsh" d="M${W-27} 3.3V27.7H${W-1.8}Z"/>
     <path class="dfold" d="M${W-30} .3V24.7H${W-4.8}Z"/>
@@ -189,18 +191,22 @@ function docSVGp(loading,W=170,H=240){
    frame, line and shadow stay as in the sent state (the document keeps its outline and fold).
    loading===true → B∞, no progress known: density loops. loading=1…4 → B, density follows the upload, then the file snaps in. */
 const ink=lv=>`<span class="ink ${typeof lv==="number"?"d"+lv:"inf"}" role="img" aria-label="Uploading"></span>`;
+/* page count tag: Nucleo/FileText (outline, Brian DS) + number, instead of the word "pages" (Hannes 01.12) */
+const PG_IC=`<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.11 6H6.89M5.11 8.67H10.89M5.11 11.33H10.89"/><path d="M2.44 12.67V3.33c0-.98.8-1.78 1.78-1.78h4.97c.24 0 .46.1.63.26l3.48 3.48c.17.17.26.39.26.63v6.75c0 .98-.8 1.78-1.78 1.78H4.22c-.98 0-1.78-.8-1.78-1.78z"/><path d="M13.48 5.56h-3.04a.89.89 0 0 1-.89-.89V1.64"/></svg>`;
 function thumb(k,loading,cls=""){
+  if(k==="file") return `<span class="th th-doc th-file ${cls}">${docSVGp(false,84,84,true)}</span>`;
   const ld=loading!==false&&loading!=null;
   if(k==="image") return `<span class="th th-img ${cls} ${ld?"ld":""}"><span class="ph">${ld?ink(loading):`<img src="assets/${PORTRAIT()?"photo-portrait":"photo"}.png" alt="Photo">`}</span></span>`;
   if(k==="drawing") return `<span class="th th-draw ${cls} ${ld?"ld":""}">${ld?ink(loading):`<img src="assets/drawing.png" alt="Canvas">`}</span>`;
-  return `<span class="th th-doc ${cls} ${ld?"ld":""}">${docSVG(ld)}${ld?`<span class="dink">${ink(loading)}</span>`:""}${!ld&&!cls.includes("st")?`<span class="pg tag">3 pages</span>`:""}</span>`;
+  return `<span class="th th-doc ${cls} ${ld?"ld":""}">${docSVG(ld)}${ld?`<span class="dink">${ink(loading)}</span>`:""}${!ld&&!cls.includes("st")?`<span class="pg tag" aria-label="3 pages">${PG_IC}3</span>`:""}</span>`;
 }
 function assetHTML(a,g){
   const id=a.loading?"att-loading":a.k==="two"||a.k==="more"?"att-multi":"att-"+a.k;
-  const label=a.loading?"Attachment, loading":{image:"Image attachment",drawing:"Canvas attachment",doc:"Document attachment",two:"Two attachments",more:"Several attachments"}[a.k];
+  const label=a.loading?"Attachment, loading":{image:"Image attachment",drawing:"Canvas attachment",doc:"Document attachment",file:"File without preview",two:"Two attachments",more:"Several attachments"}[a.k];
   const at=el(id,label,g);
   if(a.k==="two") return `<div class="as as-two" ${at}><div class="col">${thumb("doc",a.loading)}<span class="cap">${a.loading?LOADCAP.doc:CAP.doc}</span></div><div class="col">${thumb("drawing",a.loading)}<span class="cap">${a.loading?LOADCAP.drawing:CAP.drawing}</span></div></div>`;
   if(a.k==="more"){ const n=a.n||4; return `<div class="as as-more" ${at}><div class="stack">${thumb("doc",a.loading,"st")}${thumb("drawing",a.loading,"st")}${thumb("doc",a.loading,"st")}${thumb("image",a.loading,"st last")}${n>4?`<span class="more-n">+${n-4}</span>`:""}</div><span class="cap">${n} attachments</span></div>`; }
+  if(a.k==="file") return `<div class="as as-file" ${at}>${thumb("file")}<span class="cap">${esc(a.name)}</span></div>`;  /* other file type without a preview: small square page like the BR-7147 miniatures, name below (Hannes 01.12) */
   return `<div class="as as-${a.k}" ${at}>${thumb(a.k,a.loading)}<span class="cap">${a.loading?LOADCAP[a.k]:CAP[a.k]}</span></div>`;
 }
 function citeHTML(c,g){
@@ -259,7 +265,7 @@ const TABS=`<div class="p-tabs"><svg class="tline" viewBox="0 0 402 12" preserve
 /* ================= phone ================= */
 let THREAD=[], WAITING=false;   // what the student adds in the prototype (kept across screens; "new chat" resets)
 function phoneHTML(st,live={},interactive=true){
-  if(!VARIANTS.some(v=>v.id===ui.variant)&&!(VARIANTS_ARCHIVED.some(v=>v.id===ui.variant)&&ui._showArchived)) ui.variant="v3-pagetag";
+  if(!VARIANTS.some(v=>v.id===ui.variant)&&!(VARIANTS_ARCHIVED.some(v=>v.id===ui.variant)&&ui._showArchived)) ui.variant="v4-portrait";
   KIND=st?st.kind:"layout"; spkDone=false; wlDone=false;
   const dark=isDarkCtx(ui.context), tab=!dark;
   const items=interactive&&(THREAD.length||WAITING)?CHAT.filter(m=>m.t!=="brian"):CHAT;   // the scripted "Brian is generating" only ends the scripted chat
@@ -371,7 +377,7 @@ const pw=document.getElementById("pwrap");
 pw.addEventListener("click",e=>{
   if(e.target.closest(".badge")){ const id=e.target.closest(".badge").dataset.el; const it=document.querySelector(`#pwrap [data-el="${id}"]`); it&&it.scrollIntoView({block:"center",behavior:"smooth"}); return; }
   if(e.target.closest(".ia input, .ia-x")) return;
-  const att=e.target.closest(".as"); if(att&&!att.querySelector(".ld")){ openViewer(att,e.target); return; }
+  const att=e.target.closest(".as"); if(att&&!att.querySelector(".ld")&&!att.classList.contains("as-file")){ openViewer(att,e.target); return; }
   const a=e.target.closest("[data-act]");
   if(a){ const k=a.dataset.act; if(k==="send"){ e.preventDefault(); send(); } else if(k==="plus") addPhoto(); else if(k==="newchat"){ THREAD=[]; WAITING=false; renderStage(); } return; }
   /* workbench: clicking a component jumps to its spec section */
