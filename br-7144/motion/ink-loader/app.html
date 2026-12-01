@@ -11610,7 +11610,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 }</script>
 <script>
-/* Animation Workbench shell (animation@1.0.6). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.7). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -12395,9 +12395,16 @@ body.proto #touch{display:none!important}
 html:has(body.native),body.native{overflow:hidden;height:100%;overscroll-behavior:none;background:#fff}
 body.native #wrap,body.native .wrap{transform:none!important}
 
+/* 1.0.7 Default tag */
+.mk-deftag{flex:none;align-self:center;font:600 11px/1 var(--ui);color:#000;background:#fff;border-radius:999px;padding:4px 8px;margin-left:6px}
+.dialkit-preset-item{position:relative}
+.mk-defbtn{margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.5);border-radius:999px;font:600 10px/1 var(--ui);padding:3px 7px;cursor:pointer;opacity:0}
+.dialkit-preset-item:hover .mk-defbtn,.mk-defbtn.on{opacity:1}
+.mk-defbtn.on{background:#fff;color:#000;border-color:#fff}
+
 </style>
 <script>
-/* Animation Workbench UI layer (animation@1.0.6). Generic: everything about dials and clips comes from the engine
+/* Animation Workbench UI layer (animation@1.0.7). Generic: everything about dials and clips comes from the engine
    (panel(...).tweaks[].role and timeline(...)); nothing here knows a dial name. */
 (function(){
   const $ = id=>document.getElementById(id);
@@ -12610,6 +12617,36 @@ body.native #wrap,body.native .wrap{transform:none!important}
   });
   let tt = 0; function toast(msg){ let t = document.querySelector('.mk-toast'); if(!t){ t = document.createElement('div'); t.className = 'mk-toast'; document.body.appendChild(t); }
     t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(()=>t.hidden = true, 2200); }
+
+  /* ---------- Default (1.0.7, Hannes 01.12): one saved version per animation is its Default. The feature workbench plays the Default
+     in place of its placeholder transition (baked in when the feature workbench is built: tools/bake_motion.py). Set it with the tag next
+     to a version in the version menu; the active version shows "Default" beside the menu. Stored in the db at defaults/all. ---------- */
+  const DKEY = ()=>'mwb-defaults:'+__mwb.pkg().manifest.id;
+  let DEF = {}, ddoc = null;
+  try{ DEF = JSON.parse(localStorage.getItem(DKEY())||'{}')||{}; }catch(e){}
+  (async()=>{ try{ const db = window.claude && claude.use ? await claude.use('db') : null; if(!db) return; ddoc = db.doc('defaults/all');
+    const sn = await ddoc.get(); if(sn.exists){ const d = sn.data(); if(d && d.defaults){ DEF = d.defaults; try{ localStorage.setItem(DKEY(), JSON.stringify(DEF)); }catch(e){} tagDefaults(); } } }catch(e){} })();
+  function saveDefaults(){ try{ localStorage.setItem(DKEY(), JSON.stringify(DEF)); }catch(e){} if(ddoc){ const r = ddoc.set({defaults:DEF, at:new Date().toISOString()}); if(r && r.catch) r.catch(()=>{}); } }
+  const isDef = (vr,kd,id)=>!!(DEF[kd] && DEF[kd].variant===vr && DEF[kd].preset===id);
+  function tagDefaults(){ const s = st(); if(!s || !s.kind) return; const id = pid(s.variant,s.kind), ds = DS();
+    const act = ds.getActivePresetId(id), trig = document.querySelector('.dialkit-root .dialkit-preset-manager');
+    if(trig){ let t = trig.parentNode.querySelector('.mk-deftag'); const on = act && isDef(s.variant,s.kind,act);
+      if(on && !t){ t = document.createElement('span'); t.className = 'mk-deftag'; t.textContent = 'Default'; t.title = 'The feature workbench plays this version'; trig.after(t); }
+      if(!on && t) t.remove(); }
+    const presets = ds.getPresets(id);
+    document.querySelectorAll('.dialkit-preset-dropdown .dialkit-preset-item').forEach(it=>{ const nm = it.querySelector('.dialkit-preset-name, input'), p = presets.find(x=>x.name===(nm && (nm.value!=null && nm.tagName==='INPUT' ? nm.value : nm.textContent).trim()));
+      let b = it.querySelector('.mk-defbtn'); if(!p){ if(b) b.remove(); return; }
+      if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'mk-defbtn';
+        b.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); }, true);
+        b.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); const s2 = st(), pr = b._p;
+          if(isDef(s2.variant,s2.kind,pr.id)) delete DEF[s2.kind]; else DEF[s2.kind] = {variant:s2.variant, preset:pr.id, name:pr.name};
+          saveDefaults(); tagDefaults(); }, true);
+        it.appendChild(b); }
+      b._p = p; const on = isDef(s.variant,s.kind,p.id); b.classList.toggle('on', on); b.textContent = 'Default';
+      b.title = on ? 'Default for '+s.kind+': click to remove' : 'Make this the Default (the feature workbench plays it)'; }); }
+  /* throttled, not debounced: the timeline mutates the page every frame while playing */
+  new MutationObserver(()=>{ if(tagDefaults._t) return; tagDefaults._t = setTimeout(()=>{ tagDefaults._t = 0; try{ tagDefaults(); }catch(e){} }, 60); }).observe(document.body, {childList:true, subtree:true});
+  window.__mwbDefaults = ()=>JSON.parse(JSON.stringify(DEF));
 })();
 
 /* ---------- preview on a phone: QR code + link to the controls-free view (#prototype) ---------- */

@@ -127,7 +127,7 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
       c.globalAlpha = 1; }
     /* like the feature workbench: the chat sits scrolled to the newest message */
     const ch = phone.querySelector('.p-chat'), toEnd = ()=>{ if(ch) ch.scrollTop = ch.scrollHeight; };
-    toEnd(); requestAnimationFrame(toEnd); window.addEventListener('resize', toEnd); phone.querySelectorAll('img').forEach(i=>i.addEventListener('load', toEnd));
+    if(api.host!=='feature'){ toEnd(); requestAnimationFrame(toEnd); window.addEventListener('resize', toEnd); phone.querySelectorAll('img').forEach(i=>i.addEventListener('load', toEnd)); }   // the feature workbench scrolls its own chat
     surfs.forEach(o=>o.a.addEventListener('click',()=>api.play(api.kind(), undefined, true)));   // tap an attachment: send again
     function rest(){ surfs.forEach(o=>{ size(o); o.ctx.clearRect(0,0,o.w,o.h); o.img.style.opacity = 1; }); }
     return { enter(){}, draw(model, fr){ const vr = api.variant(); surfs.forEach((o,i)=>paint(o, vr, (model.seed||1)+i, fr)); }, reset: rest,

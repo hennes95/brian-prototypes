@@ -1,4 +1,6 @@
 # Animation Workbench shell
+## 1.0.7 (01.12.26)
+- Default: one saved version per animation can be tagged Default (tag next to the version in the version menu; the active Default shows a tag beside the menu). Stored at `defaults/all`. The feature workbench plays Defaults in place of its placeholder transitions (`tools/bake_motion.py`).
 ## 1.0.6 (01.12.26)
 - Curve dials work in both tabs: a spring or an easing curve (cubic bezier from the Easing tab). Engines get `ctx.curve(cfg, span)`, which turns either into progress over a phase; before, an easing value made the change instant.
 ## 1.0.5 (01.12.26)

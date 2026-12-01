@@ -29,6 +29,9 @@ for f in pack.iterdir():
     if dst.exists():
         sys.exit(f"pack file {f.name} would overwrite a shell file")
     (shutil.copytree if f.is_dir() else shutil.copy2)(f, dst)
+# animation Defaults baked for the prototype (tools/bake_motion.py): packs/<t>/motion/<anim>/feature.js -> motion/<anim>.js
+for fb in sorted((pack / "motion").glob("*/feature.js")) if (pack / "motion").is_dir() else []:
+    (out / "motion").mkdir(exist_ok=True); shutil.copy2(fb, out / "motion" / (fb.parent.name + ".js"))
 # design systems (design-systems/<name>/ds.css) go in front of pack.css, in the order listed
 ds = cfg.get("designSystems", [])
 if ds:

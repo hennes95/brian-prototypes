@@ -54,3 +54,6 @@ The ticket preview, `tools/export_handoff.py` and the Notion ticket after handov
 
 ## Animations per section (1.1.12)
 `PACK.animations = {<modeId>: [{name, url}]}` links a section to its animation workbenches (shown on hover of the section title). Requests from "+ Animation" are in the db doc at `S.animReq[<modeId>] = {from, to, note, at, status}`; Claude builds the workbench (screens via `tools/feature_screen.py`), adds it to `PACK.animations` and sets `status: "done"`.
+
+## Transitions (1.1.13)
+`PACK.transitions = [{id, mode, from, to, anim, kind, trigger, label}]`: an animation between two states (from = to for a loop). `trigger`: `enter` (plays when the state shows) or `tap` (plays when an animated element is tapped). Until the animation has a Default the pack shows its placeholder; with a Default, `MOTION.has(anim, kind)` is true: render the hooks the engine needs (e.g. `[data-ink]`), and call `MOTION.attach(phone, stateId)` at the end of the stage render. Bundles: `python3 tools/bake_motion.py <ticket> <anim> <versions.json> <defaults.json>` (db docs of the animation workbench) → `packs/<ticket>/motion/<anim>/feature.js`, copied by assemble to `motion/<anim>.js`.

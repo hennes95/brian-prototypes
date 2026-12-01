@@ -43,7 +43,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.12"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.13"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
@@ -74,7 +74,8 @@ function loadLocal(){ try{ const d=JSON.parse(localStorage.getItem(PACK.lsKey)||
    [{name, url}]) and "+ Animation". "+ Animation" asks Claude for a new animation workbench: from screen A to screen B of this section, with a
    note; stored in S.animReq[modeId] (read by Claude like the comments) until Claude links the workbench and marks it done. */
 function animLinks(m){ const A=(PACK.animations||{})[m.id]||[], R=(S.animReq||{})[m.id];
-  return A.map(a=>` <a class="manim" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in the animation workbench">${esc(a.name)} ↗</a>`).join("")
+  const tr=(typeof MOTION!=="undefined"?MOTION.of(m.id):[]), tip=tr.length?" · Transitions: "+tr.map(t=>`${t.label}: ${t.def?`Default ${t.def.variant.replace(/^[A-Z]$/,c=>"V"+(c.charCodeAt(0)-64))} · ${t.def.version}`:"placeholder"}`).join(" · "):"";
+  return A.map(a=>` <a class="manim" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in the animation workbench${esc(tip)}">${esc(a.name)} ↗</a>`).join("")
     +(R&&R.status!=="done"?`<button class="mreq" data-animreq="${m.id}" title="Requested from Claude: click to edit">Animation requested</button>`:`<button class="mx manim-add" data-animreq="${m.id}" title="Ask Claude for an animation workbench for this section">+ Animation</button>`); }
 function animReqPop(btn){ const id=btn.dataset.animreq, m=mode(id); if(!m) return; document.querySelector(".cpop")?.remove();
   const R=(S.animReq=S.animReq||{})[id]||{}, opts=sel=>m.states.map(st=>`<option value="${st.id}" ${st.id===sel?"selected":""}>${esc(st.name)}</option>`).join("");
@@ -622,6 +623,19 @@ document.addEventListener("click",e=>{ if(!qrPop.hidden&&!e.target.closest("#spl
 document.getElementById("qr-copy").addEventListener("click",async e=>{ try{ await navigator.clipboard.writeText(document.getElementById("b-proto").href); e.target.textContent="Copied"; }catch(err){ e.target.textContent="Copy blocked: select the link above"; } });
 function render(force){ renderLeft(); renderStage(); renderDoc(force); renderHeader(); renderLeft(); }
 applyRoute();
+/* ================= 1.1.13 transitions (Hannes 01.12) =================
+   PACK.transitions = [{id, mode, from, to, anim, kind, trigger:'enter'|'tap', label}]: animations between the feature's states.
+   Each starts as the pack's own placeholder; once its animation has a Default (tagged in the animation workbench, baked by
+   tools/bake_motion.py into motion/<anim>.js), the Default plays on the prototype instead. Packs call MOTION.attach(phone, stateId)
+   after rendering the phone, and MOTION.has(anim, kind) to render the hooks the animation needs instead of the placeholder. */
+const MOTION={
+  load(){ [...new Set((PACK.transitions||[]).map(t=>t.anim))].forEach(id=>{ const sc=document.createElement("script");
+    sc.src="motion/"+id+".js?v="+Date.now(); sc.onload=()=>{ try{ renderStage(); }catch(e){} }; sc.onerror=()=>{}; document.head.appendChild(sc); }); },
+  has(id,kind){ return !!(window.MWB_RUNTIME&&MWB_RUNTIME.has(id,kind)); },
+  attach(phone,stateId){ if(window.MWB_RUNTIME) MWB_RUNTIME.attach(phone,(PACK.transitions||[]).filter(t=>t.from===stateId)); },
+  of(modeId){ return (PACK.transitions||[]).filter(t=>t.mode===modeId).map(t=>Object.assign({},t,{def:window.MWB_RUNTIME&&MWB_RUNTIME.info(t.anim)?.[t.kind]||null})); }
+};
+MOTION.load();
 render();
 document.addEventListener("focusout",e=>{ if(needRender&&e.target.closest&&e.target.closest(".ed,.sec-name")){ setTimeout(()=>{ if(needRender&&!tmr&&!saving&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ed,.sec-name"))){ needRender=false; render(true); setSync("saved"); } },900); } });
 document.fonts?.ready?.then(()=>{ fit(); placeBadges(); renderLeft(); updateCovMeta(); });

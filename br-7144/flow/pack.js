@@ -5,6 +5,10 @@
 const PACK={
   id:"BR-7144", title:"Chat History Redesign",
   animations:{assets:[{name:"Ink-dot loader", url:"https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq"}]},   /* section → animation workbenches (shell 1.1.12) */
+  /* transitions (shell 1.1.13): placeholder = the CSS ink below; the animation workbench's Default replaces it (Hannes 01.12) */
+  transitions:[
+    {id:"upload-wait", mode:"assets", from:"as-loading", to:"as-image", anim:"ink-loader", kind:"unknown", trigger:"enter", label:"Upload, progress unknown"},
+    {id:"upload-known", mode:"assets", from:"as-loading", to:"as-image", anim:"ink-loader", kind:"known", trigger:"tap", label:"Upload, progress known (tap the attachment)"}],
   links:[ /* link hub (Implementation), from pack.json → links */
     {label:"Design", name:"Figma · BR-7144", url:"https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12117-80"},
     {label:"Copies", name:"none yet", url:""},
@@ -197,6 +201,11 @@ const PG_IC=`<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke=
 function thumb(k,loading,cls=""){
   if(k==="file") return `<span class="th th-doc th-file">${docSVGp(false,84,84,true,14)}<span class="fx">${esc(cls)}</span></span>`;  /* cls = file type label */
   const ld=loading!==false&&loading!=null;
+  /* the ink-loader Default is baked in (shell 1.1.13): the real file with the animation's hooks instead of the placeholder ink */
+  if(ld&&!cls.includes("st")&&typeof MOTION!=="undefined"&&MOTION.has("ink-loader")){ const F=' data-ink-file style="opacity:0"';
+    if(k==="image") return `<span class="th th-img ${cls}" data-ink data-ink-kind="photo"><span class="ph"><img${F} src="assets/${PORTRAIT()?"photo-portrait":"photo"}.png" alt="Photo"><span class="isurf" data-ink-surf><canvas></canvas></span></span></span>`;
+    if(k==="drawing") return `<span class="th th-draw ${cls}" data-ink data-ink-kind="photo"><img${F} src="assets/drawing.png" alt="Canvas"><span class="isurf" data-ink-surf><canvas></canvas></span></span>`;
+    return `<span class="th th-doc ${cls}" data-ink data-ink-kind="doc">${docSVG(false).replace("<image ","<image"+F+" ")}<span class="pg tag"${F} aria-label="3 pages">${PG_IC}3</span><span class="dink" data-ink-surf><canvas></canvas></span></span>`; }
   if(k==="image") return `<span class="th th-img ${cls} ${ld?"ld":""}"><span class="ph">${ld?ink(loading):`<img src="assets/${PORTRAIT()?"photo-portrait":"photo"}.png" alt="Photo">`}</span></span>`;
   if(k==="drawing") return `<span class="th th-draw ${cls} ${ld?"ld":""}">${ld?ink(loading):`<img src="assets/drawing.png" alt="Canvas">`}</span>`;
   return `<span class="th th-doc ${cls} ${ld?"ld":""}">${docSVG(ld)}${ld?`<span class="dink">${ink(loading)}</span>`:""}${!ld&&!cls.includes("st")?`<span class="pg tag" aria-label="3 pages">${PG_IC}3</span>`:""}</span>`;
@@ -291,6 +300,7 @@ function renderStage(){
   const proto=document.body.classList.contains("proto");
   W.innerHTML=`<svg class="lines" id="lines"></svg>${phoneHTML(st,ui.live,true)}`;
   markShortMsgs(); fit(); wireChat(st.kind,proto);
+  if(typeof MOTION!=="undefined") MOTION.attach($("#pwrap .phone"),st.id);   /* transitions out of this state (shell 1.1.13) */
   placeBadges(); renderMinimap(); setTimeout(()=>{ try{ placeAgtDots(); updTpBadges(); }catch(e){} },30);
 }
 function wireChat(kind,proto){
@@ -378,7 +388,8 @@ const pw=document.getElementById("pwrap");
 pw.addEventListener("click",e=>{
   if(e.target.closest(".badge")){ const id=e.target.closest(".badge").dataset.el; const it=document.querySelector(`#pwrap [data-el="${id}"]`); it&&it.scrollIntoView({block:"center",behavior:"smooth"}); return; }
   if(e.target.closest(".ia input, .ia-x")) return;
-  const att=e.target.closest(".as"); if(att&&!att.querySelector(".ld")&&!att.classList.contains("as-file")){ openViewer(att,e.target); return; }
+  if(e.target.closest("[data-ink]")) return;   /* uploading file: the tap belongs to its transition (shell 1.1.13) */
+  const att=e.target.closest(".as"); if(att&&!att.querySelector(".ld,[data-ink]")&&!att.classList.contains("as-file")){ openViewer(att,e.target); return; }
   const a=e.target.closest("[data-act]");
   if(a){ const k=a.dataset.act; if(k==="send"){ e.preventDefault(); send(); } else if(k==="plus") addPhoto(); else if(k==="newchat"){ THREAD=[]; WAITING=false; renderStage(); } return; }
   /* workbench: clicking a component jumps to its spec section */

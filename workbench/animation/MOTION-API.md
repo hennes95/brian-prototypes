@@ -38,3 +38,6 @@ Set `"native": true` in the manifest when the screen lays out fluidly (flex, no 
 
 ## Curves (1.0.6)
 A curve dial's value is either a spring `{visualDuration, bounce}` or an easing `{ease:[x1,y1,x2,y2], duration}` (DialKit's Easing tab). Never feed it to `ctx.spring` directly: use `ctx.curve(cfg, spanMs)` → `t => progress`. The phase length comes from the timing dials, so the curve's own duration only matters where an engine says so.
+
+## Default → feature workbench (1.0.7)
+One saved version per animation can be tagged Default (version menu). The db doc `defaults/all` holds `{defaults:{<kind>:{variant, preset, name}}}`. `tools/bake_motion.py <ticket> <anim> <versions.json> <defaults.json>` turns the Defaults into `packs/<ticket>/motion/<anim>/feature.js` (Motion's spring + `runtime.js` + engine + values), which the feature workbench (1.1.13+) plays for its `PACK.transitions`. The engine's `mount(phone, api)` then runs on the feature's own phone: `api.host === 'feature'`, so leave scrolling and layout to the feature.

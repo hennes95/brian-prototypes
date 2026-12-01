@@ -1,5 +1,8 @@
 # Feature workbench shell: changelog
 
+## 1.1.13 (01.12.26)
+- Transitions: `PACK.transitions` lists the animations between a feature's states (from, to, animation, kind, trigger enter/tap). Each plays the pack's placeholder until its animation has a Default in the animation workbench; then the Default plays on the prototype (bundle `motion/<anim>.js` from `tools/bake_motion.py`). Packs call `MOTION.attach(phone, stateId)` after rendering and `MOTION.has(anim, kind)` for the hooks.
+
 ## 1.1.12 (01.12.26)
 - Animations per section: hovering a section title shows its animation workbenches (`PACK.animations[modeId] = [{name, url}]`) and "+ Animation", next to Figma and Delete mode. "+ Animation" asks Claude for a new animation workbench (from screen A to screen B, with a note); the request sits in `S.animReq[modeId]` (status open → done) and shows as "Animation requested" until Claude links the workbench.
 
