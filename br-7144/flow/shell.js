@@ -1,5 +1,9 @@
 /* Feature workbench shell 1.0.3: ticket-agnostic. Reads PACK and the pack's functions (see PACK-API.md). */
-document.title=PACK.id+" Feature Workbench"; document.getElementById("b-proto").href=PACK.protoUrl;
+document.title=PACK.id+" Feature Workbench"; /* 1.1.11: "Open prototype" always opens the prototype view in a new tab. Without a hosted prototype (or when protoUrl points at this
+   workbench artifact itself) it opens this page in prototype mode (#prototype) instead of the workbench. */
+(function(){ const u=PACK.protoUrl||"", self=!u||/claude\.ai\/artifact|claudeusercontent|artifact/.test(u);
+  document.getElementById("b-proto").href = self ? location.href.split("#")[0]+"#prototype" : u;
+  if(self) console.warn("PACK.protoUrl is not a hosted prototype: run tools/phone_build.py and set protoUrl to the GitHub Pages URL"); })();
 let S=structuredClone(DEFAULT);
 const ui=Object.assign({sb:true,live:{}},structuredClone(PACK.ui));
 
@@ -39,7 +43,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.8"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.12"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
@@ -66,6 +70,23 @@ async function initDb(){
   }catch(e){ console.error("initDb",e); if(base){ setSync("saved · live updates off (reload)"); } else { loadLocal(); setSync("offline · local"); } }
 }
 function loadLocal(){ try{ const d=JSON.parse(localStorage.getItem(PACK.lsKey)||"null"); if(valid(d)){ S=structuredClone(d); render(); } }catch(e){} }
+/* 1.1.12 animations per section (Hannes 01.12): on hover the section title shows its animation workbenches (PACK.animations[modeId] =
+   [{name, url}]) and "+ Animation". "+ Animation" asks Claude for a new animation workbench: from screen A to screen B of this section, with a
+   note; stored in S.animReq[modeId] (read by Claude like the comments) until Claude links the workbench and marks it done. */
+function animLinks(m){ const A=(PACK.animations||{})[m.id]||[], R=(S.animReq||{})[m.id];
+  return A.map(a=>` <a class="manim" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in the animation workbench">${esc(a.name)} ↗</a>`).join("")
+    +(R&&R.status!=="done"?`<button class="mreq" data-animreq="${m.id}" title="Requested from Claude: click to edit">Animation requested</button>`:`<button class="mx manim-add" data-animreq="${m.id}" title="Ask Claude for an animation workbench for this section">+ Animation</button>`); }
+function animReqPop(btn){ const id=btn.dataset.animreq, m=mode(id); if(!m) return; document.querySelector(".cpop")?.remove();
+  const R=(S.animReq=S.animReq||{})[id]||{}, opts=sel=>m.states.map(st=>`<option value="${st.id}" ${st.id===sel?"selected":""}>${esc(st.name)}</option>`).join("");
+  const d=document.createElement("div"); d.className="cpop fixed apop";
+  d.innerHTML=`<b>Animation for ${esc(m.name)}</b><label>From <select data-a="from"><option value="">(enters)</option>${opts(R.from)}</select></label><label>To <select data-a="to">${opts(R.to||m.states[0]?.id)}</select></label><textarea placeholder="What should move? e.g. the attachment fills with dots while it uploads">${esc(R.note||"")}</textarea><div class="row">${R.at?`<button data-a="cancel">Withdraw</button>`:"<span></span>"}<button data-a="ok">${R.at?"Update":"Ask Claude"}</button></div>`;
+  document.body.appendChild(d); const r=btn.getBoundingClientRect(); d.style.left=Math.max(8,Math.min(r.left,innerWidth-d.offsetWidth-12))+"px"; d.style.top=Math.min(r.bottom+6,innerHeight-d.offsetHeight-8)+"px";
+  d.querySelector("textarea").focus();
+  d.addEventListener("click",e=>{ const a=e.target.closest("button")?.dataset.a; if(!a) return;
+    if(a==="cancel") delete S.animReq[id];
+    else S.animReq[id]={from:d.querySelector('[data-a=from]').value, to:d.querySelector('[data-a=to]').value, note:d.querySelector("textarea").value.trim(), at:new Date().toISOString(), status:"open"};
+    d.remove(); save(); const h=document.querySelector(`.mode-h[data-mode="${id}"]`); if(h){ h.querySelectorAll(".manim,.mreq,.manim-add").forEach(x=>x.remove()); h.querySelector("[data-delm]").insertAdjacentHTML("beforebegin", animLinks(m)); } });
+  setTimeout(()=>document.addEventListener("mousedown",function off(e){ if(!d.contains(e.target)){ d.remove(); document.removeEventListener("mousedown",off); } }),0); }
 function save(){ dirty=true; try{ localStorage.setItem(PACK.lsKey,JSON.stringify(S)); }catch(e){} if(!DOC) return; setSync("editing…"); clearTimeout(tmr); tmr=setTimeout(flush,800); }
 async function flush(){ tmr=null; if(!DOC) return; if(saving){ again=true; return; } saving=true; setSync("saving…");
   try{ const snap=structuredClone(S); let remote=null; try{ remote=unwrap(await DOC.get()); }catch(e){}
@@ -174,6 +195,7 @@ function allComments(){ const scr=(S.pins||[]).map(p=>({kind:"screen",p})), doc=
 function updateCounters(){ const c=$("#cntC"), a=$("#cntA"); if(!c||!a) return; const nc=allComments().length+document.querySelectorAll("#edscroll mark.ask").length+thWaiting(), na=prHeads().length;
   c.textContent=nc; c.hidden=!nc; const nu=thUnread().length; a.textContent=nu||na; a.hidden=!na; a.classList.toggle("out",!nu); a.classList.toggle("unread",!!nu); a.title=nu?`${nu} unread proposal${nu>1?"s":""}: click for the next one`:`${na} open proposal${na>1?"s":""} (all read): click to step through`; try{ updTpBadges(); placeAgtDots(); }catch(e){} }
 /* comments per touchpoint: yellow number on each chip + yellow dots on the phone, anchored to the commented element */
+function tpModes(t){ if(!t||!t.ctx) return []; return S.modes.filter(m=>{ const pm=(typeof MODES!=="undefined"?MODES:[]).find(x=>x.id===m.id); return (m.ctx||(pm&&pm.ctx))===t.ctx; }); }
 function tpComments(ctx){ return [...(S.agt||[]).filter(a=>a.status!=="resolved"&&a.where==="phone"&&(a.ctx||"tutor")===ctx).map(p=>({kind:"agt",p})),...(S.pins||[]).filter(p=>(p.ctx||"tutor")===ctx).map(p=>({kind:"screen",p}))]; }
 function updTpBadges(){ const box=document.getElementById("tpchips"); if(!box) return; box.querySelectorAll("button[data-c]").forEach(b=>{ const t=CONTEXTS.find(c=>c.id===b.dataset.c); const n=t&&t.ctx?tpComments(t.ctx).length:0; let i=b.querySelector(".cb"); if(!n){ if(i) i.remove(); return; } if(!i){ i=document.createElement("i"); i.className="cb"; b.appendChild(i); } i.textContent=n; i.title=n+" open comment"+(n>1?"s":"")+" on this touchpoint"; }); }
 /* 1.0.3: Agentation draws its own (yellow) markers, so the shell no longer draws dots on the screen */
@@ -332,7 +354,7 @@ function renderDoc(force){
   h+=`<h2 class="grp-h" data-grp-h="brief">Brief</h2>`+blk("brief","Problem, goal & scope",S.docs.brief,"Problem · Goal · Success criteria · In scope · Out of scope","brief");
   h+=`<h2 class="grp-h" data-grp-h="solution">Solution</h2>`+blk("rules","Global rules",S.docs.rules,"Behavior that holds on every screen. One rule per line with an ID: R1, R2 …","solution");
   for(const m of S.modes){
-    h+=`<div class="mode-h" data-mode="${m.id}" data-grp="solution">${(()=>{ const n=m.states.length, f=m.states.filter(x=>textOf(x.doc).trim()).length; const cls=f===0?"none":f===n?"all":"some"; return `<span class="mdot ${cls}" data-mdot="${m.id}" title="${f} of ${n} screens specced"></span>`; })()}<input class="mode-name" data-mname="${m.id}" value="${esc(m.name)}" aria-label="Mode name">${m.figma?` <a href="${esc(m.figma)}" target="_blank" rel="noopener">Figma ↗</a>`:""}<button class="mx" data-delm="${m.id}" title="Delete mode">Delete mode</button></div>`;
+    h+=`<div class="mode-h" data-mode="${m.id}" data-grp="solution">${(()=>{ const n=m.states.length, f=m.states.filter(x=>textOf(x.doc).trim()).length; const cls=f===0?"none":f===n?"all":"some"; return `<span class="mdot ${cls}" data-mdot="${m.id}" title="${f} of ${n} screens specced"></span>`; })()}<input class="mode-name" data-mname="${m.id}" value="${esc(m.name)}" aria-label="Mode name">${m.figma?` <a href="${esc(m.figma)}" target="_blank" rel="noopener">Figma ↗</a>`:""}${animLinks(m)}<button class="mx" data-delm="${m.id}" title="Delete mode">Delete mode</button></div>`;
     for(const st of m.states){ const v=covOf(st);
       h+=`<section class="dsec" data-sec="state:${st.id}" data-grp="solution"><h3 class="sec-h"><input class="sec-name" data-state="${st.id}" value="${esc(st.name)}" aria-label="Screen name"><span class="sec-cov" data-state="${st.id}">${v.n?`${v.c}/${v.n}`:""}</span></h3><div class="ed" contenteditable="true" data-state="${st.id}" data-ph="${PH_STATE}" spellcheck="true">${st.doc||""}</div></section>`; }
     h+=`<button class="addscr" data-adds="${m.id}">+ screen</button>`;
@@ -340,7 +362,11 @@ function renderDoc(force){
   h+=`<button class="addmode" data-addm="1">+ mode</button>`;
   /* 1.1.4: touchpoints back with the edge cases (Hannes 23.11); side effects stay their own section */
   h+=`<h2 class="grp-h" data-grp-h="edges">Edge cases & touchpoints</h2>`+blk("edges","Across screens",S.docs.edges,"Edge cases across screens: empty, loading, error, limits, other platforms. Write “none” if checked.","edges")
-    +(CONTEXTS.length?`<h3 class="tp-group">Touchpoints</h3>`+CONTEXTS.map(t=>`<section class="dsec tp-sec" data-sec="tp:${t.id}" data-grp="edges"><h3 class="sec-h">${esc(t.name)}${t.figma?` <a class="tp-fig" href="${t.figma}" target="_blank" rel="noopener">Figma ↗</a>`:""}${t.note?` <span class="tp-nb">${esc(t.note)}</span>`:""}</h3><div class="ed" contenteditable="true" data-key="tp:${t.id}" data-ph="What differs here: background, what sits below the field, placement, copy. Only the screens that differ." spellcheck="true">${S.docs["tp:"+t.id]||""}</div></section>`).join(""):"");
+    +(CONTEXTS.length?`<h3 class="tp-group">Touchpoints</h3>`+CONTEXTS.map(t=>{ const sm=tpModes(t), txt=S.docs["tp:"+t.id]||"";
+      /* 1.1.9: a touchpoint that has its own screens under Solution only links there; it gets no text field (unless old text is still in it) */
+      const link=sm.length?`<p class="tp-sol">Specced in Solution: ${sm.map(m=>`<button class="tp-go" data-tpgo="${m.id}">${esc(m.name)} →</button>`).join(" ")}</p>`:"";
+      const ed=(!sm.length||textOf(txt).trim())?`<div class="ed" contenteditable="true" data-key="tp:${t.id}" data-ph="What differs here: background, what sits below the field, placement, copy. Only the screens that differ." spellcheck="true">${txt}</div>`:"";
+      return `<section class="dsec tp-sec${sm.length?" tp-has":""}" data-sec="tp:${t.id}" data-grp="edges"><h3 class="sec-h">${esc(t.name)}${t.figma?` <a class="tp-fig" href="${t.figma}" target="_blank" rel="noopener">Figma ↗</a>`:""}${t.note?` <span class="tp-nb">${esc(t.note)}</span>`:""}</h3>${link}${ed}</section>`; }).join(""):"");
   h+=`<h2 class="grp-h" data-grp-h="side">Side effects</h2>`+blk("data","Effects on existing data",S.docs.data,"How existing data is affected (threads, settings, progress, analytics …) and how it's handled. Write “none” if checked.","side")
     +blk("side","Notifications, emails & tracking",S.docs.side,"New or changed notifications, emails, tracking events. Write “none” if checked.","side");
   h+=`<h2 class="grp-h" data-grp-h="impl">Implementation</h2>`+`<section class="dsec" data-sec="links" data-grp="impl"><h3 class="sec-h">Links</h3><ul class="impl-links">${(PACK.links||[]).map(l=>`<li><span class="il-k">${esc(l.label)}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name||l.url)} ↗</a>`:`<span class="il-none">${esc(l.name||"added at handover")}</span>`}</li>`).join("")||`<li class="il-none">No links in the pack yet (pack.json → links)</li>`}</ul></section>`
@@ -414,7 +440,9 @@ docEl.addEventListener("click",e=>{ const b=e.target.closest("[data-cmd]"); if(b
   const j=e.target.closest("[data-jump]"); if(j){ const hd=document.querySelector(`[data-grp-h="${j.dataset.jump}"]`), sc=$("#edscroll"); if(hd&&sc){ progScroll=Date.now(); sc.scrollTo({top:Math.max(0,hd.offsetTop-sc.offsetTop-56),behavior:"smooth"}); const first=document.querySelector(`.dsec[data-grp="${j.dataset.jump}"]`); if(first&&j.dataset.jump!=="solution"){ ui.sel={...ui.sel,kind:first.dataset.sec}; } markActive(); document.querySelectorAll("#jump button").forEach(x=>x.classList.toggle("on",x===j)); } return; }
   const st=e.target.closest("[data-mstat]"); if(st){ const m=mode(st.dataset.mstat); m.status={open:"rework",rework:"done",done:"open"}[m.status]; save(); st.className="stat "+m.status; st.textContent=STAT[m.status]; st.title="Status: "+m.status+" · click to change"; return; }
   const ad=e.target.closest("[data-adds]"); if(ad){ const m=mode(ad.dataset.adds); const ns={id:uid("s-"),name:"New screen",kind:"custom",doc:"",links:{}}; m.states.push(ns); save(); go(ns.id); setTimeout(()=>{ const i=document.querySelector(`.sec-name[data-state="${ns.id}"]`); i?.focus(); i?.select(); },80); return; }
+  const tg=e.target.closest("[data-tpgo]"); if(tg){ const m=mode(tg.dataset.tpgo); if(m&&m.states[0]) go(m.states[0].id); const h=document.querySelector(`.mode-h[data-mode="${tg.dataset.tpgo}"]`), scr=$("#edscroll"); if(h&&scr){ progScroll=Date.now(); scr.scrollTo({top:Math.max(0,h.offsetTop-scr.offsetTop-24),behavior:"smooth"}); } return; }
   if(e.target.closest("[data-addm]")){ const m={id:uid("m-"),name:"New mode",status:"open",figma:"",states:[{id:uid("s-"),name:"Default",kind:"custom",doc:"",links:{}}]}; S.modes.push(m); save(); go(m.states[0].id); setTimeout(()=>{ const i=document.querySelector(`.mode-name[data-mname="${m.id}"]`); i?.focus(); i?.select(); },80); return; }
+  const ar=e.target.closest("[data-animreq]"); if(ar){ animReqPop(ar); return; }
   const dm=e.target.closest("[data-delm]"); if(dm){ const m=mode(dm.dataset.delm); if(!m) return; if(m.states.some(x=>textOf(x.doc).trim())){ dm.textContent="Has specs: delete its screens first"; return; } if(!dm.dataset.arm){ dm.dataset.arm=1; dm.textContent="Click again to delete"; return; } S.modes=S.modes.filter(x=>x!==m); save(); const f=flat()[0]; if(f) go(f.s.id); else render(true); return; }
   const ctl=e.target.closest(".aictl button"); if(ctl){ const sp=ctl.parentElement._sp, ed=sp&&sp.closest(".ed"); if(!ed) return;
     if(ctl.classList.contains("rp")){ openThread(sp); return; }
@@ -568,9 +596,9 @@ function ticketMd(){   /* same sections and order as the workbench (and the Noti
   let o=`# Brief\n${md(S.docs.brief)}\n\n# Solution\n## Global rules\n${md(S.docs.rules)}\n`;
   for(const m of S.modes){ o+=`\n## ${m.name}${m.figma?` ([Figma](${m.figma}))`:""}\n`; for(const s of m.states) o+=`\n### ${s.name}\n${md(s.doc)||"_no spec yet_"}\n`; }
   o+=`\n# Edge cases & touchpoints\n${md(S.docs.edges||"")||"_none yet_"}\n`;
-  if(CONTEXTS.length) o+=`\n## Touchpoints\n${CONTEXTS.map(t=>`### ${t.name}${t.note?` (${t.note})`:""}\nFigma: ${t.figma||"–"}\n${md(S.docs["tp:"+t.id]||"")||"_not specced yet_"}`).join("\n\n")}\n`;
+  if(CONTEXTS.length) o+=`\n## Touchpoints\n${CONTEXTS.map(t=>`### ${t.name}${t.note?` (${t.note})`:""}\nFigma: ${t.figma||"–"}\n${md(S.docs["tp:"+t.id]||"")||(tpModes(t).length?`_Specced in Solution: ${tpModes(t).map(m=>m.name).join(", ")}_`:"_not specced yet_")}`).join("\n\n")}\n`;
   o+=`\n# Side effects\n## Effects on existing data\n${md(S.docs.data||"")||"_not checked yet_"}\n\n## Notifications, emails & tracking\n${md(S.docs.side||"")||"_not checked yet_"}\n`;
-  o+=`\n# Implementation\n${(PACK.links||[]).map(l=>`- ${l.label}: ${l.url?`[${l.name||l.url}](${l.url})`:(l.name||"added at handover")}`).join("\n")}\n\n## Design system changes\n${md(S.docs.ds||"")||"_none_"}\n\n# Open questions\n${md(S.docs.questions)}\n`; return o;
+  o+=`\n# Implementation\n${(PACK.links||[]).map(l=>`- ${l.label}: ${l.url?`[${l.name||l.url}](${l.url})`:(l.name||"added at handover")}`).join("\n")}\n\n## Design system changes\n${md(S.docs.ds||"")||"_none_"}\n\n# Open questions\n${md((S.docs.questions||"").replace(/<li data-done[^>]*>/g,"<li>[x] ").replace(/<li>(?!\[x\] )/g,"<li>[ ] "))}\n`; return o;
 }
 const modal=document.getElementById("modal"), card=document.getElementById("mcard");
 document.addEventListener("click",e=>{ if(!(e.target.closest&&e.target.closest("#b-ticket"))) return;
@@ -741,3 +769,9 @@ function thDots(sc){ sc.querySelectorAll(".undot").forEach(x=>x.remove()); const
     d.style.top=(r.top-so.top+sc.scrollTop+r.height/2-3.5)+"px"; d.style.left=(lr.left-so.left-16)+"px"; sc.appendChild(d); }); }
 let thHoverT=null;
 /* 1.1.1: hovering no longer marks a proposal as read */
+
+/* 1.1.10: open questions are checkboxes: a click on the box (left of the line) ticks it and saves the spec */
+document.addEventListener("mousedown",e=>{ const li=e.target.closest&&e.target.closest('.dsec[data-sec="questions"] .ed>ul>li,.dsec[data-sec="questions"] .ed>.imp>ul>li'); if(!li) return;
+  const r=li.getBoundingClientRect(); if(e.clientX>r.left-4) return; e.preventDefault();
+  if(li.hasAttribute("data-done")) li.removeAttribute("data-done"); else li.setAttribute("data-done","1");
+  const ed=li.closest(".ed"); lastEd=ed; edSave(ed); });

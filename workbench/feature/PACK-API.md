@@ -51,3 +51,6 @@ UI updates: `renderLeft()`, `renderHeader()`, `renderMinimap()`, `markActive()`,
 ## Spec structure (shell 1.1.5+) = the Notion ticket
 Brief (Problem · Goal · Scope · Out of scope) → Solution (global rules, modes → states) → Edge cases & touchpoints → Side effects (effects on existing data; notifications, emails & tracking) → Implementation (links, design system changes) → Open questions.
 The ticket preview, `tools/export_handoff.py` and the Notion ticket after handover use exactly these sections in this order.
+
+## Animations per section (1.1.12)
+`PACK.animations = {<modeId>: [{name, url}]}` links a section to its animation workbenches (shown on hover of the section title). Requests from "+ Animation" are in the db doc at `S.animReq[<modeId>] = {from, to, note, at, status}`; Claude builds the workbench (screens via `tools/feature_screen.py`), adds it to `PACK.animations` and sets `status: "done"`.

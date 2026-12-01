@@ -1,7 +1,7 @@
 {
   "ticket": "BR-7144",
   "title": "Chat History Redesign",
-  "shell": "feature@1.1.8",
+  "shell": "feature@1.1.12",
   "notes": "Component ticket. Stage = one AI Tutor chat holding every new component; each spec state has an anchor (data-g) that the chat scrolls to and highlights. Spec from the Notion ticket (19.11.26); after handover (24.11.26) the Notion ticket holds the real version.",
   "links": {
     "feature": "https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm",

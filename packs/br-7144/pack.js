@@ -4,6 +4,7 @@
    Nothing here needs the shell to change. (The Chat / Components toggle was removed on 23.11: scrolling the spec shows every component.) */
 const PACK={
   id:"BR-7144", title:"Chat History Redesign",
+  animations:{assets:[{name:"Ink-dot loader", url:"https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq"}]},   /* section → animation workbenches (shell 1.1.12) */
   links:[ /* link hub (Implementation), from pack.json → links */
     {label:"Design", name:"Figma · BR-7144", url:"https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12117-80"},
     {label:"Copies", name:"none yet", url:""},

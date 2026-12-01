@@ -23,7 +23,7 @@ if out.exists():
     shutil.rmtree(out)
 shutil.copytree(shell, out)
 for f in pack.iterdir():
-    if f.name == "pack.json":
+    if f.name in ("pack.json", "motion"):   # motion/ = animation workbench sources, built on their own (assemble_motion.py)
         continue
     dst = out / f.name
     if dst.exists():

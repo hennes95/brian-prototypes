@@ -1,5 +1,8 @@
 # Feature workbench shell: changelog
 
+## 1.1.12 (01.12.26)
+- Animations per section: hovering a section title shows its animation workbenches (`PACK.animations[modeId] = [{name, url}]`) and "+ Animation", next to Figma and Delete mode. "+ Animation" asks Claude for a new animation workbench (from screen A to screen B, with a note); the request sits in `S.animReq[modeId]` (status open → done) and shows as "Animation requested" until Claude links the workbench.
+
 ## 1.1.11 (01.12.26)
 - "Open prototype" always opens the prototype view (Hannes 01.12.): when the pack has no hosted prototype, or `PACK.protoUrl` points at the workbench artifact itself, the button opens this page in prototype mode (`#prototype`) in a new tab instead of the workbench. Packs should still set `protoUrl` to their GitHub Pages phone build (`tools/phone_build.py`); BR-6891 now has one (`br-6891/flow/`). Gaps & Issues: "Open prototype opens the workbench, not the prototype".
 - New `lib.js`, loaded before `pack.js`, so packs can use it at load time:
