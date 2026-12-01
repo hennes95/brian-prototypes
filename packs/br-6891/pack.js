@@ -81,7 +81,7 @@ const hidTip = (cls, el) => `<div class="htip ${cls||""}" role="tooltip"${el?' d
   <table class="htip-tbl"><thead><tr><th></th><th>Students can see</th><th>Brian can use</th></tr></thead><tbody>
     <tr><th>Visible</th><td>${YES}</td><td>${YES}</td></tr><tr><th>Hidden</th><td>${NO}</td><td>${YES}</td></tr><tr><th>Excluded</th><td>${NO}</td><td>${NO}</td></tr></tbody></table></div>`;
 /* info icon in the dropdown: one image each (Hannes 27.11.) */
-const OPT_TXT = { v:"Students see the source and can open it.", h:"Students get the answer, but no source.", x:"Brian cannot access the source", qx:"Students cannot access this file" };
+const OPT_TXT = { v:"Students see the source and can open it.", h:"Students get the answer, but no source.", x:"Neither students nor Brian can access this material.", qx:"Students cannot access this file" };
 const optTip = (k) => k === "x" || k === "qx" ? `<div class="htip otip" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p></div>` : `<div class="htip otip ${k==="h"?"two":""}" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p>
   <div class="htip-prev">${k==="h"?`<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p><span>Workbook Maths 8 Solutions, p. 3</span>${SPK}</div>`:""}<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p>${k!=="h"?"<span>Workbook Maths 8 Solutions, p. 3</span>":""}${SPK}</div></div></div>`;
 /* Hidden: two images, with source (Visible) next to without (Hidden), like the V1 tooltip (Hannes 27.11.) */
@@ -131,6 +131,10 @@ const accessCell = (f, k, variant, open) => {
   return `<div class="sa-cell ${open?"open":""}"><span class="sa-rest">${k!=="v"?hidEye("", ` data-el="cm.rest" data-label="Resting icon"`, k):""}</span>${btn}</div>`;
 };
 
+/* Variant "Nucleo sidebar" (Hannes 01.12.): Nucleo outline icons from the Brian DS, 24px box, same grid */
+const NS_D = {"dashboard": ["M3.33333 2.44444H5.55556C6.04648 2.44444 6.44444 2.84241 6.44444 3.33333V5.55556C6.44444 6.04648 6.04648 6.44444 5.55556 6.44444H3.33333C2.84241 6.44444 2.44444 6.04648 2.44444 5.55556V3.33333C2.44444 2.84241 2.84241 2.44444 3.33333 2.44444Z", "M10.4444 2.44444H12.6667C13.1576 2.44444 13.5556 2.84241 13.5556 3.33333V5.55556C13.5556 6.04648 13.1576 6.44444 12.6667 6.44444H10.4444C9.95352 6.44444 9.55556 6.04648 9.55556 5.55556V3.33333C9.55556 2.84241 9.95352 2.44444 10.4444 2.44444Z", "M3.33333 9.55556H5.55556C6.04648 9.55556 6.44444 9.95352 6.44444 10.4444V12.6667C6.44444 13.1576 6.04648 13.5556 5.55556 13.5556H3.33333C2.84241 13.5556 2.44444 13.1576 2.44444 12.6667V10.4444C2.44444 9.95352 2.84241 9.55556 3.33333 9.55556Z", "M10.4444 9.55556H12.6667C13.1576 9.55556 13.5556 9.95352 13.5556 10.4444V12.6667C13.5556 13.1576 13.1576 13.5556 12.6667 13.5556H10.4444C9.95352 13.5556 9.55556 13.1576 9.55556 12.6667V10.4444C9.55556 9.95352 9.95352 9.55556 10.4444 9.55556Z"], "book": ["M5.11111 1.55556V11.3333", "M2.44444 12.8889V3.33333C2.44444 2.35556 3.24 1.55556 4.22222 1.55556H13.5556V11.3333", "M4.66667 14.4444H4C3.14133 14.4444 2.44444 13.7484 2.44444 12.8889C2.44444 12.0293 3.14133 11.3333 4 11.3333H13.5556C12.9858 12.0836 12.9031 13.6 13.5556 14.4444H4.66667Z", "M7.77778 4.66667H10.8889", "M7.77778 7.33333H10.8889"], "users": ["M5.11111 7.33333C6.08889 7.33333 6.88889 6.54222 6.88889 5.55556C6.88889 4.57778 6.08889 3.77778 5.11111 3.77778C4.13333 3.77778 3.33333 4.57778 3.33333 5.55556C3.33333 6.54222 4.13333 7.33333 5.11111 7.33333Z", "M8.54222 13.44C9.00444 13.2889 9.28 12.7822 9.10222 12.32C8.49778 10.7111 6.94222 9.55556 5.11111 9.55556C3.28 9.55556 1.72444 10.7111 1.12 12.32C0.942222 12.7822 1.21778 13.2889 1.68 13.44C2.54222 13.7244 3.70667 14 5.11111 14C6.51556 14 7.68889 13.7244 8.54222 13.44Z", "M10.6667 5.11111C11.6444 5.11111 12.4444 4.32 12.4444 3.33333C12.4444 2.35556 11.6444 1.55556 10.6667 1.55556C9.68889 1.55556 8.88889 2.35556 8.88889 3.33333C8.88889 4.32 9.68889 5.11111 10.6667 5.11111Z", "M11.6889 11.7244C12.64 11.6267 13.4578 11.4311 14.0978 11.2178C14.56 11.0667 14.8356 10.56 14.6578 10.0978C14.0533 8.48889 12.4978 7.33333 10.6667 7.33333C9.92 7.33333 9.22667 7.53778 8.61333 7.87556"], "help": ["M14.4444 8C14.4444 11.5592 11.5592 14.4444 8 14.4444C4.44083 14.4444 1.55556 11.5592 1.55556 8C1.55556 4.44083 4.44083 1.55556 8 1.55556C11.5592 1.55556 14.4444 4.44083 14.4444 8Z", "M6.35556 6.44444C6.35556 5.55556 7.06667 4.88889 8 4.88889C8.93333 4.88889 9.64444 5.51111 9.64444 6.35556C9.64444 7.73333 8 7.73333 8 9.15556", "*M8 11.9556C8.41728 11.9556 8.75556 11.6173 8.75556 11.2C8.75556 10.7827 8.41728 10.4444 8 10.4444C7.58272 10.4444 7.24444 10.7827 7.24444 11.2C7.24444 11.6173 7.58272 11.9556 8 11.9556Z"], "globe": ["M10.6667 8C10.6667 11.5592 9.47276 14.4444 8 14.4444C6.52724 14.4444 5.33333 11.5592 5.33333 8C5.33333 4.44083 6.52724 1.55556 8 1.55556C9.47276 1.55556 10.6667 4.44083 10.6667 8Z", "M1.55556 8H14.4444", "M14.4444 8C14.4444 11.5592 11.5592 14.4444 8 14.4444C4.44083 14.4444 1.55556 11.5592 1.55556 8C1.55556 4.44083 4.44083 1.55556 8 1.55556C11.5592 1.55556 14.4444 4.44083 14.4444 8Z"], "collapse": ["M4.88889 10.8889L2 8L4.88889 5.11111", "M2 8H14", "M7.77778 13.1111H14", "M7.77778 2.88889H14"], "expand": ["M11.1111 10.8889L14 8L11.1111 5.11111", "M14 8H2", "M8.22222 13.1111H2", "M8.22222 2.88889H2"]};
+const NS = k => `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round">${NS_D[k].map(x => x[0]==="*" ? `<path d="${x.slice(1)}" fill="currentColor" stroke="none"/>` : `<path d="${x}"/>`).join("")}</svg>`;
+let NUCSIDE = false;
 /* Sidebar collapse (Hannes 01.12.): click on the collapse icon shows only the icons and the Brian head; stays while switching states */
 let NAVC = false;
 function teacherShell(inner, overlay, tab, course){
@@ -140,10 +144,10 @@ function teacherShell(inner, overlay, tab, course){
     <div class="t-side">
       <nav class="t-nav" aria-label="Main">
         <img class="t-logo" src="${IMG_LOGO}" alt="Brian" width="67" height="60">
-        <button class="btn ghost t-collapse" data-act="nav-collapse" aria-expanded="${!NAVC}" aria-label="${NAVC?"Expand menu":"Collapse menu"}">${TI.collapse}</button>
-        <div class="t-group">${nav(TI.dashboard,"Courses",true)}${nav(TI.library,"Library")}${nav(TI.directory,"Directory")}</div>
+        <button class="btn ghost t-collapse ${NUCSIDE?"nuc":""}" data-act="nav-collapse" aria-expanded="${!NAVC}" aria-label="${NAVC?"Expand menu":"Collapse menu"}">${NUCSIDE ? NS(NAVC?"expand":"collapse") : TI.collapse}</button>
+        <div class="t-group">${nav(NUCSIDE?NS("dashboard"):TI.dashboard,"Courses",true)}${nav(NUCSIDE?NS("book"):TI.library,"Library")}${nav(NUCSIDE?NS("users"):TI.directory,"Directory")}</div>
         <div class="nav-sep"></div>
-        <div class="t-group">${nav(TI.help,"Help Center")}<a class="nav-item" href="#">${TI.language}<span>English</span>${TI.chevron}</a></div>
+        <div class="t-group">${nav(NUCSIDE?NS("help"):TI.help,"Help Center")}<a class="nav-item" href="#" title="English">${NUCSIDE?NS("globe"):TI.language}<span>English</span>${TI.chevron}</a></div>
       </nav>
       <img class="t-avatar" src="${IMG_AVATAR}" alt="Your profile" width="56" height="56">
     </div>
@@ -283,7 +287,7 @@ function quizPage(m){
     const hid = f.excluded || (m.qzHidden ? !!m.qzHidden[f.id] : f.hidden);
     const ic = f.icon === "video" ? QZI.video : f.icon === "text" ? QZI.text : KBI.doc;
     return `<div class="qz-row ${hid?"hid":""}"><span class="qz-ic">${ic}</span><div class="qz-tx"><b>${esc(f.name)}</b><span>${esc(f.meta)}</span></div>
-      ${hid?(f.id==="qv"?`<span class="qz-eye" role="img" aria-label="Hidden from students" data-el="qz.hidden" data-label="Hidden attached file (blocked, no tooltip)">${IC.eyeOff(16)}</span>`:f.excluded?hidEye("qz-eye", ' data-tipk="qx" data-el="qz.excl" data-label="Excluded attached file"', "x"):hidEye("qz-eye", ' data-tipk="h" data-label="Hidden attached file (tooltip)"')):""}</div>`;
+      ${hid?(f.id==="qv"?`<span class="qz-eye" role="img" aria-label="Hidden from students" data-el="qz.hidden" data-label="Hidden attached file (blocked, no tooltip)">${IC.eyeOff(16)}</span>`:f.excluded?hidEye("qz-eye", ' data-tipk="qx" data-el="qz.excl" data-label="Excluded attached file"', "x"):hidEye("qz-eye", ' data-tipk="qx" data-label="Hidden attached file (tooltip)"')):""}</div>`;
   }).join("");
   return `<div class="ac qz">
     <div class="ac-bar"><div class="ac-crumbs"><span>Content</span>${KBI.arrowR}<span>Quiz</span><span class="ac-copy">${KBI.link}Copy link for students</span></div>
@@ -377,7 +381,7 @@ const MODES = [
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
   modes: MODES.map(m => ({ id:m.id, name:m.name, status:"open", figma:m.figma, states:m.states.map(([id,name]) => ({ id, name, kind:id, doc:STATE_DOCS[id]||"", links:{} })) })) };
-const VARIANTS = [ { id:"v1", name:"Toggle always" }, { id:"v2", name:"Hover only" } ];
+const VARIANTS = [ { id:"v2", name:"Hover only" }, { id:"nuc", name:"Hover only · Nucleo sidebar" } ];   /* "Toggle always" (v1) removed, Hannes 01.12. */
 const CONTEXTS = [
   { id:"cms", name:"Course Materials", ctx:"cms", figma:FIG("10491-24801") },
   { id:"kb", name:"AI Dialogue · Knowledge Base", ctx:"kb", figma:FIG("10442-5055") },
@@ -417,7 +421,8 @@ function seed(kind){ const m = preset(kind, { hidden:KEEP.hidden, added:KEEP.add
 function ensureModel(){ if (!ui.live || !ui.live._m){ const st = curState(); ui.live = seed(st ? st.kind : "cm-rest"); } return ui.live; }
 function screen(stateId, variant, m){
     const mode = stateId.split("-")[0];
-    if (mode === "cm") return teacherShell(courseMaterials(variant, m));
+    NUCSIDE = variant === "nuc"; if (variant !== "v2" && variant !== "nuc") variant = "v2";
+    if (mode === "cm") return teacherShell(courseMaterials("v2", m));
     if (mode === "kb") return teacherShell(dialogueContent(), kbDialog(m), "Content");
     if (mode === "qz") return teacherShell(quizPage(m), "", "Content", "Maths Grade 7");
     if (mode === "st") return student(m);
@@ -479,7 +484,7 @@ function act(t){
     const h = Object.assign({}, m.hidden), s = Object.assign({}, m.selected);
     if (a === "nav-collapse"){ NAVC = !NAVC; api.set({}); return; }
     if (a === "sa-open"){ api.set({ menu: m.menu === id ? null : id, hover: id }, m.menu === id ? "cm-rest" : "cm-menu"); }
-    else if (a === "sa-pick"){ const v = t.dataset.v; if (v === "v") delete h[id]; else h[id] = v; KEEP.hidden = h; api.set({ hidden:h, menu:null }, "cm-rest"); }
+    else if (a === "sa-pick"){ const v = t.dataset.v; if (v === "v") delete h[id]; else h[id] = v; KEEP.hidden = h; api.set({ hidden:h, menu:null, hover:null }, "cm-rest"); }
     else if (a === "bulk-menu"){ api.set({ bulkMenu: !m.bulkMenu }); }
     else if (a === "bulk-pick"){ const v = t.dataset.v; Object.keys(s).forEach(k => { if (!s[k]) return; if (v === "v") delete h[k]; else h[k] = v; }); KEEP.hidden = h; api.set({ hidden:h, selected:{}, bulkMenu:false }, "cm-rest"); }
     else if (a === "sel"){ s[id] = !s[id]; const any = Object.values(s).some(Boolean); api.set({ selected:s }, any ? "cm-bulk" : "cm-rest"); }
@@ -497,7 +502,7 @@ function act(t){
 document.getElementById("pwrap").addEventListener("click", e => {
   if (ui.commenting || e.altKey) return;
   const t = e.target.closest("[data-act]");
-  if (!t){ const m = ui.live; if (m && (m.menu || m.bulkMenu)){ ensureModel(); api.set({ menu:null, bulkMenu:false }); } return; }
+  if (!t){ const m = ui.live; if (m && (m.menu || m.bulkMenu)){ ensureModel(); api.set({ menu:null, bulkMenu:false, hover:null }); } return; }
   if (e.target.closest(".otip-src")) return;
   if (t.tagName !== "INPUT") e.preventDefault();
   ensureModel(); act(t);

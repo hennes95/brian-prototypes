@@ -302,3 +302,4 @@
 .fx .t-app.nav-c .nav-item > span,.fx .t-app.nav-c .nav-item > svg:not(:first-child){display:none}
 .fx .t-app.nav-c .t-avatar{left:24px}
 .fx .t-app.nav-c .t-card{left:104px;width:1500px}
+.fx .t-app.nav-c .t-collapse.nuc{transform:none}
