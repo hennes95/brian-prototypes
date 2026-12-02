@@ -309,8 +309,12 @@ body.native #wrap,body.native .wrap{transform:none!important}
 /* 1.0.7 Default tag */
 .mk-deftag{flex:none;font:500 11px/1 var(--ui);color:rgba(255,255,255,.38);margin:0 auto 0 8px;pointer-events:none}
 .dialkit-preset-item{position:relative}
-.mk-defbtn{margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.38);border-radius:999px;font:600 10px/1 var(--ui);padding:3px 7px;cursor:pointer;opacity:0}
+.mk-defbtn{margin-left:auto;flex:none;display:grid;place-items:center;width:20px;height:20px;border:0;padding:0;background:transparent;cursor:pointer;opacity:0}
+.mk-defbtn .c{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.2}
+.mk-defbtn .k{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .dialkit-preset-item:hover .mk-defbtn,.mk-defbtn.on{opacity:1}
+.mk-defbtn.on .c{fill:rgba(255,255,255,.55);stroke:none}
+.mk-defbtn.on .k{stroke:#1c1c1e}
 .mk-defbtn.on{background:transparent;color:rgba(255,255,255,.38);border-color:transparent}
 
 /* breathing room between the panel title and the version row (Hannes 02.12) */

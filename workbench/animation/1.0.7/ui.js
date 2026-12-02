@@ -238,7 +238,10 @@
           if(isDef(s2.variant,s2.kind,pr.id)) delete DEF[s2.kind]; else DEF[s2.kind] = {variant:s2.variant, preset:pr.id, name:pr.name};
           saveDefaults(); tagDefaults(); }, true);
         it.appendChild(b); }
-      b._p = p; const on = isDef(s.variant,s.kind,p.id); b.classList.toggle('on', on); b.textContent = 'Default';
+      b._p = p; const on = isDef(s.variant,s.kind,p.id); b.classList.toggle('on', on);
+      /* a check in a circle: filled = the Default, outline on hover = make it the Default (Hannes 02.12) */
+      if(!b.firstChild) b.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle class="c" cx="7" cy="7" r="6.25"/><path class="k" d="M4.3 7.2l1.8 1.8 3.6-3.8"/></svg>';
+      b.setAttribute('aria-label', on ? 'Default' : 'Make Default');
       b.title = on ? 'Default for '+s.kind+': click to remove' : 'Make this the Default (the feature workbench plays it)'; }); }
   /* throttled, not debounced: the timeline mutates the page every frame while playing */
   new MutationObserver(()=>{ if(tagDefaults._t) return; tagDefaults._t = setTimeout(()=>{ tagDefaults._t = 0; try{ tagDefaults(); }catch(e){} }, 60); }).observe(document.body, {childList:true, subtree:true});
