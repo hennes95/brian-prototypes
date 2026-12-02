@@ -307,8 +307,8 @@ html:has(body.native),body.native{overflow:hidden;height:100%;overscroll-behavio
 body.native #wrap,body.native .wrap{transform:none!important}
 
 /* 1.0.7 Default tag */
-.mk-deftag{flex:none;align-self:center;font:600 11px/1 var(--ui);color:#000;background:#fff;border-radius:999px;padding:4px 8px;margin-left:6px}
+.mk-deftag{flex:none;font:500 11px/1 var(--ui);color:rgba(255,255,255,.38);margin:0 auto 0 8px;pointer-events:none}
 .dialkit-preset-item{position:relative}
-.mk-defbtn{margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.5);border-radius:999px;font:600 10px/1 var(--ui);padding:3px 7px;cursor:pointer;opacity:0}
+.mk-defbtn{margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.38);border-radius:999px;font:600 10px/1 var(--ui);padding:3px 7px;cursor:pointer;opacity:0}
 .dialkit-preset-item:hover .mk-defbtn,.mk-defbtn.on{opacity:1}
-.mk-defbtn.on{background:#fff;color:#000;border-color:#fff}
+.mk-defbtn.on{background:transparent;color:rgba(255,255,255,.38);border-color:transparent}

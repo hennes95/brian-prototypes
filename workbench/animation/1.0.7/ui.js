@@ -224,8 +224,10 @@
   const isDef = (vr,kd,id)=>!!(DEF[kd] && DEF[kd].variant===vr && DEF[kd].preset===id);
   function tagDefaults(){ const s = st(); if(!s || !s.kind) return; const id = pid(s.variant,s.kind), ds = DS();
     const act = ds.getActivePresetId(id), trig = document.querySelector('.dialkit-root .dialkit-preset-manager');
-    if(trig){ let t = trig.parentNode.querySelector('.mk-deftag'); const on = act && isDef(s.variant,s.kind,act);
-      if(on && !t){ t = document.createElement('span'); t.className = 'mk-deftag'; t.textContent = 'Default'; t.title = 'The feature workbench plays this version'; trig.after(t); }
+    /* the tag sits inside the version dropdown, after the version name, quiet grey like the dial labels (Hannes 02.12) */
+    const btn = trig && trig.querySelector('.dialkit-preset-trigger');
+    if(btn){ let t = btn.querySelector('.mk-deftag'); const on = act && isDef(s.variant,s.kind,act);
+      if(on && !t){ t = document.createElement('span'); t.className = 'mk-deftag'; t.textContent = 'Default'; t.title = 'The feature workbench plays this version'; const lb = btn.querySelector('.dialkit-preset-label'); lb ? lb.after(t) : btn.prepend(t); }
       if(!on && t) t.remove(); }
     const presets = ds.getPresets(id);
     document.querySelectorAll('.dialkit-preset-dropdown .dialkit-preset-item').forEach(it=>{ const nm = it.querySelector('.dialkit-preset-name, input'), p = presets.find(x=>x.name===(nm && (nm.value!=null && nm.tagName==='INPUT' ? nm.value : nm.textContent).trim()));
