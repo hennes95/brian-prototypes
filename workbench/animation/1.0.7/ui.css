@@ -312,3 +312,6 @@ body.native #wrap,body.native .wrap{transform:none!important}
 .mk-defbtn{margin-left:auto;flex:none;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.38);border-radius:999px;font:600 10px/1 var(--ui);padding:3px 7px;cursor:pointer;opacity:0}
 .dialkit-preset-item:hover .mk-defbtn,.mk-defbtn.on{opacity:1}
 .mk-defbtn.on{background:transparent;color:rgba(255,255,255,.38);border-color:transparent}
+
+/* breathing room between the panel title and the version row (Hannes 02.12) */
+.dialkit-panel-header > .dialkit-panel-toolbar{margin-top:8px}
