@@ -445,3 +445,10 @@ body.native .v-pill.notab:not(.focused){padding-bottom:4px;margin-bottom:calc(10
 .m-s.packed{align-items:flex-end}
 .m-s.packed>div:first-child{width:fit-content;max-width:100%;text-wrap:balance}
 .m-s.packed.short>div:first-child{text-align:right}
+/* 03.12: no padding jump between one line and stacked: field keeps 4px at the sides and bottom (as one line), corners 24; text stays 14px in */
+.v-pill.focused,.v-pill.fs{padding:8px 4px 4px;border-radius:24px}
+.v-pill.fs{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.v-pill.focused textarea,.v-pill.fs textarea,.v-pill.focused.over textarea{padding-left:10px;padding-right:10px}
+.v-pill .c-exp,.v-pill.fs .c-exp{top:4px;right:4px}
+.v-pill .c-att{margin-left:-4px;margin-right:-4px}
+.v-pill.attscroll:not(.fs) .c-body{margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}
