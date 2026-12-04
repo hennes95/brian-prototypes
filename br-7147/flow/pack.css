@@ -452,3 +452,9 @@ body.native .v-pill.notab:not(.focused){padding-bottom:4px;margin-bottom:calc(10
 .v-pill .c-exp,.v-pill.fs .c-exp{top:4px;right:4px}
 .v-pill .c-att{margin-left:-4px;margin-right:-4px}
 .v-pill.attscroll:not(.fs) .c-body{margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}
+/* "Original format" (BR-7144 V2 R8): real format at 52px height, no crop */
+.phone.origatt .att{height:52px;width:auto}
+.phone.origatt .att.a-doc{width:37px;margin-bottom:0}
+.phone.origatt .att.a-image{width:81px}          /* sample photo 621×333 inside a 3/3/9 frame */
+.phone.origatt .att.a-drawing{width:89px}        /* canvas 318×186 */
+.phone.origatt .att.a-doc.a-up .dink{clip-path:polygon(0 0,65.7% 0,65.7% 21.8%,96.7% 21.8%,96.7% 97.7%,0 97.7%)}
