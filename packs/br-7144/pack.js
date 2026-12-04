@@ -467,4 +467,4 @@ function wireViewer(v){
 const EL_ORDER=["menu","help","close","newchat","speaker","wline","att-image","att-drawing","att-doc","att-multi","att-loading","cite-source","cite-foot","interactive","date","brian"];
 
 /* ticket versions (V1 frozen, V2 current; pilot copied from BR-6891, 04.12.) */
-(function(){ const s=document.createElement("script"); s.src=(window.WB_VERSION?"../":"")+"versions.js"; if(!window.WB_VERSION) document.head.appendChild(s); })();
+(function(){ if(window.WB_VERSION) return; const st=document.createElement("script"); st.src="stamp.js?v="+Date.now(); document.head.appendChild(st); const s=document.createElement("script"); s.src="versions.js"; document.head.appendChild(s); })();

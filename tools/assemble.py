@@ -53,4 +53,9 @@ import re as _re
 _m = _re.search(r'protoUrl:\s*"([^"]*)"', pj)
 if not _m or "github.io" not in _m.group(1):
     print(f"WARNING: PACK.protoUrl is not a hosted prototype ({_m.group(1) if _m else 'missing'}). Run tools/phone_build.py {ticket} and point protoUrl at its GitHub Pages URL.")
+# build stamp (BR-7144 pilot 04.12.): an open tab compares it with the stamp Claude writes to the database at publish (doc meta/build)
+import datetime as _dt
+_build = _dt.datetime.now().strftime("%Y%m%d%H%M%S")
+(out / "stamp.js").write_text(f'window.WB_BUILD="{_build}";\n')
+print(f"build stamp {_build} (after publishing, write it to the artifact db: meta/build = {{id: '{_build}'}})")
 print(f"{ticket}: shell {cfg['shell']} + pack{' + ' + ', '.join(ds) if ds else ''} -> {out.relative_to(root)}")
