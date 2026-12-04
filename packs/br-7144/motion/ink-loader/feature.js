@@ -72,10 +72,10 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
     T('dotGap','Dot spacing',2.5,8,.5,4,'px','feel','Distance between dot centres.'),
     T('dotR','Dot size',.4,2,.05,.9,'px','feel','Dot radius.'),
     /* V3 grid (the feature workbench loader as base): the whole dot grid gets denser and the dots bigger with the level */
-    T('steps','Steps (0 = smooth)',0,8,1,0,'','feel','0 = dots grow and shrink smoothly; 4 = the stepped dithering of the feature workbench.'),
+    T('steps','Steps',0,8,1,0,'','feel','0 = dots grow and shrink smoothly; 4 = the stepped dithering of the feature workbench.'),
     T('gap','Grid spacing',2,10,.5,4,'px','feel','Distance between dot centres; the grid never moves.'),
-    T('rFrom','Dot size at lowest level',.1,2,.05,.35,'px','feel','Dot radius when the surface is emptiest.'),
-    T('rTo','Dot size at highest level',.5,3,.05,1.5,'px','feel','Dot radius when the surface is fullest.')];
+    T('rFrom','Dot size, min',.1,2,.05,.35,'px','feel','Dot radius when the surface is emptiest.'),
+    T('rTo','Dot size, max',.5,3,.05,1.5,'px','feel','Dot radius when the surface is fullest.')];
   const VDEF = {C:{pulseMs:4800, dMin:0, dMax:100}};            // V3 starts from the feature workbench loop (2.4 s each way, full range)
   const SPR = {fillSpring:'Fill curve (spring)', pulseSpring:'Pulse curve (spring)'};
   const SPR_DEF = {fillSpring:{visualDuration:.5,bounce:0}, pulseSpring:{visualDuration:.4,bounce:0}};
@@ -123,7 +123,7 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
 
   function panel(vr, kd){
     const s = SUF[vr];
-    return {tweaks:BASE.filter(t=>keysOf(vr,kd).includes(t.k)).map(t=>({k:t.k+s, label:t.label.replace(/^.*?: (total duration)$/i,'Total duration')+(t.unit?' ('+t.unit+')':''), def:DEF[t.k+s], min:t.min, max:t.max, step:t.step, unit:t.unit, what:t.what, role:t.role})),
+    return {tweaks:BASE.filter(t=>keysOf(vr,kd).includes(t.k)).map(t=>({k:t.k+s, label:t.label.replace(/^.*?: (total duration)$/i,'Total duration'), def:DEF[t.k+s], min:t.min, max:t.max, step:t.step, unit:t.unit, what:t.what, role:t.role})),
             springs:SPR_OF[kd].map(k=>({k:k+s, label:SPR[k], def:DEF[k+s]}))}; }
   function timeline(vr, kd){
     const s = SUF[vr], m = modelFor(vr, kd, null), D = m.dur;

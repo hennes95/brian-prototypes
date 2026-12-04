@@ -1,5 +1,5 @@
 {
- "shell": "animation@1.0.7",
+ "shell": "animation@1.0.8",
  "ticket": "BR-7144",
  "title": "BR-7144 · Ink-dot loader · Animation Workbench",
  "package": "out/motion-package.md",

@@ -1,1 +1,225 @@
-{"at": "2026-12-01T19:02:37.299Z", "panels": {"mwb-C-known": {"active": "preset-1796151746345-359wb9h", "extra": {"preset-1796133336734-ivmztm3": {"snapKnown3": 220}, "preset-1796135330917-4kg6hqm": {"snapKnown3": 220}, "preset-1796151746345-359wb9h": {"snapKnown3": 220}}, "presets": [{"id": "preset-1796133336734-ivmztm3", "name": "Save 2", "values": {"Dot size at highest level (px)": 1.7, "Dot size at lowest level (px)": 0.3, "Fill curve (spring)": {"bounce": 0, "type": "spring", "visualDuration": 1}, "Grid spacing (px)": 3, "Steps (0 = smooth)": 0, "Total duration (ms)": 2400}}, {"id": "preset-1796135330917-4kg6hqm", "name": "Save 3", "values": {"Dot size at highest level (px)": 1.7, "Dot size at lowest level (px)": 0.3, "Fill curve (spring)": {"duration": 1.95, "ease": [0.62, 0, 0.55, 1], "type": "easing"}, "Grid spacing (px)": 3, "Steps (0 = smooth)": 0, "Total duration (ms)": 2400}}, {"id": "preset-1796151746345-359wb9h", "name": "Save 4", "values": {"Dot size at highest level (px)": 1.7, "Dot size at lowest level (px)": 0.3, "Fill curve (spring)": {"bounce": 0, "type": "spring", "visualDuration": 1}, "Grid spacing (px)": 3, "Steps (0 = smooth)": 0, "Total duration (ms)": 3000}}, {"id": "preset-1796397000001-k5look", "name": "Save 5", "values": {"Dot size at highest level (px)": 1.5, "Dot size at lowest level (px)": 0.45, "Fill curve (spring)": {"bounce": 0, "type": "spring", "visualDuration": 1}, "Grid spacing (px)": 4.5, "Steps (0 = smooth)": 0, "Total duration (ms)": 3000}}]}, "mwb-C-unknown": {"active": "preset-1796131193072-jfcep0d", "extra": {"preset-1796131193072-jfcep0d": {"snapUnknown3": 220}}, "presets": [{"id": "preset-1796131193072-jfcep0d", "name": "Save 2", "values": {"Dot size at highest level (px)": 1.7, "Dot size at lowest level (px)": 0.3, "Grid spacing (px)": 3, "Highest density (%)": 100, "Lowest density (%)": 0, "Pulse curve (spring)": {"bounce": 0, "type": "spring", "visualDuration": 1}, "Pulse length (ms)": 3000, "Steps (0 = smooth)": 0, "Total duration (ms)": 4800}}, {"id": "preset-1796135368045-kdfxul9", "name": "Save 3", "values": {"Dot size at highest level (px)": 1.7, "Dot size at lowest level (px)": 0.3, "Grid spacing (px)": 3, "Highest density (%)": 100, "Lowest density (%)": 0, "Pulse curve (spring)": {"duration": 1.95, "ease": [0.62, 0, 0.55, 1], "type": "easing"}, "Pulse length (ms)": 3000, "Steps (0 = smooth)": 0, "Total duration (ms)": 4800}}, {"id": "preset-1796135539210-f5b9oes", "name": "Save 4", "values": {"Dot size at highest level (px)": 1.7, "Dot size at lowest level (px)": 0.3, "Grid spacing (px)": 3, "Highest density (%)": 85, "Lowest density (%)": 15, "Pulse curve (spring)": {"bounce": 0.45, "type": "spring", "visualDuration": 1}, "Pulse length (ms)": 1600, "Steps (0 = smooth)": 0, "Total duration (ms)": 4800}}, {"id": "preset-1796312854292-d0jr5g9", "name": "Save 5", "values": {"Dot size at highest level (px)": 1.5, "Dot size at lowest level (px)": 0.45, "Grid spacing (px)": 4.5, "Highest density (%)": 70, "Lowest density (%)": 0, "Pulse curve (spring)": {"bounce": 0, "type": "spring", "visualDuration": 1}, "Pulse length (ms)": 3000, "Steps (0 = smooth)": 0, "Total duration (ms)": 3000}}, {"id": "preset-1796397000000-s6evenp", "name": "Save 6", "values": {"Dot size at highest level (px)": 1.5, "Dot size at lowest level (px)": 0.45, "Grid spacing (px)": 4.5, "Highest density (%)": 70, "Lowest density (%)": 0, "Pulse curve (spring)": {"duration": 1.5, "ease": [0.45, 0, 0.55, 1], "type": "easing"}, "Pulse length (ms)": 3000, "Steps (0 = smooth)": 0, "Total duration (ms)": 3000}}]}}}
+{
+ "at": "2026-12-04T17:40:00.000Z",
+ "panels": {
+  "mwb-C-known": {
+   "active": "preset-1796151746345-359wb9h",
+   "extra": {
+    "preset-1796133336734-ivmztm3": {
+     "snapKnown3": 220
+    },
+    "preset-1796135330917-4kg6hqm": {
+     "snapKnown3": 220
+    },
+    "preset-1796151746345-359wb9h": {
+     "snapKnown3": 220
+    }
+   },
+   "presets": [
+    {
+     "id": "preset-1796133336734-ivmztm3",
+     "name": "Save 2",
+     "values": {
+      "Dot size, max": 1.7,
+      "Dot size, min": 0.3,
+      "Fill curve (spring)": {
+       "bounce": 0,
+       "type": "spring",
+       "visualDuration": 1
+      },
+      "Grid spacing": 3,
+      "Steps": 0,
+      "Total duration": 2400
+     }
+    },
+    {
+     "id": "preset-1796135330917-4kg6hqm",
+     "name": "Save 3",
+     "values": {
+      "Dot size, max": 1.7,
+      "Dot size, min": 0.3,
+      "Fill curve (spring)": {
+       "duration": 1.95,
+       "ease": [
+        0.62,
+        0,
+        0.55,
+        1
+       ],
+       "type": "easing"
+      },
+      "Grid spacing": 3,
+      "Steps": 0,
+      "Total duration": 2400
+     }
+    },
+    {
+     "id": "preset-1796151746345-359wb9h",
+     "name": "Save 4",
+     "values": {
+      "Dot size, max": 1.7,
+      "Dot size, min": 0.3,
+      "Fill curve (spring)": {
+       "bounce": 0,
+       "type": "spring",
+       "visualDuration": 1
+      },
+      "Grid spacing": 3,
+      "Steps": 0,
+      "Total duration": 3000
+     }
+    },
+    {
+     "id": "preset-1796397000001-k5look",
+     "name": "Save 5",
+     "values": {
+      "Dot size, max": 1.5,
+      "Dot size, min": 0.45,
+      "Fill curve (spring)": {
+       "bounce": 0,
+       "type": "spring",
+       "visualDuration": 1
+      },
+      "Grid spacing": 4.5,
+      "Steps": 0,
+      "Total duration": 3000
+     }
+    }
+   ]
+  },
+  "mwb-C-unknown": {
+   "active": "preset-1796312854292-d0jr5g9",
+   "extra": {
+    "preset-1796131193072-jfcep0d": {
+     "snapUnknown3": 220
+    }
+   },
+   "presets": [
+    {
+     "id": "preset-1796131193072-jfcep0d",
+     "name": "Save 2",
+     "values": {
+      "Dot size, max": 1.7,
+      "Dot size, min": 0.3,
+      "Grid spacing": 3,
+      "Highest density": 100,
+      "Lowest density": 0,
+      "Pulse curve (spring)": {
+       "bounce": 0,
+       "type": "spring",
+       "visualDuration": 1
+      },
+      "Pulse length": 3000,
+      "Steps": 0,
+      "Total duration": 4800
+     }
+    },
+    {
+     "id": "preset-1796135368045-kdfxul9",
+     "name": "Save 3",
+     "values": {
+      "Dot size, max": 1.7,
+      "Dot size, min": 0.3,
+      "Grid spacing": 3,
+      "Highest density": 100,
+      "Lowest density": 0,
+      "Pulse curve (spring)": {
+       "duration": 1.95,
+       "ease": [
+        0.62,
+        0,
+        0.55,
+        1
+       ],
+       "type": "easing"
+      },
+      "Pulse length": 3000,
+      "Steps": 0,
+      "Total duration": 4800
+     }
+    },
+    {
+     "id": "preset-1796135539210-f5b9oes",
+     "name": "Save 4",
+     "values": {
+      "Dot size, max": 1.7,
+      "Dot size, min": 0.3,
+      "Grid spacing": 3,
+      "Highest density": 85,
+      "Lowest density": 15,
+      "Pulse curve (spring)": {
+       "bounce": 0.45,
+       "type": "spring",
+       "visualDuration": 1
+      },
+      "Pulse length": 1600,
+      "Steps": 0,
+      "Total duration": 4800
+     }
+    },
+    {
+     "id": "preset-1796312854292-d0jr5g9",
+     "name": "Save 5",
+     "values": {
+      "Dot size, max": 1.5,
+      "Dot size, min": 0.45,
+      "Grid spacing": 4.5,
+      "Highest density": 70,
+      "Lowest density": 0,
+      "Pulse curve (spring)": {
+       "bounce": 0,
+       "type": "spring",
+       "visualDuration": 1
+      },
+      "Pulse length": 3000,
+      "Steps": 0,
+      "Total duration": 3000
+     }
+    },
+    {
+     "id": "preset-1796397000000-s6evenp",
+     "name": "Save 6",
+     "values": {
+      "Dot size, max": 1.5,
+      "Dot size, min": 0.45,
+      "Grid spacing": 4.5,
+      "Highest density": 70,
+      "Lowest density": 0,
+      "Pulse curve (spring)": {
+       "duration": 1.5,
+       "ease": [
+        0.45,
+        0,
+        0.55,
+        1
+       ],
+       "type": "easing"
+      },
+      "Pulse length": 3000,
+      "Steps": 0,
+      "Total duration": 3000
+     }
+    }
+   ]
+  },
+  "mwb-A-known": {
+   "active": null,
+   "extra": {},
+   "presets": []
+  },
+  "mwb-A-unknown": {
+   "active": null,
+   "extra": {},
+   "presets": []
+  },
+  "mwb-B-known": {
+   "active": null,
+   "extra": {},
+   "presets": []
+  },
+  "mwb-B-unknown": {
+   "active": null,
+   "extra": {},
+   "presets": []
+  }
+ }
+}

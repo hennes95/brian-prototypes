@@ -1,5 +1,10 @@
 # Animation Workbench shell
 
+## 1.0.8 (04.12.26)
+- Panel readability (Hannes 04.12): the label never runs into the value (cut with …, 12 px gap); the tweak's `unit` shows after the value ("4.5 px") instead of in the label; an edited row turns its label and value white, the blue stays on the markers (dot, fill, number badge).
+- Engines should pass labels without "(unit)"; labels that still end in "(unit)" keep it and get no unit after the value.
+- Dial labels are the keys of saved versions (`versions/all`): renaming a label means migrating the saved versions (done for BR-7144 ink-loader).
+
 ## Repo workflow · 04.12.26 (no shell code change)
 - Gaps check on every commit: `.githooks/commit-msg` refuses a commit without a line `Gaps: none` or `Gaps: logged "<item>"`. The build tools (`assemble.py`, `assemble_motion.py`, `phone_build.py`, `bake_motion.py`) switch the hook on in every clone. Why: logging gaps was a written rule only and got skipped in long threads (Hannes 04.12.).
 ## 1.0.7 (01.12.26)

@@ -22,6 +22,7 @@ Fenced blocks ` ````<lang> motion:<name> ` … ` ```` `:
 Required:
 - `setValues(V)`, `values()`, `defaults()`: keep the object it is given (fill missing keys in place, never copy): the shell writes dial changes straight into it
 - `panel(variant, animation)` → `{tweaks:[{k,label,def,min,max,step,unit,what,role}], springs:[{k,label,def}]}`; role = `duration` (first, key starts with `dur`) · `feel` · `timing` (timeline only) · `interaction` (settings popover)
+  - `label`: at most 16 characters, no unit and no explanation in it (`unit` shows after the value from 1.0.8, `what` is the help text). Labels key the saved versions: renaming one means migrating `versions/all`.
 - `timeline(variant, animation)` → `{tap?:{k}, total:{k,natural}, lanes:[{lane,a,b,locked?,note?,start?:{k,base,per},end?:{k,base,per}}]}`; a draggable edge sets `value = (t − base) / per`
 - `modelFor(variant, animation, runs)` → `{kind, dur, motionEnd, tapLead, seed, at(t) → frame}` (pure function of time; `runs[variant][animation]` holds the seed and trigger data)
 - `vectors(variant, values)` → JSON; the shell compares every number with the manifest's `vectors` (tolerance 0.011)
