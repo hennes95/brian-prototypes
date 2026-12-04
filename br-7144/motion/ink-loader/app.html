@@ -11610,7 +11610,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 }</script>
 <script>
-/* Animation Workbench shell (animation@1.0.7). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.8). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -11767,11 +11767,14 @@ Apply these values as the new defaults in the ${hookName} call.`;
   const DK = window.DialKit;
   DK.createDialRoot({position:'top-right',theme:'dark',versions:'menu',defaultOpen:true});
   let dkKit = null, dkFirst = true, LAB = {}, SPR = {}, dkTimer = 0, dkMark = 0;
-  const markTotal = ()=>{ document.querySelectorAll('.dialkit-slider-label').forEach(l=>{ const w = l.closest('.dialkit-slider-wrapper'); if(w) w.classList.toggle('dk-total', /total duration/i.test(l.textContent)); }); };
+  let UNIT = {};   /* 1.0.8 (Hannes 04.12): the unit sits with the value ("4.5 px"), not in the label; engines give it as the tweak's unit */
+  const markTotal = ()=>{ document.querySelectorAll('.dialkit-slider-label').forEach(l=>{ const w = l.closest('.dialkit-slider-wrapper'); if(!w) return; w.classList.toggle('dk-total', /total duration/i.test(l.textContent));
+    const u = UNIT[l.textContent.trim()]; if(u){ if(w.style.getPropertyValue('--mk-unit')!=='"'+u+'"') w.style.setProperty('--mk-unit','"'+u+'"'); } }); };
   new MutationObserver(()=>{ if(!dkMark) dkMark = setTimeout(()=>{ dkMark = 0; markTotal(); },60); }).observe(document.body,{childList:true,subtree:true});
   function renderPanel(){
     if(dkKit){ try{ dkKit.destroy(); }catch(e){} dkKit = null; }
     const pn = E.panel(variant, kind); LAB = {}; SPR = {}; const cfg = {};
+    UNIT = {}; pn.tweaks.forEach(t=>{ if(t.unit && !/\([^)]*\)\s*$/.test(t.label)) UNIT[t.label] = t.unit; });   // labels that still end in "(unit)" (engines before 1.0.8) keep it there
     const isDur = t=>/^dur/.test(t.k);
     // "Base" (the reference for change markers and reset) = the package's values, not the engine's raw defaults
     const pv = k=>{ const mv = pkg.manifest.values||{}; return JSON.parse(JSON.stringify(k in mv ? mv[k] : DEF[k])); };
@@ -12408,6 +12411,14 @@ body.native #wrap,body.native .wrap{transform:none!important}
 
 /* breathing room between the panel title and the version row (Hannes 02.12) */
 .dialkit-panel-header > .dialkit-panel-toolbar{margin-top:8px}
+
+/* ---------- 1.0.8 readability (Hannes 04.12) ----------
+   label never runs into the value (cut with …); unit after the value; an edited row turns its text white (black in light),
+   the blue stays on the markers only (dot, fill, number badge) */
+.dialkit-slider-label{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.dialkit-slider-value{flex:none!important;margin-left:12px!important}
+.dialkit-slider-wrapper .dialkit-slider-value::after{content:var(--mk-unit,"");margin-left:.3em;opacity:.6}
+.dialkit-slider-wrapper.mk-changed .dialkit-slider-value,.dialkit-slider-wrapper.mk-changed .dialkit-slider-label,.dialkit-folder-header.mk-changed .dialkit-folder-title-row{color:var(--d-text)!important}
 
 </style>
 <script>

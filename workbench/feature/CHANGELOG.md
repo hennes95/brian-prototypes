@@ -3,6 +3,10 @@
 ## Repo workflow · 04.12.26 (no shell code change)
 - Gaps check on every commit: `.githooks/commit-msg` refuses a commit without a line `Gaps: none` or `Gaps: logged "<item>"`. The build tools (`assemble.py`, `assemble_motion.py`, `phone_build.py`, `bake_motion.py`) switch the hook on in every clone. Why: logging gaps was a written rule only and got skipped in long threads (Hannes 04.12.).
 
+## 1.1.15 (04.12.26)
+- A reply typed in a proposal thread is kept per proposal in the browser (localStorage) and restored when the thread opens again, also after a reload; cleared on Send, Accept or Decline (Hannes lost a reply by clicking outside).
+- The shell's own popovers (thread popover, comment card with "Mark as done", spec/screen comment popups) carry `data-annotation-popup`, which Agentation skips: clicks on their buttons no longer reach the comment tool (Accept, Send and Mark as done did nothing live).
+
 ## 1.1.14 (04.12.26)
 - A screen with a transition (`PACK.transitions`, `from` = that screen) shows its animation workbench link next to its name, not only on the section title. Optional `anim` on a `PACK.animations` entry picks the matching workbench; a section with one entry needs none. Only BR-7144 uses it so far (retro: roll out).
 
