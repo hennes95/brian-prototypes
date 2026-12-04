@@ -11,7 +11,10 @@ const PACK={
     {id:"upload-known", mode:"assets", from:"as-loading", to:"as-image", anim:"ink-loader", kind:"known", trigger:"tap", label:"Upload, progress known (tap the attachment)"},
     /* upload speed "Medium" (Fast uploads edge case, Hannes 04.12): same Default, known fill shortened to the minimum time */
     {id:"upload-wait-min", mode:"assets", from:"as-loading-medium", to:"as-image", anim:"ink-loader-min", kind:"unknown", trigger:"enter", label:"Upload, progress unknown (speed Medium)"},
-    {id:"upload-known-min", mode:"assets", from:"as-loading-medium", to:"as-image", anim:"ink-loader-min", kind:"known", trigger:"tap", label:"Upload done soon after the loader showed: minimum time (tap the attachment)"}],
+    {id:"upload-known-min", mode:"assets", from:"as-loading-medium", to:"as-image", anim:"ink-loader-min", kind:"known", trigger:"tap", label:"Upload done soon after the loader showed: minimum time (tap the attachment)"},
+    /* "Very slow" (Hannes 04.12): the fill completes before the file arrives, so the dots shrink back into the endless pulse */
+    {id:"upload-wait-long", mode:"assets", from:"as-loading-long", to:"as-image", anim:"ink-loader-long", kind:"unknown", trigger:"enter", label:"Upload, progress unknown (speed Very slow)"},
+    {id:"upload-long", mode:"assets", from:"as-loading-long", to:"as-image", anim:"ink-loader-long", kind:"long", trigger:"tap", label:"Upload takes longer than the fill: back to the endless pulse (tap the attachment)"}],
   links:[ /* link hub (Implementation), from pack.json → links */
     {label:"Design", name:"Figma · BR-7144", url:"https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12117-80"},
     {label:"Copies", name:"none yet", url:""},
@@ -218,10 +221,18 @@ function thumb(k,loading,cls=""){
 }
 /* Fast uploads (edge case, Hannes 04.12): done within INK_DELAY → no loader, the file fades in; once the dots show they stay at least
    INK_MIN, then the file snaps in. "ink-loader-min" = the Default with the known fill shortened to INK_MIN (registered as the bundle loads).
-   The stage switch "Upload speed" picks what a tap on the uploading attachment shows: Fast = file fades in, Medium = minimum time, Slow = full fill. */
-const INK_DELAY=300, INK_MIN=800, UP_SPEEDS=[["fast","Fast (0.2 s)"],["medium","Medium (0.6 s)"],["slow","Slow"]];
+   The stage switch "Upload speed" picks what a tap on the uploading attachment shows: Fast = file fades in, Medium = minimum time, Slow = full fill, Very slow = fill, then back to the endless pulse until the file arrives. */
+const INK_DELAY=300, INK_MIN=800, INK_LONG=7000, UP_SPEEDS=[["fast","Fast (0.2 s)"],["medium","Medium (0.6 s)"],["slow","Slow"],["vslow","Very slow (7 s)"]];
 (function(){ let rt; try{ Object.defineProperty(window,"MWB_RUNTIME",{configurable:true,get(){ return rt; },set(v){ rt=v; const reg=v.register.bind(v);
-  v.register=(id,def)=>{ reg(id,def); if(id==="ink-loader"){ const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals})); } }; }}); }catch(e){} })();
+  v.register=(id,def)=>{ reg(id,def); if(id!=="ink-loader") return; const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals}));
+    /* "long" (Hannes 04.12): progress known, but the file takes longer than the fill: the dots shrink back into the endless pulse until it arrives */
+    const V=def.values, s={A:"1",B:"2",C:"3"}[(def.defaults.unknown||def.defaults.known||{}).variant]||"3", Pm=V["pulseMs"+s], lo=V["dMin"+s]/100, hi=Math.max(lo,V["dMax"+s]/100), sn=V["snapUnknown"+s];
+    const eng={create(ctx){ const E=def.engine.create(ctx), mf=E.modelFor; E.modelFor=(vr,kd,runs)=>{ if(kd!=="long") return mf(vr,kd,runs);
+      const K=mf(vr,"known",runs); let fe=0; while(fe<K.dur&&K.at(fe).file<=0) fe+=10; const arrive=INK_LONG-sn, c=x=>.5-.5*Math.cos(Math.PI*x);
+      return {kind:"long", seed:K.seed, tapLead:0, dur:INK_LONG, motionEnd:INK_LONG, at(t){ if(t<fe) return K.at(t); const f=Math.max(0,Math.min(1,(t-arrive)/sn)), t2=Math.min(t,arrive)-fe;
+        const d = t2<Pm/2 ? 1-(1-lo)*c(t2/(Pm/2)) : (()=>{ const ph=(t2-Pm/2)%Pm; return ph<Pm/2 ? lo+(hi-lo)*c(ph/(Pm/2)) : hi-(hi-lo)*c((ph-Pm/2)/(Pm/2)); })();
+        return {density:d, dots:1-f, file:f}; }}; }; return E; }};
+    reg("ink-loader-long",Object.assign({},def,{engine:eng, defaults:Object.assign({},def.defaults,{long:def.defaults.known})})); }; }}); }catch(e){} })();
 function upSpeedBar(){ const S=document.getElementById("stage"); if(!S) return; let b=document.getElementById("upspeed"); const show=!!$("#pwrap .as-up");
   if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; renderStage();
     /* replay like in the animation workbench: Fast replays the fade on render; Medium / Slow play the "file arrives" (tap) right away */
@@ -324,7 +335,7 @@ function renderStage(){
   /* viewer screens: show the viewer on an example (canvas: the doc + canvas message, on the canvas; files: the stack of several files) */
   const vk=kindOf(st); if(!proto&&/^viewer-/.test(vk)){ const as=$(vk==="viewer-canvas"?"#pwrap .as-two":"#pwrap .as-more")||$("#pwrap .as-image"); if(as) openViewer(as,vk==="viewer-canvas"?as.querySelectorAll(".col")[1]:null); }
   /* the uploading file sits in the thread on every screen, so its transitions play wherever it shows, not only on Loading (Hannes 04.12.) */
-  if(typeof MOTION!=="undefined"){ const ph=$("#pwrap .phone"); MOTION.attach(ph, ph&&ph.querySelector("[data-ink]")?((ui.upSpeed||"slow")==="medium"?"as-loading-medium":"as-loading"):st.id); }
+  if(typeof MOTION!=="undefined"){ const ph=$("#pwrap .phone"); MOTION.attach(ph, ph&&ph.querySelector("[data-ink]")?({medium:"as-loading-medium",vslow:"as-loading-long"}[ui.upSpeed||"slow"]||"as-loading"):st.id); }
   upSpeedBar(); document.querySelectorAll("#pwrap .as-fadein").forEach(n=>n.addEventListener("click",()=>{ n.classList.remove("as-fadein"); void n.offsetWidth; n.classList.add("as-fadein"); }));   /* transitions out of this state (shell 1.1.13) */
   placeBadges(); renderMinimap(); setTimeout(()=>{ try{ placeAgtDots(); updTpBadges(); }catch(e){} },30);
 }

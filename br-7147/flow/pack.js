@@ -9,7 +9,8 @@ const PACK={
   transitions:[
     {id:"upload-wait", mode:"upload", from:"u-att", to:"u-att", anim:"ink-loader", kind:"unknown", trigger:"enter", label:"Upload, progress unknown"},
     {id:"upload-known", mode:"upload", from:"u-att-known", to:"u-att", anim:"ink-loader", kind:"known", trigger:"enter", label:"Upload, progress known (picked file)"},
-    {id:"upload-medium", mode:"upload", from:"u-att-medium", to:"u-att", anim:"ink-loader-min", kind:"known", trigger:"enter", label:"Upload done soon after the loader showed (minimum time)"}],
+    {id:"upload-medium", mode:"upload", from:"u-att-medium", to:"u-att", anim:"ink-loader-min", kind:"known", trigger:"enter", label:"Upload done soon after the loader showed (minimum time)"},
+    {id:"upload-long", mode:"upload", from:"u-att-long", to:"u-att", anim:"ink-loader-long", kind:"long", trigger:"enter", label:"Upload takes longer than the fill: back to the endless pulse"}],
   links:[ /* link hub (Implementation), from pack.json → links */
     {label:"Design", name:"Figma · FLOW 2", url:"https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183097"},
     {label:"Copies", name:"Copies BR-7147", url:"https://app.notion.com/p/424fca9f403c81cd9caec23dc3d0acde"},
@@ -408,18 +409,27 @@ function placeUpMenu(){ const W=document.getElementById("pwrap"); if(!W) return;
    instead of restarting the animation; it only (re)starts when the set of uploading attachments changes. */
 /* Fast uploads (BR-7144 edge case, Hannes 04.12): done within INK_DELAY → no loader, the file fades in; once the dots show they stay
    INK_MIN, then the file snaps in. "ink-loader-min" = the BR-7144 Default with the known fill shortened to INK_MIN (registered as the bundle loads). */
-const INK_DELAY=300, INK_MIN=800, UP_SPEEDS=[["fast","Fast (0.2 s)",200],["medium","Medium (0.6 s)",600],["slow","Slow",null]];
+const INK_DELAY=300, INK_MIN=800, INK_LONG=7000, UP_SPEEDS=[["fast","Fast (0.2 s)",200],["medium","Medium (0.6 s)",600],["slow","Slow",null],["vslow","Very slow (7 s)","long"]];
 (function(){ let rt; try{ Object.defineProperty(window,"MWB_RUNTIME",{configurable:true,get(){ return rt; },set(v){ rt=v; const reg=v.register.bind(v);
-  v.register=(id,def)=>{ reg(id,def); if(id==="ink-loader"){ const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals})); } }; }}); }catch(e){} })();
+  v.register=(id,def)=>{ reg(id,def); if(id!=="ink-loader") return; const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals}));
+    /* "long" (Hannes 04.12): progress known, but the file takes longer than the fill: the dots shrink back into the endless pulse until it arrives */
+    const V=def.values, s={A:"1",B:"2",C:"3"}[(def.defaults.unknown||def.defaults.known||{}).variant]||"3", Pm=V["pulseMs"+s], lo=V["dMin"+s]/100, hi=Math.max(lo,V["dMax"+s]/100), sn=V["snapUnknown"+s];
+    const eng={create(ctx){ const E=def.engine.create(ctx), mf=E.modelFor; E.modelFor=(vr,kd,runs)=>{ if(kd!=="long") return mf(vr,kd,runs);
+      const K=mf(vr,"known",runs); let fe=0; while(fe<K.dur&&K.at(fe).file<=0) fe+=10; const arrive=INK_LONG-sn, c=x=>.5-.5*Math.cos(Math.PI*x);
+      return {kind:"long", seed:K.seed, tapLead:0, dur:INK_LONG, motionEnd:INK_LONG, at(t){ if(t<fe) return K.at(t); const f=Math.max(0,Math.min(1,(t-arrive)/sn)), t2=Math.min(t,arrive)-fe;
+        const d = t2<Pm/2 ? 1-(1-lo)*c(t2/(Pm/2)) : (()=>{ const ph=(t2-Pm/2)%Pm; return ph<Pm/2 ? lo+(hi-lo)*c(ph/(Pm/2)) : hi-(hi-lo)*c((ph-Pm/2)/(Pm/2)); })();
+        return {density:d, dots:1-f, file:f}; }}; }; return E; }};
+    reg("ink-loader-long",Object.assign({},def,{engine:eng, defaults:Object.assign({},def.defaults,{long:def.defaults.known})})); }; }}); }catch(e){} })();
 /* adds a file the way the picked one uploads at the chosen speed */
 function startUpload(M,base){ const sp=UP_SPEEDS.find(x=>x[0]===(ui.upSpeed||"slow")), ms=sp[2];
   const done=(k)=>{ if(k<0) return; M.atts[k]=base; M.upMin=false; rerenderKeepCaret(); syncSel(); };
+  if(ms==="long"){ const up=base+"~"; M.upLong=true; M.atts.push(up); setTimeout(()=>{ M.upLong=false; done(M.atts.indexOf(up)); },INK_LONG+200); return; }   /* very slow: fill, then back to the pulse */
   if(ms!=null&&ms<=INK_DELAY){ setTimeout(()=>{ M.atts.push(base); M.fadeIn=M.atts.length-1; rerenderKeepCaret(); syncSel(); setTimeout(()=>{ M.fadeIn=null; },400); },ms); }   /* fast: no loader, the file fades in */
   else if(ms!=null){ const up=base+"~"; setTimeout(()=>{ M.upMin=true; M.atts.push(up); rerenderKeepCaret(); syncSel(); setTimeout(()=>done(M.atts.indexOf(up)),Math.max(INK_MIN,ms-INK_DELAY)); },INK_DELAY); }   /* medium: dots from 0.3 s, at least 0.8 s */
   else { const up=base+"~"; M.atts.push(up); setTimeout(()=>done(M.atts.indexOf(up)),typeof MOTION!=="undefined"&&MOTION.has("ink-loader","known")?3400:1800); } }
 /* clicking a speed replays the upload at that speed (like replay in the animation workbench): the last attachment uploads again */
 function replayUpload(){ const M=ensureModel(); M.menu=false; M.picker=false; let base=M.pickType||"image";
-  if(M.atts.length){ base=attBase(M.atts[M.atts.length-1]); M.atts.pop(); } M.upMin=false; M.fadeIn=null; _inkSig="";
+  if(M.atts.length){ base=attBase(M.atts[M.atts.length-1]); M.atts.pop(); } M.upMin=false; M.upLong=false; M.fadeIn=null; _inkSig="";
   startUpload(M,base); rerenderKeepCaret(); }
 function upSpeedBar(){ const S=document.getElementById("stage"); if(!S) return; let b=document.getElementById("upspeed"); const st=curState(), show=!!st&&st.id.startsWith("u-");
   if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; upSpeedBar(); replayUpload(); }); }
@@ -428,7 +438,7 @@ let _inkSig="", _inkNodes=[];
 function attachInk(){ if(typeof MOTION==="undefined") return; const ph=$("#pwrap .phone"); if(!ph) return;
   const now=[...ph.querySelectorAll(".acard[data-ink]")], sig=(ui.live&&ui.live.atts||[]).filter(t=>t==="loading"||t.endsWith("~")).join(",")+"|"+ui.variant+"|"+ui.context;
   if(sig===_inkSig&&now.length&&_inkNodes.length===now.length){ now.forEach((n,i)=>n.replaceWith(_inkNodes[i])); return; }
-  _inkSig=sig; _inkNodes=now; MOTION.attach(ph, !now.length?"":(ui.live.atts||[]).some(t=>t.endsWith("~"))?(ui.live.upMin?"u-att-medium":"u-att-known"):"u-att");
+  _inkSig=sig; _inkNodes=now; MOTION.attach(ph, !now.length?"":(ui.live.atts||[]).some(t=>t.endsWith("~"))?(ui.live.upLong?"u-att-long":ui.live.upMin?"u-att-medium":"u-att-known"):"u-att");
   /* the unknown loader ends with the file arriving (BR-7144 Default): then the attachment counts as uploaded, so send turns active */
   if(now.length&&(ui.live.atts||[]).includes("loading")){ const M=ui.live; setTimeout(()=>{ if(ui.live!==M||_inkSig!==sig) return; const k=M.atts.indexOf("loading"); if(k<0) return; M.atts[k]="image"; rerenderKeepCaret(); try{ syncSel(); }catch(e){} },3400); } }
 function renderStage(){
