@@ -305,7 +305,8 @@ function renderStage(){
   markShortMsgs(); fit(); wireChat(kindOf(st),proto);
   /* viewer screens: show the viewer on an example (canvas: the doc + canvas message, on the canvas; files: the stack of several files) */
   const vk=kindOf(st); if(!proto&&/^viewer-/.test(vk)){ const as=$(vk==="viewer-canvas"?"#pwrap .as-two":"#pwrap .as-more")||$("#pwrap .as-image"); if(as) openViewer(as,vk==="viewer-canvas"?as.querySelectorAll(".col")[1]:null); }
-  if(typeof MOTION!=="undefined") MOTION.attach($("#pwrap .phone"),st.id);   /* transitions out of this state (shell 1.1.13) */
+  /* the uploading file sits in the thread on every screen, so its transitions play wherever it shows, not only on Loading (Hannes 04.12.) */
+  if(typeof MOTION!=="undefined"){ const ph=$("#pwrap .phone"); MOTION.attach(ph, ph&&ph.querySelector("[data-ink]")?"as-loading":st.id); }   /* transitions out of this state (shell 1.1.13) */
   placeBadges(); renderMinimap(); setTimeout(()=>{ try{ placeAgtDots(); updTpBadges(); }catch(e){} },30);
 }
 function wireChat(kind,proto){

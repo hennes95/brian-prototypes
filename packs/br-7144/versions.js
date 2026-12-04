@@ -116,5 +116,5 @@
   setTimeout(()=>{ try{ if (typeof S === "undefined" || !DOC) return; let ch = false;
     (S.agt || []).forEach(c=>{ if (RESOLVE.includes(c.id) && c.status !== "resolved"){ c.status = "resolved"; ch = true; } });
     if (ch){ save(); try{ updateCounters(); syncAgtHash(); }catch(e){} } }catch(e){} }, 12000);
-  let n = 0; const t = setInterval(async ()=>{ if (await start() || ++n > 60){ clearInterval(t); try{ round2(); }catch(e){ console.warn("V2 round 2", e); } } }, 500);
+  let n = 0; const t = setInterval(async ()=>{ if (await start() || ++n > 60) clearInterval(t); }, 500);   /* round 2 was applied directly in the database (04.12.); running it in the page raced with live edits */
 })();
