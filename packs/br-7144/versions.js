@@ -95,5 +95,26 @@
     S.vers = { v2: new Date().toISOString() };
     save(); try{ render(true); }catch(e){}
     return true; }
-  let n = 0; const t = setInterval(async ()=>{ if (await start() || ++n > 60) clearInterval(t); }, 500);
+  /* V2 · round 2 (Hannes' threads 04.12.): R8 for every attachment, page count into R6, answers in the threads. Runs once. */
+  function round2(){
+    if (!S.vers || !S.vers.v2 || S.vers.v2b) return;
+    const img = (()=>{ for (const m of S.modes) for (const s of m.states) if (s.id === "as-image") return s; })();
+    if (img){
+      img.doc = img.doc.replace(/<li><span class="ai" data-p="p-v2a">[\s\S]*?<\/span><\/li><\/ul><\/li>/, "").replace(/<li><span class="ai" data-p="p-v2c">[\s\S]*?<\/span><\/li>/, ""); }
+    if (S.docs && S.docs.rules){
+      S.docs.rules = add(S.docs.rules, "Page count only where it makes sense", `<li>${P("p-v2k","Page count only on a single document; with several files the number of further files shows instead")}</li>`);
+      S.docs.rules += `<p>${P("p-v2h","R8: Attachments keep their real format; above a max height they scale down as a whole")}</p><ul><li>${P("p-v2i","Like a photo in a printed album: never cropped to fit a frame, only smaller when it's big")}</li><li>${P("p-v2j","Applies to every attachment type (documents, images, canvas); two uploads never fill the screen, more room for the chat stays the goal")}</li></ul>`; }
+    const T = S.threads = S.threads || {}, now = new Date().toISOString();
+    const reply = (id, t)=>{ if (T[id]){ T[id].msgs.push({ at: now, t, w: "c" }); T[id].wait = false; } };
+    reply("p-v2a", "Done: it's a rule now, R8, for every attachment type (documents, images, canvas), with an analogy. Removed from Image.");
+    reply("p-v2c", "Agreed: it's about documents and what an attachment shows, so it moved into R6 (page count only on a single document). Removed from Image.");
+    reply("p-v2d", "Kept under Image: it's specific to images, not a rule.");
+    reply("p-v2e", "I'd reuse the side panel Ataberk is building for the AI Dialog and only note it here. A design of our own only if his panel doesn't fit the AI Tutor and the Chatbot; I'd check that with him before handover.");
+    reply("p-v2g", "It answers your comment of 01.12. (where else the swipe-down exit applies): swiping down is the far end of reversing, so it only exists where something opened on top of the chat that you can leave. Naming those places tells the devs where to build it. If it reads as obvious, I'd drop it.");
+    S.vers.v2b = now; save(); try{ render(true); }catch(e){} }
+  /* comments handled in V2 (fold, explore animation, R5): resolve after the comment tool has synced (it re-adds them on load) */
+  setTimeout(()=>{ try{ if (typeof S === "undefined" || !DOC) return; let ch = false;
+    (S.agt || []).forEach(c=>{ if (RESOLVE.includes(c.id) && c.status !== "resolved"){ c.status = "resolved"; ch = true; } });
+    if (ch){ save(); try{ updateCounters(); syncAgtHash(); }catch(e){} } }catch(e){} }, 12000);
+  let n = 0; const t = setInterval(async ()=>{ if (await start() || ++n > 60){ clearInterval(t); try{ round2(); }catch(e){ console.warn("V2 round 2", e); } } }, 500);
 })();
