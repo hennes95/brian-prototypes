@@ -271,14 +271,14 @@ body.native .vw-hd{padding-top:env(safe-area-inset-top)}
 [data-ink-surf] canvas{display:block;width:100%;height:100%}
 
 /* ---- V2 (review with Ralph 03.12.) ---- */
-/* v6: every preview keeps its real format; above the max height (200px) it scales down as a whole */
-.phone.orig .as-doc .th-doc{width:141px;aspect-ratio:141/200}
-.phone.orig .th-doc .dink{clip-path:polygon(0 0,81.6% 0,81.6% 10.5%,97.2% 10.5%,97.2% 97.9%,0 97.9%)}
+/* v6: every preview keeps its real format; above the max height (160px, was 200) it scales down as a whole */
+.phone.orig .as-doc .th-doc{width:113px;aspect-ratio:113/160}
+.phone.orig .th-doc .dink{clip-path:polygon(0 0,80.4% 0,80.4% 10.6%,96.5% 10.6%,96.5% 97.4%,0 97.4%)}
 .phone.orig .as-image .th-img{width:auto;height:auto}
 .phone.orig .as-image .th-img .ph{display:block}
-.phone.orig .as-image .th-img img{display:block;width:auto;height:auto;max-height:200px;max-width:260px}
+.phone.orig .as-image .th-img img{display:block;width:auto;height:auto;max-height:160px;max-width:260px}
 .phone.orig .as-drawing .th-draw{width:auto;height:auto}
-.phone.orig .as-drawing .th-draw img{display:block;width:auto;height:auto;max-height:200px;max-width:260px}
+.phone.orig .as-drawing .th-draw img{display:block;width:auto;height:auto;max-height:160px;max-width:260px}
 .phone.orig .as-two{justify-content:flex-end}
 .phone.orig .as-two .col{flex:none}
 .phone.orig .as-two .col:first-child{width:85px}

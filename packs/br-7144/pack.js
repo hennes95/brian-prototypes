@@ -170,11 +170,11 @@ const LOADCAP={image:"Image · loading…",drawing:"Canvas · loading…",doc:"D
 let docN=0;
 const PORTRAIT=()=>ui.variant==="v4-portrait";
 const ORIG=()=>ui.variant==="v6-orig";
-const MAXH=200;  /* v6: max preview height (px); above it a preview scales down as a whole (Hannes & Ralph 03.12.) */
+const MAXH=160;  /* was 200; smaller per Hannes 04.12. */ //  /* v6: max preview height (px); above it a preview scales down as a whole (Hannes & Ralph 03.12.) */
 function docSVG(loading){
   if(PORTRAIT()) return docSVGp(loading);
   if(ui.variant==="v5-square") return docSVGp(loading,200,200);
-  if(ORIG()) return docSVGp(loading,Math.round(MAXH*210/297),MAXH,false,21);  /* A4 upright at the max height */
+  if(ORIG()) return docSVGp(loading,Math.round(MAXH*210/297),MAXH,false,17);  /* A4 upright at the max height */
   const id="dpc"+(++docN), page="M0 0H291.1L316.5 24.8L317.1 178.8H0Z";
   return `<svg class="docsvg" viewBox="0 0 321 183" preserveAspectRatio="none" ${loading?'aria-hidden="true"':'role="img" aria-label="Document"'}>
     <defs><clipPath id="${id}"><path d="${page}"/></clipPath></defs>
