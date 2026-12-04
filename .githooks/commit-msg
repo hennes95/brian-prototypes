@@ -1,0 +1,11 @@
+#!/bin/sh
+# Gaps check (Hannes 04.12.): every commit says whether this round hit a workbench gap.
+#   Gaps: none
+#   Gaps: logged "<name of the Gaps & Issues item>" (or: added to "<item>")
+# Rule: Notion → Workbenches → "Gaps: fix now or log for the retro". Merge commits are exempt.
+msg="$1"
+grep -q '^Merge ' "$msg" && exit 0
+if ! grep -Eq '^Gaps: .+' "$msg"; then
+  echo "commit refused: add a line 'Gaps: none' or 'Gaps: logged \"…\"' (did this round hit a gap? log it in Gaps & Issues first)" >&2
+  exit 1
+fi

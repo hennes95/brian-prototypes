@@ -6,6 +6,10 @@
 The output is what gets published as the ticket's Claude artifact. Nothing in it is edited by hand:
 change the shell in workbench/feature/<version>/ or the ticket in packs/<ticket>/, then assemble again.
 """
+import subprocess as _sp, pathlib as _pl
+# Gaps check hook (.githooks/commit-msg): switch it on in this clone if it is not yet (Hannes 04.12.)
+try: _sp.run(["git","-C",str(_pl.Path(__file__).resolve().parent.parent),"config","core.hooksPath",".githooks"], check=False)
+except Exception: pass
 import json, shutil, sys
 from pathlib import Path
 

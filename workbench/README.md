@@ -42,3 +42,6 @@ Teacher screens in a pack use the Brian Teacher Design System by default (Hannes
 - With `phoneDir` in `workbench.json` the same build also goes to GitHub Pages (`app.html` + a loader `index.html` that always opens the newest build); the QR link carries the current values (`#prototype&v=…&k=…&c=…`).
 - **Screen = the feature workbench.** Don't build a screen by hand: write a `screen.json` (ticket, `build` = render the state in the feature page, `mark` = set the engine hooks) and run `python3 tools/feature_screen.py <screen.json>`. It writes `source/screen.html` + `screen.css` with the feature's own components and CSS, copies the assets, and the result fills the phone in the native view (set `"native": true` in the manifest). Example: `packs/br-7144/motion/ink-loader/screen.json`.
 - 1.0.0 was extracted from the BR-7001 workbench (its ticket-specific parts moved into the BR-7001 engine); BR-7001 builds on it unchanged (same vectors, same package export).
+
+## Gaps check on every commit
+Every commit message needs a line `Gaps: none` or `Gaps: logged "<item>"` (`.githooks/commit-msg`). The build tools switch the hook on in each clone (`git config core.hooksPath .githooks`). Why: logging gaps was a written rule only and got skipped in long threads (Hannes 04.12.).

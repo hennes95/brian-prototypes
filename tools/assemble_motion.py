@@ -5,6 +5,10 @@ workbench.json: {shell:"animation@1.0.1", ticket, title, package, engine, out, a
 phoneDir (repo path, GitHub Pages): gets the same build as app.html plus a small index.html that always opens the newest app.html
 (fresh query, so the ~10 min Pages cache never shows an old build; the #prototype&s=… values in the link are kept).
 Paths in workbench.json are relative to that file. The shell never contains anything about a ticket."""
+import subprocess as _sp, pathlib as _pl
+# Gaps check hook (.githooks/commit-msg): switch it on in this clone if it is not yet (Hannes 04.12.)
+try: _sp.run(["git","-C",str(_pl.Path(__file__).resolve().parent.parent),"config","core.hooksPath",".githooks"], check=False)
+except Exception: pass
 import json, os, sys, shutil, html
 cfg_path = os.path.abspath(sys.argv[1]); base = os.path.dirname(cfg_path); cfg = json.load(open(cfg_path))
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

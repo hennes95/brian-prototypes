@@ -11,6 +11,10 @@ Writes <ticket>/flow/ with
   shell/pack files and assets from dist/<ticket>/ (agt.js left out: no comments on the phone)
 Icons: node _shared/make_icon.js <ticket>/flow <number> BR Flow (run once; kept between builds).
 """
+import subprocess as _sp, pathlib as _pl
+# Gaps check hook (.githooks/commit-msg): switch it on in this clone if it is not yet (Hannes 04.12.)
+try: _sp.run(["git","-C",str(_pl.Path(__file__).resolve().parent.parent),"config","core.hooksPath",".githooks"], check=False)
+except Exception: pass
 import re, shutil, sys, time, json
 from pathlib import Path
 

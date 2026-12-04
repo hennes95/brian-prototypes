@@ -8,6 +8,10 @@ Extra args set or override a Default by name, e.g. unknown=C:"Save 2" (when Hann
 Writes packs/<ticket>/motion/<anim>/feature.js = Motion's spring + workbench/animation/runtime.js + the engine (out/motion-engine.js)
 + MWB_RUNTIME.register(<anim>, {values, defaults}). tools/assemble.py copies it to dist/<ticket>/motion/<anim>.js.
 values = package values, then for each Default: its version's panel values (labels resolved to keys via the engine's panel) + timing values."""
+import subprocess as _sp, pathlib as _pl
+# Gaps check hook (.githooks/commit-msg): switch it on in this clone if it is not yet (Hannes 04.12.)
+try: _sp.run(["git","-C",str(_pl.Path(__file__).resolve().parent.parent),"config","core.hooksPath",".githooks"], check=False)
+except Exception: pass
 import json, re, subprocess, sys
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
