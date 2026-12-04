@@ -411,8 +411,18 @@ function placeUpMenu(){ const W=document.getElementById("pwrap"); if(!W) return;
 const INK_DELAY=300, INK_MIN=800, UP_SPEEDS=[["fast","Fast (0.2 s)",200],["medium","Medium (0.6 s)",600],["slow","Slow",null]];
 (function(){ let rt; try{ Object.defineProperty(window,"MWB_RUNTIME",{configurable:true,get(){ return rt; },set(v){ rt=v; const reg=v.register.bind(v);
   v.register=(id,def)=>{ reg(id,def); if(id==="ink-loader"){ const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals})); } }; }}); }catch(e){} })();
+/* adds a file the way the picked one uploads at the chosen speed */
+function startUpload(M,base){ const sp=UP_SPEEDS.find(x=>x[0]===(ui.upSpeed||"slow")), ms=sp[2];
+  const done=(k)=>{ if(k<0) return; M.atts[k]=base; M.upMin=false; rerenderKeepCaret(); syncSel(); };
+  if(ms!=null&&ms<=INK_DELAY){ setTimeout(()=>{ M.atts.push(base); M.fadeIn=M.atts.length-1; rerenderKeepCaret(); syncSel(); setTimeout(()=>{ M.fadeIn=null; },400); },ms); }   /* fast: no loader, the file fades in */
+  else if(ms!=null){ const up=base+"~"; setTimeout(()=>{ M.upMin=true; M.atts.push(up); rerenderKeepCaret(); syncSel(); setTimeout(()=>done(M.atts.indexOf(up)),Math.max(INK_MIN,ms-INK_DELAY)); },INK_DELAY); }   /* medium: dots from 0.3 s, at least 0.8 s */
+  else { const up=base+"~"; M.atts.push(up); setTimeout(()=>done(M.atts.indexOf(up)),typeof MOTION!=="undefined"&&MOTION.has("ink-loader","known")?3400:1800); } }
+/* clicking a speed replays the upload at that speed (like replay in the animation workbench): the last attachment uploads again */
+function replayUpload(){ const M=ensureModel(); M.menu=false; M.picker=false; let base=M.pickType||"image";
+  if(M.atts.length){ base=attBase(M.atts[M.atts.length-1]); M.atts.pop(); } M.upMin=false; M.fadeIn=null; _inkSig="";
+  startUpload(M,base); rerenderKeepCaret(); }
 function upSpeedBar(){ const S=document.getElementById("stage"); if(!S) return; let b=document.getElementById("upspeed"); const st=curState(), show=!!st&&st.id.startsWith("u-");
-  if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; upSpeedBar(); }); }
+  if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; upSpeedBar(); replayUpload(); }); }
   const cur=ui.upSpeed||"slow"; b.style.display=show?"":"none"; b.innerHTML=`<span>Upload speed</span>`+UP_SPEEDS.map(([id,n])=>`<button data-sp="${id}" class="${id===cur?"on":""}">${n}</button>`).join(""); }
 let _inkSig="", _inkNodes=[];
 function attachInk(){ if(typeof MOTION==="undefined") return; const ph=$("#pwrap .phone"); if(!ph) return;
@@ -567,12 +577,7 @@ document.getElementById("pwrap").addEventListener("click",e=>{
   else if(id==="pick-next"){ M.pickKind="docsel"; }
   else if(id==="pick-back"){ M.pickKind="doc"; }
   else if(id==="view-close"){ M.picker=false; M.focused=!!M.viewKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
-  else if(id==="pick-add"){ M.picker=false; const base=M.pickType||"image", sp=UP_SPEEDS.find(x=>x[0]===(ui.upSpeed||"slow")), ms=sp[2];
-    const done=(k)=>{ if(k<0) return; M.atts[k]=base; M.upMin=false; rerenderKeepCaret(); syncSel(); };
-    if(ms!=null&&ms<=INK_DELAY){ setTimeout(()=>{ M.atts.push(base); M.fadeIn=M.atts.length-1; rerenderKeepCaret(); syncSel(); setTimeout(()=>{ M.fadeIn=null; },400); },ms); }   /* fast: no loader, the file fades in */
-    else if(ms!=null){ const up=base+"~"; setTimeout(()=>{ M.upMin=true; M.atts.push(up); rerenderKeepCaret(); syncSel(); setTimeout(()=>done(M.atts.indexOf(up)),Math.max(INK_MIN,ms-INK_DELAY)); },INK_DELAY); }   /* medium: dots from 0.3 s, at least 0.8 s */
-    else { const up=base+"~"; M.atts.push(up); setTimeout(()=>done(M.atts.indexOf(up)),typeof MOTION!=="undefined"&&MOTION.has("ink-loader","known")?3400:1800); }
-    M.focused=!!M.menuKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
+  else if(id==="pick-add"){ M.picker=false; startUpload(M,M.pickType||"image"); M.focused=!!M.menuKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
   else if(id==="send"){ if(M.waiting) return; const txt=M.text.trim(); if(!txt&&!M.atts.some(t=>t!=="loading"&&!t.endsWith("~"))) return;
     /* Learning Diary: chat history out of scope (Hannes 24.11) -> sending only resets the field, the empty state stays */
     if((ui.context||"")==="diary"){ M.text=""; M.atts=[]; M.focused=false; M.fs=false; M.stacked=false; M.thread=[]; saveThread(); try{document.activeElement&&document.activeElement.blur();}catch(e){} rerenderKeepCaret(); syncSel(); return; }

@@ -223,7 +223,9 @@ const INK_DELAY=300, INK_MIN=800, UP_SPEEDS=[["fast","Fast (0.2 s)"],["medium","
 (function(){ let rt; try{ Object.defineProperty(window,"MWB_RUNTIME",{configurable:true,get(){ return rt; },set(v){ rt=v; const reg=v.register.bind(v);
   v.register=(id,def)=>{ reg(id,def); if(id==="ink-loader"){ const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals})); } }; }}); }catch(e){} })();
 function upSpeedBar(){ const S=document.getElementById("stage"); if(!S) return; let b=document.getElementById("upspeed"); const show=!!$("#pwrap .as-up");
-  if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; renderStage(); }); }
+  if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; renderStage();
+    /* replay like in the animation workbench: Fast replays the fade on render; Medium / Slow play the "file arrives" (tap) right away */
+    if(x.dataset.sp!=="fast") setTimeout(()=>{ const a=document.querySelector("#pwrap [data-ink]"); if(a) a.click(); },60); }); }
   const cur=ui.upSpeed||"slow"; b.style.display=show?"":"none"; b.innerHTML=`<span>Upload speed</span>`+UP_SPEEDS.map(([id,n])=>`<button data-sp="${id}" class="${id===cur?"on":""}">${n}</button>`).join(""); }
 function assetHTML(a,g){
   if(a.loading&&(ui.upSpeed||"slow")==="fast") return assetHTML(Object.assign({},a,{loading:false}),g).replace('class="as ','class="as as-up as-fadein ');
