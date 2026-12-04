@@ -3,6 +3,9 @@
 ## Repo workflow · 04.12.26 (no shell code change)
 - Gaps check on every commit: `.githooks/commit-msg` refuses a commit without a line `Gaps: none` or `Gaps: logged "<item>"`. The build tools (`assemble.py`, `assemble_motion.py`, `phone_build.py`, `bake_motion.py`) switch the hook on in every clone. Why: logging gaps was a written rule only and got skipped in long threads (Hannes 04.12.).
 
+## 1.1.14 (04.12.26)
+- A screen with a transition (`PACK.transitions`, `from` = that screen) shows its animation workbench link next to its name, not only on the section title. Optional `anim` on a `PACK.animations` entry picks the matching workbench; a section with one entry needs none. Only BR-7144 uses it so far (retro: roll out).
+
 ## 1.1.13 (01.12.26)
 - Transitions: `PACK.transitions` lists the animations between a feature's states (from, to, animation, kind, trigger enter/tap). Each plays the pack's placeholder until its animation has a Default in the animation workbench; then the Default plays on the prototype (bundle `motion/<anim>.js` from `tools/bake_motion.py`). Packs call `MOTION.attach(phone, stateId)` after rendering and `MOTION.has(anim, kind)` for the hooks.
 

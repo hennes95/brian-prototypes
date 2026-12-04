@@ -4,7 +4,7 @@
    Nothing here needs the shell to change. (The Chat / Components toggle was removed on 23.11: scrolling the spec shows every component.) */
 const PACK={
   id:"BR-7144", title:"Chat History Redesign",
-  animations:{assets:[{name:"Ink-dot loader", url:"https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq"}]},   /* section → animation workbenches (shell 1.1.12) */
+  animations:{assets:[{name:"Ink-dot loader", anim:"ink-loader", url:"https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq"}]},   /* section → animation workbenches (shell 1.1.12) */
   /* transitions (shell 1.1.13): placeholder = the CSS ink below; the animation workbench's Default replaces it (Hannes 01.12) */
   transitions:[
     {id:"upload-wait", mode:"assets", from:"as-loading", to:"as-image", anim:"ink-loader", kind:"unknown", trigger:"enter", label:"Upload, progress unknown"},
