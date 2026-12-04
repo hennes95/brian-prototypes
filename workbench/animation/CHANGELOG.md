@@ -1,4 +1,7 @@
 # Animation Workbench shell
+
+## Repo workflow · 04.12.26 (no shell code change)
+- Gaps check on every commit: `.githooks/commit-msg` refuses a commit without a line `Gaps: none` or `Gaps: logged "<item>"`. The build tools (`assemble.py`, `assemble_motion.py`, `phone_build.py`, `bake_motion.py`) switch the hook on in every clone. Why: logging gaps was a written rule only and got skipped in long threads (Hannes 04.12.).
 ## 1.0.7 (01.12.26)
 - Default: one saved version per animation can be tagged Default (tag next to the version in the version menu; the active Default shows a tag beside the menu). Stored at `defaults/all`. The feature workbench plays Defaults in place of its placeholder transitions (`tools/bake_motion.py`).
 ## 1.0.6 (01.12.26)
