@@ -1,0 +1,62 @@
+{
+  "ticket": "BR-7147",
+  "source": "packs/br-7147 @ 220aec9",
+  "states": [
+    {
+      "id": "idle-rest",
+      "mode": "Idle / after sending",
+      "name": "Resting",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183098"
+    },
+    {
+      "id": "t-empty",
+      "mode": "Typing",
+      "name": "Empty, focused",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183160"
+    },
+    {
+      "id": "t-3",
+      "mode": "Typing",
+      "name": "Text doesn't fit on one line anymore",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183160"
+    },
+    {
+      "id": "t-7",
+      "mode": "Typing",
+      "name": "7 lines (max)",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183160"
+    },
+    {
+      "id": "t-over",
+      "mode": "Typing",
+      "name": "Overflow, scrolling",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183160"
+    },
+    {
+      "id": "u-sheet",
+      "mode": "Upload (+)",
+      "name": "Dialog open",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183482"
+    },
+    {
+      "id": "u-pick",
+      "mode": "Upload (+)",
+      "name": "Native picker (half screen)",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183482"
+    },
+    {
+      "id": "u-att",
+      "mode": "Upload (+)",
+      "name": "Attachment added",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183482"
+    },
+    {
+      "id": "f-tbd",
+      "mode": "Focus mode",
+      "name": "Full screen",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183718"
+    }
+  ],
+  "transitions": [],
+  "notes": {}
+}

@@ -17,7 +17,7 @@ const PACK={
     {label:"Feature Workbench", name:"Feature Workbench", url:"https://claude.ai/artifact/SFdRA3hiQiMcfjCadnfLj9"},
     {label:"Animation Workbench", name:"none yet", url:""},
     {label:"Prototype", name:"Phone prototype", url:"https://hennes95.github.io/brian-prototypes/br-7147/"},
-    {label:"Handoff", name:"added at handover", url:""}],
+    {label:"Handoff", name:"packs/br-7147/handoff", url:"https://github.com/hennes95/brian-prototypes/tree/main/packs/br-7147/handoff"}],
   protoUrl:"https://hennes95.github.io/brian-prototypes/br-7147/",
   dbDoc:"workbench/br-7147-v2", legacyDbDoc:"workbench/br-7147", lsKey:"wb-br7147-v2",
   ui:{sel:{kind:"state",mode:"idle",state:"idle-rest"},variant:"pill-sq-w-orig",context:"tutor"},
