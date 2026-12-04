@@ -1,6 +1,6 @@
 # BR-7147 · Redesign Input Field — spec
 
-> Generated from the Feature Workbench at commit `ca551c1`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
+> Generated from the Feature Workbench at commit `220aec9`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
 
 ## Brief
 
@@ -66,11 +66,17 @@ Bring chat input up to current benchmark standards: as much horizontal space for
 **R3** Hardware keyboard (tablet with docked keyboard, desktop)
 - No on-screen keyboard → no layout shift on focus
 - After sending, the field stays focused
-- Enter sends, Shift+Enter adds a new line**R4** Scrolling back in the chat history follows [BR-7144](https://app.notion.com/p/407fca9f403c8006a1ffc36589b5fdee) R5 (top bar and input field fold away, a tab bar stays).
-- Addition: a focused field or one with content stays open while scrolling**R5** Adding attachments stays as fast as possible
+- Enter sends, Shift+Enter adds a new line
+
+**R4** Scrolling back in the chat history follows [BR-7144](https://app.notion.com/p/407fca9f403c8006a1ffc36589b5fdee) R5 (top bar and input field fold away, a tab bar stays).
+- Addition: a focused field or one with content stays open while scrolling
+
+**R5** Adding attachments stays as fast as possible
 - Only the system native camera, file and image pickers
 - No canvas step for images, documents and photos
-- The canvas only opens when the student adds a drawing (Canvas)**R6** Desktop and Tablet Breakpoints just follow the specs from BR 7144 for the input field
+- The canvas only opens when the student adds a drawing (Canvas)
+
+**R6** Desktop and Tablet Breakpoints just follow the specs from BR 7144 for the input field
 - Full Screen elements also become full screen
 - System dialogs stay system dialogs for the pickers
 - Input field: max. 680px wide, centred

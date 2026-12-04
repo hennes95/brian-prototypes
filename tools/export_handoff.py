@@ -29,7 +29,7 @@ def md(h):
         elif t in ('</ul>','</ol>'): dep -= 1
         elif t == '<li>': o.append('\n' + '  '*max(dep-1,0) + '- ')
         elif t == '</li>': pass
-        elif t.strip(): o.append(html.unescape(re.sub(r'<[^>]+>', '', t)).strip() if not t.strip().startswith('####') else '\n\n' + t.strip() + '\n')
+        elif t.strip(): o.append(('\n\n' if dep == 0 and o else '') + (html.unescape(re.sub(r'<[^>]+>', '', t)).strip() if not t.strip().startswith('####') else '\n\n' + t.strip() + '\n'))   # top-level text after a list starts a new paragraph (R4 glued to R3's list, BR-7147 handover)
     s = ''.join(o); s = re.sub(r'(\n\s*- )([+*-] )', r'\1\\\2', s); s = re.sub(r'([^\n])\n\n####', r'\1\n\n####', s)
     return re.sub(r'\n{3,}', '\n\n', s).strip()
 

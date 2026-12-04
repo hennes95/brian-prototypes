@@ -1,6 +1,6 @@
 # BR-7147 · Redesign Input Field — handoff
 
-**Source of truth:** `packs/br-7147/handoff/` at commit `ca551c1`. The Notion ticket holds a copy of `spec.md` for reading; it is regenerated from here, never edited by hand.
+**Source of truth:** `packs/br-7147/handoff/` at commit `220aec9`. The Notion ticket holds a copy of `spec.md` for reading; it is regenerated from here, never edited by hand.
 
 ## Read in this order
 1. `spec.md` — what the user sees and can do, per state (human-readable).
