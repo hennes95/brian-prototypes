@@ -15,6 +15,8 @@ P = json.load(open(os.path.join(pk, 'pack.json'))); D = json.load(open(dbp))
 # pack.json links may use the hub labels as keys (e.g. "Design", "Feature Workbench"): map them to the export's keys
 _ALIAS = {'design':'figma','figma':'figma','copies':'copies','feature workbench':'feature','feature':'feature','animation workbench':'animation','animation':'animation','prototype':'phone','phone':'phone','ticket':'notion','notion':'notion'}
 P['links'] = {_ALIAS.get(k.lower(), k): v for k, v in (P.get('links') or {}).items() if v}
+# a link given as {name: {artifact: url, ...}} (one per motion package) collapses to its first artifact url (BR-7144 handover)
+P['links'] = {k: (next((x.get('artifact') or x.get('pages') for x in v.values() if isinstance(x, dict)), '') if isinstance(v, dict) else v) for k, v in P['links'].items()}
 commit = subprocess.run(['git','-C',root,'rev-parse','--short','HEAD'],capture_output=True,text=True).stdout.strip()
 
 def md(h):
