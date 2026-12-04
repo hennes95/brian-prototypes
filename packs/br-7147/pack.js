@@ -358,8 +358,8 @@ function phoneHTML(st,live={},interactive=true){
     ${q.sheet?`<div class="up-scrim" data-dim="typing-empty"></div><div class="up-menu${ui.variant.startsWith("pill-sq-w")?" up-white":""}" role="menu">
       <button ${el("opt-camera","Upload: Camera")}><span class="ic">${I.fCamera}</span>Camera</button>
       <button ${el("opt-gallery","Upload: Gallery")}><span class="ic">${I.fImage}</span>Gallery</button>
-      <button ${el("opt-doc","Upload: Document")}><span class="ic">${I.fDoc}</span>Document</button>
-      <button ${el("opt-draw","Upload: Canvas")}><span class="ic">${I.fDraw}</span>Canvas</button></div>`:""}
+      ${diary?"":`<button ${el("opt-doc","Upload: Document")}><span class="ic">${I.fDoc}</span>Document</button>
+      <button ${el("opt-draw","Upload: Canvas")}><span class="ic">${I.fDraw}</span>Canvas</button>`}</div>`:""}
     ${q.picker?sysSheet(q.pickKind||"gallery",el):""}
     ${interactive?(S.pins||[]).filter(p=>p.state===st.id&&(!p.variant||p.variant===ui.variant)&&(p.ctx||"tutor")===ui.context).map((p,i)=>`<button class="cpin" data-pin="${p.id}" style="left:${p.x}px;top:${p.y}px" title="${esc(p.text)}" aria-label="Comment ${i+1}">${i+1}</button>`).join(""):""}
   </div>`;
