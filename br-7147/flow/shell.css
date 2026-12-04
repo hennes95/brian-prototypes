@@ -323,3 +323,17 @@ span.ai.thcur{background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 3
 .dsec[data-sec="questions"] .ed>ul>li::before,.dsec[data-sec="questions"] .ed>.imp>ul>li::before{content:"";position:absolute;left:-24px;top:.28em;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:4px;box-sizing:border-box;cursor:pointer;background:var(--panel)}
 .dsec[data-sec="questions"] .ed>ul>li[data-done]::before,.dsec[data-sec="questions"] .ed>.imp>ul>li[data-done]::before{background:var(--ink);border-color:var(--ink);content:"✓";color:var(--panel);font:700 10px/11px var(--ui);text-align:center}
 .dsec[data-sec="questions"] .ed>ul>li[data-done],.dsec[data-sec="questions"] .ed>.imp>ul>li[data-done]{color:var(--muted)}
+
+/* 1.1.12 animations per section: shown on hover of the section title, like Delete mode */
+.mode-h .manim-add{visibility:hidden}
+.mode-h:hover .manim-add{visibility:visible}   /* linked workbenches always show, like Figma (Hannes 01.12) */
+.mode-h .manim-add{margin-left:auto}.mode-h .manim-add + .mx{margin-left:12px}
+.mode-h .mreq{margin-left:auto;border:0;background:#fff9db;color:#8a7400;border-radius:6px;padding:2px 8px;font:600 11px var(--ui);cursor:pointer;text-transform:none;letter-spacing:0}
+.mode-h .mreq + .mx{margin-left:12px}
+.apop{width:280px;display:flex;flex-direction:column;gap:6px}
+.apop label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.apop select{flex:1;max-width:190px;font:12px var(--ui);border:1px solid #f0c000;border-radius:6px;background:#fffdf0;color:#3d3200;padding:2px 4px}
+
+/* 1.1.14 animation link next to a screen name */
+.sec-h .sanim{font:500 12px var(--ui);color:var(--accent);text-decoration:none;white-space:nowrap}
+.sec-h .sanim:hover{text-decoration:underline}

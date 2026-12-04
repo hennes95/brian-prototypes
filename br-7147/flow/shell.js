@@ -1,5 +1,9 @@
 /* Feature workbench shell 1.0.3: ticket-agnostic. Reads PACK and the pack's functions (see PACK-API.md). */
-document.title=PACK.id+" Feature Workbench"; document.getElementById("b-proto").href=PACK.protoUrl;
+document.title=PACK.id+" Feature Workbench"; /* 1.1.11: "Open prototype" always opens the prototype view in a new tab. Without a hosted prototype (or when protoUrl points at this
+   workbench artifact itself) it opens this page in prototype mode (#prototype) instead of the workbench. */
+(function(){ const u=PACK.protoUrl||"", self=!u||/claude\.ai\/artifact|claudeusercontent|artifact/.test(u);
+  document.getElementById("b-proto").href = self ? location.href.split("#")[0]+"#prototype" : u;
+  if(self) console.warn("PACK.protoUrl is not a hosted prototype: run tools/phone_build.py and set protoUrl to the GitHub Pages URL"); })();
 let S=structuredClone(DEFAULT);
 const ui=Object.assign({sb:true,live:{}},structuredClone(PACK.ui));
 
@@ -39,7 +43,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.10"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.14"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
@@ -66,6 +70,33 @@ async function initDb(){
   }catch(e){ console.error("initDb",e); if(base){ setSync("saved · live updates off (reload)"); } else { loadLocal(); setSync("offline · local"); } }
 }
 function loadLocal(){ try{ const d=JSON.parse(localStorage.getItem(PACK.lsKey)||"null"); if(valid(d)){ S=structuredClone(d); render(); } }catch(e){} }
+/* 1.1.12 animations per section (Hannes 01.12): on hover the section title shows its animation workbenches (PACK.animations[modeId] =
+   [{name, url}]) and "+ Animation". "+ Animation" asks Claude for a new animation workbench: from screen A to screen B of this section, with a
+   note; stored in S.animReq[modeId] (read by Claude like the comments) until Claude links the workbench and marks it done. */
+function animLinks(m){ const A=(PACK.animations||{})[m.id]||[], R=(S.animReq||{})[m.id];
+  const tr=(typeof MOTION!=="undefined"?MOTION.of(m.id):[]), tip=tr.length?" · Transitions: "+tr.map(t=>`${t.label}: ${t.def?`Default ${t.def.variant.replace(/^[A-Z]$/,c=>"V"+(c.charCodeAt(0)-64))} · ${t.def.version}`:"placeholder"}`).join(" · "):"";
+  return A.map(a=>` <a class="manim" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in the animation workbench${esc(tip)}">${esc(a.name)} ↗</a>`).join("")
+    +(R&&R.status!=="done"?`<button class="mreq" data-animreq="${m.id}" title="Requested from Claude: click to edit">Animation requested</button>`:`<button class="mx manim-add" data-animreq="${m.id}" title="Ask Claude for an animation workbench for this section">+ Animation</button>`); }
+/* 1.1.14 (Hannes 04.12): a screen with a transition also links its animation workbench next to its name, so it's found while reading that
+   screen's spec. Taken from PACK.transitions (from === screen); the link is the section's PACK.animations entry whose `anim` matches the
+   transition's anim (or the section's only entry). */
+function stateAnimLinks(m,st){ const tr=(PACK.transitions||[]).filter(t=>t.mode===m.id&&t.from===st.id); if(!tr.length) return "";
+  const A=(PACK.animations||{})[m.id]||[], seen=new Set(); let h="";
+  tr.forEach(t=>{ const a=A.find(x=>x.anim===t.anim)||(A.length===1?A[0]:null); if(!a||seen.has(a.url)) return; seen.add(a.url);
+    const labs=tr.filter(x=>x.anim===t.anim).map(x=>x.label).join(" · ");
+    h+=` <a class="sanim" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in the animation workbench · ${esc(labs)}">${esc(a.name)} ↗</a>`; });
+  return h; }
+function animReqPop(btn){ const id=btn.dataset.animreq, m=mode(id); if(!m) return; document.querySelector(".cpop")?.remove();
+  const R=(S.animReq=S.animReq||{})[id]||{}, opts=sel=>m.states.map(st=>`<option value="${st.id}" ${st.id===sel?"selected":""}>${esc(st.name)}</option>`).join("");
+  const d=document.createElement("div"); d.className="cpop fixed apop";
+  d.innerHTML=`<b>Animation for ${esc(m.name)}</b><label>From <select data-a="from"><option value="">(enters)</option>${opts(R.from)}</select></label><label>To <select data-a="to">${opts(R.to||m.states[0]?.id)}</select></label><textarea placeholder="What should move? e.g. the attachment fills with dots while it uploads">${esc(R.note||"")}</textarea><div class="row">${R.at?`<button data-a="cancel">Withdraw</button>`:"<span></span>"}<button data-a="ok">${R.at?"Update":"Ask Claude"}</button></div>`;
+  document.body.appendChild(d); const r=btn.getBoundingClientRect(); d.style.left=Math.max(8,Math.min(r.left,innerWidth-d.offsetWidth-12))+"px"; d.style.top=Math.min(r.bottom+6,innerHeight-d.offsetHeight-8)+"px";
+  d.querySelector("textarea").focus();
+  d.addEventListener("click",e=>{ const a=e.target.closest("button")?.dataset.a; if(!a) return;
+    if(a==="cancel") delete S.animReq[id];
+    else S.animReq[id]={from:d.querySelector('[data-a=from]').value, to:d.querySelector('[data-a=to]').value, note:d.querySelector("textarea").value.trim(), at:new Date().toISOString(), status:"open"};
+    d.remove(); save(); const h=document.querySelector(`.mode-h[data-mode="${id}"]`); if(h){ h.querySelectorAll(".manim,.mreq,.manim-add").forEach(x=>x.remove()); h.querySelector("[data-delm]").insertAdjacentHTML("beforebegin", animLinks(m)); } });
+  setTimeout(()=>document.addEventListener("mousedown",function off(e){ if(!d.contains(e.target)){ d.remove(); document.removeEventListener("mousedown",off); } }),0); }
 function save(){ dirty=true; try{ localStorage.setItem(PACK.lsKey,JSON.stringify(S)); }catch(e){} if(!DOC) return; setSync("editing…"); clearTimeout(tmr); tmr=setTimeout(flush,800); }
 async function flush(){ tmr=null; if(!DOC) return; if(saving){ again=true; return; } saving=true; setSync("saving…");
   try{ const snap=structuredClone(S); let remote=null; try{ remote=unwrap(await DOC.get()); }catch(e){}
@@ -333,9 +364,9 @@ function renderDoc(force){
   h+=`<h2 class="grp-h" data-grp-h="brief">Brief</h2>`+blk("brief","Problem, goal & scope",S.docs.brief,"Problem · Goal · Success criteria · In scope · Out of scope","brief");
   h+=`<h2 class="grp-h" data-grp-h="solution">Solution</h2>`+blk("rules","Global rules",S.docs.rules,"Behavior that holds on every screen. One rule per line with an ID: R1, R2 …","solution");
   for(const m of S.modes){
-    h+=`<div class="mode-h" data-mode="${m.id}" data-grp="solution">${(()=>{ const n=m.states.length, f=m.states.filter(x=>textOf(x.doc).trim()).length; const cls=f===0?"none":f===n?"all":"some"; return `<span class="mdot ${cls}" data-mdot="${m.id}" title="${f} of ${n} screens specced"></span>`; })()}<input class="mode-name" data-mname="${m.id}" value="${esc(m.name)}" aria-label="Mode name">${m.figma?` <a href="${esc(m.figma)}" target="_blank" rel="noopener">Figma ↗</a>`:""}<button class="mx" data-delm="${m.id}" title="Delete mode">Delete mode</button></div>`;
+    h+=`<div class="mode-h" data-mode="${m.id}" data-grp="solution">${(()=>{ const n=m.states.length, f=m.states.filter(x=>textOf(x.doc).trim()).length; const cls=f===0?"none":f===n?"all":"some"; return `<span class="mdot ${cls}" data-mdot="${m.id}" title="${f} of ${n} screens specced"></span>`; })()}<input class="mode-name" data-mname="${m.id}" value="${esc(m.name)}" aria-label="Mode name">${m.figma?` <a href="${esc(m.figma)}" target="_blank" rel="noopener">Figma ↗</a>`:""}${animLinks(m)}<button class="mx" data-delm="${m.id}" title="Delete mode">Delete mode</button></div>`;
     for(const st of m.states){ const v=covOf(st);
-      h+=`<section class="dsec" data-sec="state:${st.id}" data-grp="solution"><h3 class="sec-h"><input class="sec-name" data-state="${st.id}" value="${esc(st.name)}" aria-label="Screen name"><span class="sec-cov" data-state="${st.id}">${v.n?`${v.c}/${v.n}`:""}</span></h3><div class="ed" contenteditable="true" data-state="${st.id}" data-ph="${PH_STATE}" spellcheck="true">${st.doc||""}</div></section>`; }
+      h+=`<section class="dsec" data-sec="state:${st.id}" data-grp="solution"><h3 class="sec-h"><input class="sec-name" data-state="${st.id}" value="${esc(st.name)}" aria-label="Screen name"><span class="sec-cov" data-state="${st.id}">${v.n?`${v.c}/${v.n}`:""}</span>${stateAnimLinks(m,st)}</h3><div class="ed" contenteditable="true" data-state="${st.id}" data-ph="${PH_STATE}" spellcheck="true">${st.doc||""}</div></section>`; }
     h+=`<button class="addscr" data-adds="${m.id}">+ screen</button>`;
   }
   h+=`<button class="addmode" data-addm="1">+ mode</button>`;
@@ -421,6 +452,7 @@ docEl.addEventListener("click",e=>{ const b=e.target.closest("[data-cmd]"); if(b
   const ad=e.target.closest("[data-adds]"); if(ad){ const m=mode(ad.dataset.adds); const ns={id:uid("s-"),name:"New screen",kind:"custom",doc:"",links:{}}; m.states.push(ns); save(); go(ns.id); setTimeout(()=>{ const i=document.querySelector(`.sec-name[data-state="${ns.id}"]`); i?.focus(); i?.select(); },80); return; }
   const tg=e.target.closest("[data-tpgo]"); if(tg){ const m=mode(tg.dataset.tpgo); if(m&&m.states[0]) go(m.states[0].id); const h=document.querySelector(`.mode-h[data-mode="${tg.dataset.tpgo}"]`), scr=$("#edscroll"); if(h&&scr){ progScroll=Date.now(); scr.scrollTo({top:Math.max(0,h.offsetTop-scr.offsetTop-24),behavior:"smooth"}); } return; }
   if(e.target.closest("[data-addm]")){ const m={id:uid("m-"),name:"New mode",status:"open",figma:"",states:[{id:uid("s-"),name:"Default",kind:"custom",doc:"",links:{}}]}; S.modes.push(m); save(); go(m.states[0].id); setTimeout(()=>{ const i=document.querySelector(`.mode-name[data-mname="${m.id}"]`); i?.focus(); i?.select(); },80); return; }
+  const ar=e.target.closest("[data-animreq]"); if(ar){ animReqPop(ar); return; }
   const dm=e.target.closest("[data-delm]"); if(dm){ const m=mode(dm.dataset.delm); if(!m) return; if(m.states.some(x=>textOf(x.doc).trim())){ dm.textContent="Has specs: delete its screens first"; return; } if(!dm.dataset.arm){ dm.dataset.arm=1; dm.textContent="Click again to delete"; return; } S.modes=S.modes.filter(x=>x!==m); save(); const f=flat()[0]; if(f) go(f.s.id); else render(true); return; }
   const ctl=e.target.closest(".aictl button"); if(ctl){ const sp=ctl.parentElement._sp, ed=sp&&sp.closest(".ed"); if(!ed) return;
     if(ctl.classList.contains("rp")){ openThread(sp); return; }
@@ -600,6 +632,19 @@ document.addEventListener("click",e=>{ if(!qrPop.hidden&&!e.target.closest("#spl
 document.getElementById("qr-copy").addEventListener("click",async e=>{ try{ await navigator.clipboard.writeText(document.getElementById("b-proto").href); e.target.textContent="Copied"; }catch(err){ e.target.textContent="Copy blocked: select the link above"; } });
 function render(force){ renderLeft(); renderStage(); renderDoc(force); renderHeader(); renderLeft(); }
 applyRoute();
+/* ================= 1.1.13 transitions (Hannes 01.12) =================
+   PACK.transitions = [{id, mode, from, to, anim, kind, trigger:'enter'|'tap', label}]: animations between the feature's states.
+   Each starts as the pack's own placeholder; once its animation has a Default (tagged in the animation workbench, baked by
+   tools/bake_motion.py into motion/<anim>.js), the Default plays on the prototype instead. Packs call MOTION.attach(phone, stateId)
+   after rendering the phone, and MOTION.has(anim, kind) to render the hooks the animation needs instead of the placeholder. */
+const MOTION={
+  load(){ [...new Set((PACK.transitions||[]).map(t=>t.anim))].forEach(id=>{ const sc=document.createElement("script");
+    sc.src="motion/"+id+".js?v="+Date.now(); sc.onload=()=>{ try{ renderStage(); }catch(e){} }; sc.onerror=()=>{}; document.head.appendChild(sc); }); },
+  has(id,kind){ return !!(window.MWB_RUNTIME&&MWB_RUNTIME.has(id,kind)); },
+  attach(phone,stateId){ if(window.MWB_RUNTIME) MWB_RUNTIME.attach(phone,(PACK.transitions||[]).filter(t=>t.from===stateId)); },
+  of(modeId){ return (PACK.transitions||[]).filter(t=>t.mode===modeId).map(t=>Object.assign({},t,{def:window.MWB_RUNTIME&&MWB_RUNTIME.info(t.anim)?.[t.kind]||null})); }
+};
+MOTION.load();
 render();
 document.addEventListener("focusout",e=>{ if(needRender&&e.target.closest&&e.target.closest(".ed,.sec-name")){ setTimeout(()=>{ if(needRender&&!tmr&&!saving&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".ed,.sec-name"))){ needRender=false; render(true); setSync("saved"); } },900); } });
 document.fonts?.ready?.then(()=>{ fit(); placeBadges(); renderLeft(); updateCovMeta(); });

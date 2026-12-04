@@ -458,3 +458,12 @@ body.native .v-pill.notab:not(.focused){padding-bottom:4px;margin-bottom:calc(10
 .phone.origatt .att.a-image{width:81px}          /* sample photo 621×333 inside a 3/3/9 frame */
 .phone.origatt .att.a-drawing{width:89px}        /* canvas 318×186 */
 .phone.origatt .att.a-doc.a-up .dink{clip-path:polygon(0 0,65.7% 0,65.7% 21.8%,96.7% 21.8%,96.7% 97.7%,0 97.7%)}
+/* ink loader hooks (BR-7144 Default): canvas over the file's own surface; the real file fades in at the end */
+.att .acard[data-ink]{cursor:default}
+.att .pic{position:relative}
+.att [data-ink-surf]{position:absolute;inset:0;pointer-events:none}
+.att [data-ink-surf] canvas{display:block;width:100%;height:100%}
+.att.a-drawing [data-ink-surf]{inset:2px}
+.att.a-doc .dsurf{clip-path:polygon(0 0,84.7% 0,84.7% 23.7%,98.6% 23.7%,98.6% 97.7%,0 97.7%)}
+.phone.sqatt .att.a-doc .dsurf{clip-path:polygon(0 0,76% 0,76% 21.8%,97.7% 21.8%,97.7% 97.7%,0 97.7%)}
+.phone.origatt .att.a-doc .dsurf{clip-path:polygon(0 0,65.7% 0,65.7% 21.8%,96.7% 21.8%,96.7% 97.7%,0 97.7%)}

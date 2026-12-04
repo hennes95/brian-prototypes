@@ -4,6 +4,11 @@
    The shell (shell.js) loads after this file and calls the functions listed in PACK-API.md. */
 const PACK={
   id:"BR-7147", title:"Redesign Input Field",
+  /* loading = BR-7144's ink-dot loader (its animation workbench Default, baked into motion/ink-loader.js) instead of the old CSS dots (Hannes 04.12) */
+  animations:{upload:[{name:"Ink-dot loader (BR-7144)", anim:"ink-loader", url:"https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq"}]},
+  transitions:[
+    {id:"upload-wait", mode:"upload", from:"u-att", to:"u-att", anim:"ink-loader", kind:"unknown", trigger:"enter", label:"Upload, progress unknown"},
+    {id:"upload-known", mode:"upload", from:"u-att-known", to:"u-att", anim:"ink-loader", kind:"known", trigger:"enter", label:"Upload, progress known (picked file)"}],
   links:[ /* link hub (Implementation), from pack.json → links */
     {label:"Design", name:"Figma · FLOW 2", url:"https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183097"},
     {label:"Copies", name:"Copies BR-7147", url:"https://app.notion.com/p/424fca9f403c81cd9caec23dc3d0acde"},
@@ -281,6 +286,10 @@ const ATT={
    outline + shadow stay, dots get denser as the upload runs, then the file snaps in. "type~" = still uploading; "loading" = endless (spec frame). */
 function attInk(lv){ return `<span class="ink ${lv==="inf"?"inf":"prog"}" role="img" aria-label="Uploading"></span>`; }
 function attLoad(t,lv="inf"){
+  if(typeof MOTION!=="undefined"&&MOTION.has("ink-loader")){ const F=' data-ink-file style="opacity:0"', S='<span class="isurf" data-ink-surf><canvas></canvas></span>';
+    if(t==="doc") return attDocSVG(PREV.doc||"assets/document.png").replace("<image ","<image"+F+" ")+S.replace('class="isurf"','class="isurf dsurf"');
+    if(t==="drawing") return `<img class="drw"${F} src="${PREV.drawing||"assets/drawing.png"}" alt="">${S}`;
+    return `<span class="pic"><img${F} src="${PREV.photo||"assets/photo.png"}" alt="">${S}</span>`; }
   if(t==="doc") return attDocSVG("").replace(/<image[^>]*\/>/,"")+`<span class="dink">${attInk(lv)}</span>`;
   if(t==="drawing") return `<span class="dwl">${attInk(lv)}</span>`;
   return `<span class="pic">${attInk(lv)}</span>`; }
@@ -332,7 +341,7 @@ function phoneHTML(st,live={},interactive=true){
     </div>`}
     ${(()=>{ const plus=`<button class="c-plus" ${el("plus","Add attachment (+)")} aria-label="Add attachment">${I.plus(inv?(dark?"#fff":"#2f2f2f"):(v==="pill"&&!dark?"#fff":ink))}</button>`;
       const right=canSend?`<button class="c-right send ${q.typing?"inactive":""}" ${el("send","Send")} aria-label="Send" ${q.typing?'aria-disabled="true"':""}>${I.send}</button>`:`<button class="c-right" ${el("mic","Voice input (reserved)")} aria-label="Voice input">${I.mic}<span class="resv"></span></button>`;
-      const body=`<div class="c-body">${q.attach?`<div class="c-att">${q.attach.map((t,i)=>`<span class="att ${attCls(t).split(" ").map((c,j)=>j?c:"a-"+c).join(" ")}"><span class="acard" data-open="${i}" role="button" aria-label="${(ATT_NAME[attBase(t)]||t)+(attCls(t).includes("a-up")?", uploading":"")}">${attHTML(t)}</span><button class="rm" data-rm="${i}" ${el("att-rm-"+i,"Remove attachment "+(i+1))} aria-label="Remove attachment">${nuc("Close",12)}</button></span>`).join("")}</div>`:""}<textarea rows="1" placeholder="${quiz?"Something unclear?":disc?"Post a question":diary?"What went well today?":"Ask anything"}" aria-label="Message" ${el("field","Text field")} ${interactive?"":"tabindex=-1"}>${esc(q.text)}</textarea></div>`;
+      const body=`<div class="c-body">${q.attach?`<div class="c-att">${q.attach.map((t,i)=>`<span class="att ${attCls(t).split(" ").map((c,j)=>j?c:"a-"+c).join(" ")}"><span class="acard" data-open="${i}"${attCls(t).includes("a-up")&&typeof MOTION!=="undefined"&&MOTION.has("ink-loader")?" data-ink":""} role="button" aria-label="${(ATT_NAME[attBase(t)]||t)+(attCls(t).includes("a-up")?", uploading":"")}">${attHTML(t)}</span><button class="rm" data-rm="${i}" ${el("att-rm-"+i,"Remove attachment "+(i+1))} aria-label="Remove attachment">${nuc("Close",12)}</button></span>`).join("")}</div>`:""}<textarea rows="1" placeholder="${quiz?"Something unclear?":disc?"Post a question":diary?"What went well today?":"Ask anything"}" aria-label="Message" ${el("field","Text field")} ${interactive?"":"tabindex=-1"}>${esc(q.text)}</textarea></div>`;
       /* spec (Typing): on focus, + and mic move below the text, the field spans the message width and gets a border */
       /* Figma 12596:173965: while the text fits on one line, the field stays in one row between + and mic/send; it underlines what is typed (solid) on a dashed line. Only when it no longer fits do + and send move below. */
       const uline=`<span class="uline" aria-hidden="true"><i style="width:${Math.min(Math.ceil(textW(q.text||""))+4,inlineFieldW()+8)}px"></i></span>`;
@@ -394,11 +403,20 @@ function placeUpMenu(){ const W=document.getElementById("pwrap"); if(!W) return;
   const s=ui.scale||1, P=ph.getBoundingClientRect(), B=pl.getBoundingClientRect(); const h=um.offsetHeight, phH=P.height/s;
   let top=(B.top+B.height/2-P.top)/s-h/2; top=Math.max(8,Math.min(top,phH-h-8));
   um.style.bottom="auto"; um.style.top=Math.round(top)+"px"; um.style.left=Math.round((B.right-P.left)/s+8)+"px"; um.style.maxWidth=`calc(100% - ${((B.right-P.left)/s+8+12)}px)`; }
+/* ink loader: plays while an attachment uploads. Typing re-renders the phone, so the running loader's nodes are moved into the new render
+   instead of restarting the animation; it only (re)starts when the set of uploading attachments changes. */
+let _inkSig="", _inkNodes=[];
+function attachInk(){ if(typeof MOTION==="undefined") return; const ph=$("#pwrap .phone"); if(!ph) return;
+  const now=[...ph.querySelectorAll(".acard[data-ink]")], sig=(ui.live&&ui.live.atts||[]).filter(t=>t==="loading"||t.endsWith("~")).join(",")+"|"+ui.variant+"|"+ui.context;
+  if(sig===_inkSig&&now.length&&_inkNodes.length===now.length){ now.forEach((n,i)=>n.replaceWith(_inkNodes[i])); return; }
+  _inkSig=sig; _inkNodes=now; MOTION.attach(ph, !now.length?"":(ui.live.atts||[]).some(t=>t.endsWith("~"))?"u-att-known":"u-att");
+  /* the unknown loader ends with the file arriving (BR-7144 Default): then the attachment counts as uploaded, so send turns active */
+  if(now.length&&(ui.live.atts||[]).includes("loading")){ const M=ui.live; setTimeout(()=>{ if(ui.live!==M||_inkSig!==sig) return; const k=M.atts.indexOf("loading"); if(k<0) return; M.atts[k]="image"; rerenderKeepCaret(); try{ syncSel(); }catch(e){} },3400); } }
 function renderStage(){
   const W=document.getElementById("pwrap"); const st=curState(); if(!st){ W.innerHTML=""; return; }
   W.innerHTML=`<svg class="lines" id="lines"></svg>${phoneHTML(st,ui.live,true)}`;
   /* attachment menu sits 8px above the composer, wherever the composer is (fake keyboard in the frame, real keyboard on the phone) */
-  placeUpMenu(); markShortMsgs();
+  placeUpMenu(); markShortMsgs(); attachInk();
   growInput(); fit(); placeBadges(); renderMinimap(); setTimeout(()=>{ try{ placeAgtDots(); updTpBadges(); }catch(e){} },30);
   const ch=$("#pwrap .p-chat"), ph=$("#pwrap .phone");
   if(ch){ ch.scrollTop=ch.scrollHeight;
@@ -540,7 +558,7 @@ document.getElementById("pwrap").addEventListener("click",e=>{
   else if(id==="pick-next"){ M.pickKind="docsel"; }
   else if(id==="pick-back"){ M.pickKind="doc"; }
   else if(id==="view-close"){ M.picker=false; M.focused=!!M.viewKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
-  else if(id==="pick-add"){ M.picker=false; const up=(M.pickType||"image")+"~"; M.atts.push(up); setTimeout(()=>{ const k=M.atts.indexOf(up); if(k<0) return; M.atts[k]=attBase(up); rerenderKeepCaret(); syncSel(); },1800); M.focused=!!M.menuKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
+  else if(id==="pick-add"){ M.picker=false; const up=(M.pickType||"image")+"~"; M.atts.push(up); setTimeout(()=>{ const k=M.atts.indexOf(up); if(k<0) return; M.atts[k]=attBase(up); rerenderKeepCaret(); syncSel(); },typeof MOTION!=="undefined"&&MOTION.has("ink-loader","known")?3400:1800); M.focused=!!M.menuKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
   else if(id==="send"){ if(M.waiting) return; const txt=M.text.trim(); if(!txt&&!M.atts.some(t=>t!=="loading"&&!t.endsWith("~"))) return;
     /* Learning Diary: chat history out of scope (Hannes 24.11) -> sending only resets the field, the empty state stays */
     if((ui.context||"")==="diary"){ M.text=""; M.atts=[]; M.focused=false; M.fs=false; M.stacked=false; M.thread=[]; saveThread(); try{document.activeElement&&document.activeElement.blur();}catch(e){} rerenderKeepCaret(); syncSel(); return; }
