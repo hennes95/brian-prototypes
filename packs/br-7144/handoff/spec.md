@@ -1,6 +1,6 @@
 # BR-7144 · Chat History Redesign — spec
 
-> Generated from the Feature Workbench at commit `0b7188f`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
+> Generated from the Feature Workbench at commit `1fbafb9`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
 
 ## Brief
 
@@ -302,6 +302,7 @@ Spec updates for the AI-generated elements (Jaap)
 ## Implementation
 
 - Design: [Figma](https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12117-80)
+- Copies: [Copies BR-7144](https://app.notion.com/p/422fca9f403c816d9971cc81818a8aa6)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm)
 - Animation Workbench: [Animation Workbench](https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq)
 - Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7144/flow/)
