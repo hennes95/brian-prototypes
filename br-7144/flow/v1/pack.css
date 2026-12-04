@@ -1,0 +1,271 @@
+/* BR-7144 pack styles: Brian Student app chat (Figma BR-7144 Design V1). Scoped to the prototype's own classes. */
+/* theme tokens per surface (phone and component cards) */
+.bx{--b-line:#3a3a3a;--b-bg:#fff;--b-ink:#3a3a3a;--b-muted:#858585;background:var(--b-bg);color:var(--b-ink);font:500 15px/1.4 var(--b-font)}  /* all chat text is body-md, 15px (R1) */
+.bx.dark{--b-bg:#3a3a3a;--b-ink:#fff;--b-muted:#b1b1b1}
+.bx b{font-weight:700}
+.bx button{font:inherit;color:inherit}
+
+/* native (prototype on a phone) */
+body.native .phone{position:fixed;left:0;top:var(--vvtop,0px);width:100vw;height:var(--vvh,100dvh);border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
+body.native .p-tabs{padding-top:10px;padding-bottom:26px;height:92px}
+body.native .p-status,body.native .home{display:none}
+body.native .phone.dark .ci{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+
+/* ============ PHONE ============ */
+.phone{width:402px;height:874px;border-radius:46px;box-shadow:0 0 0 10px #111,0 24px 60px rgba(0,0,0,.22);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.p-status{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 40px;font:600 15px/22px Inter,system-ui,sans-serif}
+.p-status svg{display:block}
+.home{height:22px;flex:none;display:grid;place-items:center}
+.home::after{content:"";width:134px;height:5px;border-radius:3px;background:currentColor}
+
+/* top bar (Navigation Top, COMPONENT UPDATE): Nucleo icons, bold title, 0.75 line at the bottom */
+.tb{flex:none;position:relative;padding-bottom:8px;background:var(--b-bg);z-index:2;transition:margin .2s ease}
+.tb-row{display:flex;align-items:center;padding:0 24px}
+.tb-row button{width:24px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center;flex:none;color:var(--b-ink)}
+.tb-row .t{flex:1;min-width:0;text-align:center;padding:12px 24px;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--b-ink);transform:scaleY(.75);transform-origin:0 100%}
+
+/* chat */
+.p-chat{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.p-chat::-webkit-scrollbar{display:none}
+.cx{display:flex;flex-direction:column;gap:8px;padding:16px 0 8px;min-height:100%;justify-content:flex-end;box-sizing:border-box}
+
+/* Chat_TutorMessage: full width, icon row below */
+.tm{display:flex;flex-direction:column;gap:12px;padding:12px 0 4px}
+.tp{padding:0 24px;display:flex;flex-direction:column;gap:8px}
+.tp p{margin:0}
+.tm .act{display:flex;gap:16px;padding-left:24px;height:16px}
+.tm .act button{border:0;background:none;padding:0;width:16px;height:16px;display:grid;place-items:center;color:var(--b-muted)}
+.tm .act svg{width:16px;height:16px}
+.tm .act svg path{stroke:currentColor}
+
+/* Chat_StudentMessage: indented, asset slot on top, workbook line under the answer */
+.sm{display:flex;flex-direction:column;align-items:flex-end;gap:16px;padding:12px 24px 12px 64px}
+.sm .ans{display:flex;flex-direction:column;gap:8px;width:fit-content;max-width:100%}
+.sm .ans .tx{max-width:100%}  /* width set by shrinkWrapMsg (pack.js) */
+.sm .tx{overflow-wrap:anywhere}
+.sm.short .ans{width:auto}
+.sm.short .tx{text-align:right}
+.wl{height:1px;background:var(--b-ink);transform:scaleY(.75);transform-origin:0 0}
+
+/* hairline helper: 1px border scaled to 0.75 */
+.th-img,.th-draw,.tag,.fld{position:relative}
+.th-img::before,.th-draw::before,.tag::before,.fld::before{content:"";position:absolute;left:0;top:0;width:133.334%;height:133.334%;border:1px solid var(--b-ink);transform:scale(.75);transform-origin:0 0;pointer-events:none;box-sizing:border-box;border-radius:inherit}
+.fld::before{border-color:#3a3a3a}
+
+/* assets (Figma Components 12495:98454) */
+.as{width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:8px}  /* caption closer to the preview (Hannes 23.11) */
+.cap{font:500 12px/1.4 var(--b-font);color:var(--b-muted);white-space:nowrap}
+.th{display:block;width:100%}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.th-img{height:179px;background:#fff;padding:4px 4px 16px;box-sizing:border-box;box-shadow:3px 3px 0 var(--b-ink)}  /* straight, no tilt (Hannes 23.11) */
+.th-img .ph{display:grid;place-items:center;width:100%;height:100%;overflow:hidden}
+/* drawing: frame line from CSS (0.75, like every attachment), the render's own 1px frame is cropped off; same 3px hard shadow (Hannes 23.11) */
+.th-draw{height:auto;aspect-ratio:320/188;background:#fff;box-shadow:3px 3px 0 var(--b-ink)}
+.th-draw img{object-fit:fill}
+.th-doc{aspect-ratio:321/183;position:relative}  /* page + fold drawn in docSVG (pack.js), as the Figma Document component */
+.docsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(3px 3px 0 var(--b-ink))}  /* fixed 3px shadow at every size, like the canvas (Hannes 23.11) */
+.docsvg .dsh{fill:var(--b-ink)}
+.docsvg .dln{fill:none;stroke:var(--b-ink);stroke-width:.75;vector-effect:non-scaling-stroke}
+.docsvg .dfold{fill:#fff;stroke:var(--b-ink);stroke-width:.75;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+/* document loading: dots inside the page, outside the folded corner; the outline and fold stay on top */
+.th-doc .dink{position:absolute;inset:0;clip-path:polygon(0 0,90.6% 0,90.6% 13.5%,98.8% 13.5%,98.8% 97.7%,0 97.7%);pointer-events:none}
+.th-doc .dink .ink{display:block;width:100%;height:100%}
+.spin{width:28px;height:28px;border-radius:50%;border:2px solid #fff;position:relative;box-sizing:border-box;flex:none}
+.spin::after{content:"";position:absolute;inset:4px;border-radius:50%;background:conic-gradient(#fff 0 25%,transparent 0);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin::after{animation:none}}
+/* two files side by side */
+.as-two{flex-direction:row;gap:8px;align-items:flex-start}
+.as-two .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.as-two .th-doc,.as-two .th-draw{height:auto;aspect-ratio:320/188}  /* both boxes the same height (Hannes 23.11) */
+/* more than two: overlapping stack, count below, "+n" badge above 4 */
+.as-more .stack{display:flex;align-items:flex-start;position:relative;padding-right:3px}
+.as-more .st{width:135px;flex:none;margin-right:-80px;height:84px;aspect-ratio:auto}
+.as-more .st.last{margin-right:0;padding:4px 4px 12px}
+.as-more .st:nth-child(even){margin-top:10px}  /* all the same height, shifted against each other like a fanned-out pile (Hannes 23.11) */
+.more-n{position:absolute;right:-2px;bottom:-14px;width:48px;height:48px;box-sizing:border-box;display:grid;place-items:center;background:var(--b-ink);color:var(--b-bg);border:4px solid var(--b-bg);background-clip:padding-box;font:800 16px/1 var(--b-font);z-index:2}  /* padding-box: no thin halo of the fill at the border's edge (Hannes 24.11) */
+
+/* date badge */
+.tagrow{display:flex;justify-content:center;padding:16px 0}
+.tag{font:700 12px/1.4 var(--b-font);padding:8px;line-height:1}
+
+/* citations (Figma 12487:126) */
+.cite{display:flex;flex-direction:column;gap:12px}
+.cite p{margin:0}
+.cq{display:flex;flex-direction:column;gap:8px}
+.qrow{display:flex;gap:8px;align-items:stretch}
+.qrow i{width:2px;flex:none;background:var(--b-ink)}
+.src{color:var(--b-muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.fns{display:flex;flex-direction:column;gap:4px;color:var(--b-muted)}
+.fn{display:flex;gap:8px}
+.fn span{font-size:inherit}
+
+/* Brian is generating */
+.bl{display:flex;align-items:center;gap:15px;padding:0 24px 16px}
+.bl img{width:40px;height:40px;border-radius:50%;display:block}
+.dots{display:flex;gap:4px}
+.dots i{width:6px;height:6px;border-radius:4px;background:var(--b-ink);animation:bl 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none}}
+
+/* input field as in the BR-7144 frames (the new field is BR-7147) */
+.ci{flex:none;display:flex;align-items:center;gap:8px;padding:4px 24px 8px;background:none;z-index:2;position:relative;margin-top:calc(-1 * var(--ci-h,68px))}  /* no container fill: only the + button and the field have one, the chat shows around them (Hannes 24.11) */
+.cx{padding-bottom:calc(8px + var(--ci-h,68px))}
+.ci .pl{width:32px;height:32px;border-radius:50%;border:0;padding:0;background:var(--b-ink);color:var(--b-bg);display:grid;place-items:center;flex:none}
+.ci .pl svg{width:16px;height:16px}
+.ci .pl svg path{stroke:currentColor}
+.fld{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#fff;border-radius:50px;padding:6px 6px 6px 12px}
+.fld input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 14px/1.4 var(--b-font);color:#3a3a3a;padding:4px}
+.fld input::placeholder{color:#858585}
+.fld .snd{width:30px;height:30px;border-radius:50%;border:0;padding:0;background:#3a3a3a;color:#fff;display:grid;place-items:center;flex:none}
+.fld .snd svg{width:16px;height:16px}
+/* tab bar with the angled top line */
+.p-tabs{height:92px;flex:none;margin-top:-12px;z-index:3;clip-path:polygon(0 11.2px,100% .2px,100% 100%,0 100%);display:flex;justify-content:center;gap:12px;padding-top:10px;padding-bottom:26px;box-sizing:border-box;position:relative;background:var(--b-bg)}
+.p-tabs .tline{position:absolute!important;left:0;top:0;width:100%;height:12px;color:var(--b-ink)}
+.p-tabs button{width:53px;height:53px;border:0;background:none;padding:0;display:grid;place-items:center;position:relative}
+.p-tabs .sel::before{content:"";position:absolute;left:3px;right:4px;bottom:6px;height:22px;border-radius:50%;background:radial-gradient(var(--b-ink) .9px,transparent 1.3px) 0 0/4px 4px;opacity:.55}
+.p-tabs svg{position:relative}
+.p-tabs + .home{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+
+/* scrolling back: bars fold away */
+.tb,.ci,.p-tabs{transition:margin .22s ease,opacity .22s ease}
+.phone.headhidden .tb{margin-top:-84px;opacity:0}
+.phone.cmphidden .ci{margin-bottom:-52px;opacity:0}
+.ci:has(+ .p-tabs){padding-bottom:20px}   /* the tab bar's angled top overlaps 12px; keep the field clear of it */
+.phone.cmphidden .ci:has(+ .p-tabs){margin-bottom:-64px}
+/* the tab bar stays when scrolling back; only the input field folds away (Hannes 23.11) */
+@media (prefers-reduced-motion:reduce){.tb,.ci,.p-tabs{transition:opacity .15s}}
+
+/* workbench only: highlight of the current section's component, notes */
+.ph-note{position:absolute;left:24px;right:24px;top:40%;border:1.5px dashed #9a9a9a;border-radius:12px;padding:14px;text-align:center;color:#6d6d6d;background:rgba(255,255,255,.95);font-size:14px;z-index:7}
+.ph-note b{display:block;color:#3a3a3a}
+
+/* ============ component view (pack-only toggle on the stage) ============ */
+
+/* mocked parts carry data-mock (for agents and the handoff); no visible marker (Hannes 23.11) */
+
+/* attachment viewer (variant D): dark header with ‹ › and "x of y files", today's page pill; folds away per R5 */
+.as:not(:has(.ld)){cursor:pointer}
+.vw{position:absolute;inset:0;z-index:20;background:#ececec;display:flex;flex-direction:column;overflow:hidden;transition:transform .22s ease,opacity .22s ease,border-radius .22s ease;animation:vwin .22s ease;touch-action:none}
+.vw.out{transform:translateY(40%) scale(.9);opacity:0}
+@keyframes vwin{from{transform:translateY(30px);opacity:0}}
+.vw-hd{position:absolute;left:0;right:0;top:0;z-index:2;background:#3a3a3a;color:#fff;border-bottom:.75px solid #fff;transition:transform .25s ease}
+.vw.eng .vw-hd{transform:translateY(-100%)}
+.vw-row{display:grid;grid-template-columns:92px 1fr 92px;align-items:center;min-height:48px;padding:0 14px 8px}
+.vw-nav{display:flex}.vw-x{display:flex;justify-content:flex-end}
+.vw-hd button{width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.vw-hd button:disabled{opacity:.3;cursor:default}
+.vw-t{text-align:center;min-width:0;display:flex;flex-direction:column;gap:0}
+.vw-n{font:700 16px/1.4 var(--b-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vw-s{font:400 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:.12px;color:#b1b1b1}  /* Other/caption */
+.vw-body{flex:1;overflow-y:auto;padding:108px 8px 96px;scrollbar-width:none;touch-action:pan-y}
+.vw-body::-webkit-scrollbar{display:none}
+.vw-in{display:flex;flex-direction:column;gap:12px;transition:transform .25s ease;transform-origin:50% 20%}
+.vw-in.from-r{animation:vwr .22s ease}.vw-in.from-l{animation:vwl .22s ease}
+@keyframes vwr{from{transform:translateX(40%);opacity:0}}@keyframes vwl{from{transform:translateX(-40%);opacity:0}}
+.vw-body.zoom .vw-in{transform:scale(1.7)}
+.vw-page{background:#fff;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.vw-page img{width:100%;display:block}
+.vw-lines{display:flex;flex-direction:column;gap:9px}.vw-lines i{display:block;height:7px;background:#e3e3e3;border-radius:2px}
+.vw-media{min-height:480px;display:grid;place-items:center}.vw-media img{max-width:100%;display:block;background:#fff}
+.vw-pill{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(58,58,58,.86);color:#bdbdbd;border-radius:999px;padding:10px 16px;font:500 16px/1 var(--b-font);z-index:2;pointer-events:none}
+.vw-pill b{color:#fff;font-weight:700}
+body.native .vw-hd{padding-top:env(safe-area-inset-top)}
+
+/* AI interactive element, card A (design file row 3) */
+.ia{position:relative;margin:16px 0 4px;background:var(--b-bg);box-shadow:3px 3px 0 var(--b-ink);padding:16px;display:flex;flex-direction:column;gap:16px}
+.ia::before{content:"";position:absolute;left:0;top:0;width:133.334%;height:133.334%;border:1px solid var(--b-ink);transform:scale(.75);transform-origin:0 0;pointer-events:none;box-sizing:border-box}
+.ia-hd{display:flex;align-items:flex-start;gap:12px}.ia-tt{flex:1;display:flex;flex-direction:column;gap:6px}
+.ia-lab{display:flex;align-items:center;gap:6px;font:700 12px/1.4 var(--b-font);color:var(--b-muted)}
+.ia-ttl{font-weight:700}
+.ia-x{border:0;background:none;color:var(--b-ink);padding:0;width:20px;height:20px;display:grid;place-items:center;cursor:pointer}
+.ia-gr{width:100%;height:auto;display:block;overflow:visible}
+.ia-g{stroke:var(--b-ink);stroke-width:.75;opacity:.15;vector-effect:non-scaling-stroke}
+.ia-ax{stroke:var(--b-ink);stroke-width:.75;vector-effect:non-scaling-stroke}
+.ia-ln{stroke:#75bbf9;stroke-width:3;fill:none;stroke-linecap:round;transition:d .15s ease}
+.ia-pt{fill:var(--b-ink)}.ia-t{font:500 12px var(--b-font);fill:var(--b-muted)}
+.ia-sl{display:flex;flex-direction:column;gap:12px}
+.ia input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:none;margin:0;cursor:pointer;touch-action:pan-y}
+.ia input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--b-bg);box-shadow:inset 0 0 0 .75px var(--b-ink)}
+.ia input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;background:#75bbf9;box-shadow:inset 0 0 0 .75px #3a3a3a,2px 2px 0 var(--b-ink)}
+.ia input[type=range]::-moz-range-track{height:6px;background:var(--b-bg);border:.75px solid var(--b-ink)}
+.ia input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:0;background:#75bbf9;border:.75px solid #3a3a3a;box-shadow:2px 2px 0 var(--b-ink)}
+.ia-note{font:500 12px/1.4 var(--b-font);color:var(--b-muted)}
+
+/* ink dots loader (B / B∞), drawn in ink on the attachment's white surface in light and dark */
+.ink{display:block;width:100%;height:100%;background-color:#fff;background-image:radial-gradient(#3a3a3a .8px,transparent 1.1px);background-size:6px 6px}
+.ink.d2{background-image:radial-gradient(#3a3a3a 1.1px,transparent 1.4px);background-size:5px 5px}
+.ink.d3{background-image:radial-gradient(#3a3a3a 1.3px,transparent 1.7px);background-size:4px 4px}
+.ink.d4{background-image:radial-gradient(#3a3a3a 1.5px,transparent 1.9px);background-size:3px 3px}
+.ink.inf{animation:inkinf 2.4s steps(1,end) infinite alternate}
+@keyframes inkinf{0%{background-image:radial-gradient(#3a3a3a .8px,transparent 1.1px);background-size:6px 6px}25%{background-image:radial-gradient(#3a3a3a 1.1px,transparent 1.4px);background-size:5px 5px}50%{background-image:radial-gradient(#3a3a3a 1.3px,transparent 1.7px);background-size:4px 4px}75%,100%{background-image:radial-gradient(#3a3a3a 1.5px,transparent 1.9px);background-size:3px 3px}}
+@media (prefers-reduced-motion:reduce){.ink.inf{animation:none;background-image:radial-gradient(#3a3a3a 1.1px,transparent 1.4px);background-size:5px 5px}}
+/* canvas + document: dots keep a little room from the line (Hannes 23.11), less than the photo's frame padding */
+.th-draw .ink,.th-doc .dink .ink{padding:2px;box-sizing:border-box;background-color:transparent;background-clip:content-box;background-origin:content-box}
+.th-draw.ld{background:#fff}
+
+/* no lone words at the end of a paragraph: the browser balances the last lines (Hannes 24.11) */
+.phone{text-wrap:pretty}
+
+/* attachment visuals are white paper: their outline and fold stay ink (#3a3a3a) on light AND dark surfaces, only the outer shadow flips to white (Figma 12807-60956, Hannes 24.11) */
+.th-img::before,.th-draw::before{border-color:var(--b-line)}
+.docsvg .dln,.docsvg .dfold{stroke:var(--b-line)}
+.docsvg .dsh{fill:var(--b-line)}
+
+/* stack with +N: a bit more room to the caption, the badge's thick border in the chat colour cuts it out of the pile (Hannes 24.11) */
+.as-more:has(.more-n){gap:16px}
+
+/* text-less message: the line sits close under the attachment (Hannes 25.11) */
+.sm:not(:has(.ans .tx)){gap:12px}
+.sm:not(:has(.ans .tx)) .ans{width:100%}
+
+/* variant "No attachment subtitles" (Hannes 26.11): name/info lines under attachments hidden; loading still shows through the ink dots, the +N badge still counts */
+.phone.nocap .as .cap{display:none}
+.phone.nocap .as-more:has(.more-n){padding-bottom:2px}  /* the +N badge hangs below the stack; spacing to the text optically like the 4-file message (Hannes 26.11) */
+
+/* v3 page tag (Hannes 26.11): documents show their page count in a small tag, bottom right on the page */
+.th-doc .pg{display:none}
+.phone.pagetag .th-doc .pg{display:block;position:absolute;right:12px;bottom:10px;z-index:1;background:#fff;color:#3a3a3a}  /* same look as the date badge (.tag), Hannes 26.11; sits on the white page, so it stays ink on white in dark chats too */
+.phone.pagetag .th-doc .pg::before{border-color:#3a3a3a}
+/* v4 portrait (Hannes 26.11): A4 upright, photo in portrait; canvas stays landscape */
+.phone.portrait .as-doc .th-doc{width:170px;aspect-ratio:170/240}
+.phone.portrait .as-image .th-img{width:180px;height:240px}
+.phone.portrait .th-doc .dink{clip-path:polygon(0 0,82.4% 0,82.4% 10.3%,97.4% 10.3%,97.4% 98.2%,0 98.2%)}
+.phone.portrait .as-two{justify-content:flex-end}
+.phone.portrait .as-two .col{flex:none}
+.phone.portrait .as-two .col:first-child{width:85px}
+.phone.portrait .as-two .th-doc{width:85px;height:120px;aspect-ratio:auto}
+.phone.portrait .as-two .th-draw{height:120px;width:auto;aspect-ratio:320/188}
+.phone.portrait .as-more .st.th-doc{width:60px;margin-right:-22px}
+.phone.portrait .as-more .st.last{width:66px}
+
+/* v5 square (Hannes 27.11): every attachment preview is a square; content cropped to fill (document from the top of the page) */
+.phone.square .as:not(.as-two):not(.as-more) > .th{width:200px;height:200px;aspect-ratio:auto}
+.phone.square .th-img img{object-fit:cover}
+.phone.square .th-draw img{object-fit:contain}  /* canvas: the whole drawing stays visible on the square sheet */
+.phone.square .th-doc .dink{clip-path:polygon(0 0,85% 0,85% 12.4%,97.8% 12.4%,97.8% 97.9%,0 97.9%)}
+.phone.square .as-two{justify-content:flex-end}
+.phone.square .as-two .col{flex:none;width:140px}
+.phone.square .as-two .th-doc,.phone.square .as-two .th-draw{width:140px;height:140px;aspect-ratio:auto}
+.phone.square .as-more .st{width:84px;height:84px;margin-right:-36px}
+.phone.square .as-more .st.last{margin-right:0}
+
+/* page tag with icon (Hannes 01.12) */
+.th-doc .pg.tag{align-items:center;gap:4px}
+.phone.pagetag .th-doc .pg{display:flex}
+/* file without a preview (Hannes 01.12): small square blank page with fold; the name stays below even in variants without subtitles */
+.as-file .th-file{width:84px;height:84px;aspect-ratio:auto}
+.phone.nocap .as-file .cap{display:block}
+.phone.square .as.as-file > .th.th-file{width:84px;height:84px}
+
+/* file type inside the blank page, like the BR-7147 "No preview" miniature (bold body-md, centered low on the page); name closer to the page (Hannes 01.12) */
+.th-file .fx{position:absolute;left:0;right:4px;top:calc(50% - 2px);transform:translateY(-50%);text-align:center;font:700 15px/1 var(--b-font);color:#3a3a3a;letter-spacing:0}
+.as.as-file{gap:4px}
+
+/* transitions (shell 1.1.13): hooks for the ink-loader Default */
+[data-ink]{cursor:pointer}
+.th-img .ph,.th-draw[data-ink]{position:relative}
+[data-ink-surf]{position:absolute;inset:0;pointer-events:none}
+[data-ink-surf] canvas{display:block;width:100%;height:100%}

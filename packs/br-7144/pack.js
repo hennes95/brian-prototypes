@@ -18,7 +18,7 @@ const PACK={
     {label:"Handoff", name:"added at handover", url:""}],
   protoUrl:"https://hennes95.github.io/brian-prototypes/br-7144/flow/",
   dbDoc:"workbench/br-7144", lsKey:"wb-br7144",
-  ui:{sel:{kind:"state",mode:"layout",state:"layout-msgs"},variant:"v4-portrait",context:"tutor"},
+  ui:{sel:{kind:"state",mode:"layout",state:"layout-msgs"},variant:"v6-orig",context:"tutor"},
   protoStartKind:"layout"
 };
 
@@ -80,7 +80,7 @@ const DEFAULT = {
     +`<ul><li>${ai("Top bar gets shorter; title and icons follow the design system (Figma COMPONENT UPDATE)")}</li></ul>`}]}
  ]
 };
-const VARIANTS=[{id:"v4-portrait",name:"Portrait documents & photos"},{id:"v5-square",name:"Square visuals"}];  /* v5: every attachment preview square, page tag, no subtitles (Hannes 27.11) */
+const VARIANTS=[{id:"v6-orig",name:"Original format + max height"},{id:"v4-portrait",name:"Portrait documents & photos"},{id:"v5-square",name:"Square visuals"}];  /* v6 (V2, review with Ralph 03.12.): every preview keeps its real format, scaled down above a max height */  /* v5: every attachment preview square, page tag, no subtitles (Hannes 27.11) */
 /* Archived 26.11 (Hannes): Design V1 (subtitles under every attachment). Code stays, so it still renders if put back into VARIANTS. */
 const VARIANTS_ARCHIVED=[{id:"v1",name:"Design V1",figma:FIG("12117-83")},{id:"v2-nocap",name:"No attachment subtitles"},{id:"v3-pagetag",name:"Page count tag on documents"}];  /* v2, v3 archived 01.12 (Hannes): only portrait and square stay */  /* v3: no subtitles, documents carry their page count as a tag (Hannes 26.11); v4: A4 upright and a portrait photo (Hannes 26.11) */  /* exploration (Hannes 26.11): how much do the name/info lines under attachments add? */
 const CONTEXTS=[
@@ -169,9 +169,12 @@ const LOADCAP={image:"Image · loading…",drawing:"Canvas · loading…",doc:"D
    a folded triangle in that corner, thin outline and a hard shadow on page and fold. The image is the component's own image fill. */
 let docN=0;
 const PORTRAIT=()=>ui.variant==="v4-portrait";
+const ORIG=()=>ui.variant==="v6-orig";
+const MAXH=200;  /* v6: max preview height (px); above it a preview scales down as a whole (Hannes & Ralph 03.12.) */
 function docSVG(loading){
   if(PORTRAIT()) return docSVGp(loading);
   if(ui.variant==="v5-square") return docSVGp(loading,200,200);
+  if(ORIG()) return docSVGp(loading,Math.round(MAXH*210/297),MAXH,false,21);  /* A4 upright at the max height */
   const id="dpc"+(++docN), page="M0 0H291.1L316.5 24.8L317.1 178.8H0Z";
   return `<svg class="docsvg" viewBox="0 0 321 183" preserveAspectRatio="none" ${loading?'aria-hidden="true"':'role="img" aria-label="Document"'}>
     <defs><clipPath id="${id}"><path d="${page}"/></clipPath></defs>
@@ -275,13 +278,13 @@ const TABS=`<div class="p-tabs"><svg class="tline" viewBox="0 0 402 12" preserve
 /* ================= phone ================= */
 let THREAD=[], WAITING=false;   // what the student adds in the prototype (kept across screens; "new chat" resets)
 function phoneHTML(st,live={},interactive=true){
-  if(!VARIANTS.some(v=>v.id===ui.variant)&&!(VARIANTS_ARCHIVED.some(v=>v.id===ui.variant)&&ui._showArchived)) ui.variant="v4-portrait";
+  if(!VARIANTS.some(v=>v.id===ui.variant)&&!(VARIANTS_ARCHIVED.some(v=>v.id===ui.variant)&&ui._showArchived)) ui.variant="v6-orig";
   KIND=st?kindOf(st):"layout"; spkDone=false; wlDone=false;
   const dark=isDarkCtx(ui.context), tab=!dark;
   const items=interactive&&(THREAD.length||WAITING)?CHAT.filter(m=>m.t!=="brian"):CHAT;   // the scripted "Brian is generating" only ends the scripted chat
   const extra=interactive?THREAD.map(m=>itemHTML(m,dark)).join("")+(WAITING?brianHTML(""):""):"";
   const bp=KIND==="tablet"||KIND==="desktop";
-  return `<div class="phone bx ${dark?"dark":""}${ui.variant!=="v1"?" nocap":""}${["v3-pagetag","v4-portrait","v5-square"].includes(ui.variant)?" pagetag":""}${ui.variant==="v5-square"?" square":""}${ui.variant==="v4-portrait"?" portrait":""}">
+  return `<div class="phone bx ${dark?"dark":""}${ui.variant!=="v1"?" nocap":""}${["v3-pagetag","v4-portrait","v5-square","v6-orig"].includes(ui.variant)?" pagetag":""}${ui.variant==="v5-square"?" square":""}${ui.variant==="v4-portrait"?" portrait":""}${ORIG()?" orig":""}">
     ${STATUS}${topbarHTML(dark)}
     <div class="p-chat"><div class="cx">${items.map(m=>itemHTML(m,dark)).join("")}${extra}</div></div>
     ${composerHTML()}${tab?TABS:`<div class="home"></div>`}
@@ -461,3 +464,6 @@ function wireViewer(v){
 
 /* ================= stable element numbers ================= */
 const EL_ORDER=["menu","help","close","newchat","speaker","wline","att-image","att-drawing","att-doc","att-multi","att-loading","cite-source","cite-foot","interactive","date","brian"];
+
+/* ticket versions (V1 frozen, V2 current; pilot copied from BR-6891, 04.12.) */
+(function(){ const s=document.createElement("script"); s.src=(window.WB_VERSION?"../":"")+"versions.js"; if(!window.WB_VERSION) document.head.appendChild(s); })();
