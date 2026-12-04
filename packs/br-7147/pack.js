@@ -8,7 +8,8 @@ const PACK={
   animations:{upload:[{name:"Ink-dot loader (BR-7144)", anim:"ink-loader", url:"https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq"}]},
   transitions:[
     {id:"upload-wait", mode:"upload", from:"u-att", to:"u-att", anim:"ink-loader", kind:"unknown", trigger:"enter", label:"Upload, progress unknown"},
-    {id:"upload-known", mode:"upload", from:"u-att-known", to:"u-att", anim:"ink-loader", kind:"known", trigger:"enter", label:"Upload, progress known (picked file)"}],
+    {id:"upload-known", mode:"upload", from:"u-att-known", to:"u-att", anim:"ink-loader", kind:"known", trigger:"enter", label:"Upload, progress known (picked file)"},
+    {id:"upload-medium", mode:"upload", from:"u-att-medium", to:"u-att", anim:"ink-loader-min", kind:"known", trigger:"enter", label:"Upload done soon after the loader showed (minimum time)"}],
   links:[ /* link hub (Implementation), from pack.json → links */
     {label:"Design", name:"Figma · FLOW 2", url:"https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183097"},
     {label:"Copies", name:"Copies BR-7147", url:"https://app.notion.com/p/424fca9f403c81cd9caec23dc3d0acde"},
@@ -341,7 +342,7 @@ function phoneHTML(st,live={},interactive=true){
     </div>`}
     ${(()=>{ const plus=`<button class="c-plus" ${el("plus","Add attachment (+)")} aria-label="Add attachment">${I.plus(inv?(dark?"#fff":"#2f2f2f"):(v==="pill"&&!dark?"#fff":ink))}</button>`;
       const right=canSend?`<button class="c-right send ${q.typing?"inactive":""}" ${el("send","Send")} aria-label="Send" ${q.typing?'aria-disabled="true"':""}>${I.send}</button>`:`<button class="c-right" ${el("mic","Voice input (reserved)")} aria-label="Voice input">${I.mic}<span class="resv"></span></button>`;
-      const body=`<div class="c-body">${q.attach?`<div class="c-att">${q.attach.map((t,i)=>`<span class="att ${attCls(t).split(" ").map((c,j)=>j?c:"a-"+c).join(" ")}"><span class="acard" data-open="${i}"${attCls(t).includes("a-up")&&typeof MOTION!=="undefined"&&MOTION.has("ink-loader")?" data-ink":""} role="button" aria-label="${(ATT_NAME[attBase(t)]||t)+(attCls(t).includes("a-up")?", uploading":"")}">${attHTML(t)}</span><button class="rm" data-rm="${i}" ${el("att-rm-"+i,"Remove attachment "+(i+1))} aria-label="Remove attachment">${nuc("Close",12)}</button></span>`).join("")}</div>`:""}<textarea rows="1" placeholder="${quiz?"Something unclear?":disc?"Post a question":diary?"What went well today?":"Ask anything"}" aria-label="Message" ${el("field","Text field")} ${interactive?"":"tabindex=-1"}>${esc(q.text)}</textarea></div>`;
+      const body=`<div class="c-body">${q.attach?`<div class="c-att">${q.attach.map((t,i)=>`<span class="att ${attCls(t).split(" ").map((c,j)=>j?c:"a-"+c).join(" ")}${ui.live&&ui.live.fadeIn===i?" a-fadein":""}"><span class="acard" data-open="${i}"${attCls(t).includes("a-up")&&typeof MOTION!=="undefined"&&MOTION.has("ink-loader")?" data-ink":""} role="button" aria-label="${(ATT_NAME[attBase(t)]||t)+(attCls(t).includes("a-up")?", uploading":"")}">${attHTML(t)}</span><button class="rm" data-rm="${i}" ${el("att-rm-"+i,"Remove attachment "+(i+1))} aria-label="Remove attachment">${nuc("Close",12)}</button></span>`).join("")}</div>`:""}<textarea rows="1" placeholder="${quiz?"Something unclear?":disc?"Post a question":diary?"What went well today?":"Ask anything"}" aria-label="Message" ${el("field","Text field")} ${interactive?"":"tabindex=-1"}>${esc(q.text)}</textarea></div>`;
       /* spec (Typing): on focus, + and mic move below the text, the field spans the message width and gets a border */
       /* Figma 12596:173965: while the text fits on one line, the field stays in one row between + and mic/send; it underlines what is typed (solid) on a dashed line. Only when it no longer fits do + and send move below. */
       const uline=`<span class="uline" aria-hidden="true"><i style="width:${Math.min(Math.ceil(textW(q.text||""))+4,inlineFieldW()+8)}px"></i></span>`;
@@ -405,18 +406,26 @@ function placeUpMenu(){ const W=document.getElementById("pwrap"); if(!W) return;
   um.style.bottom="auto"; um.style.top=Math.round(top)+"px"; um.style.left=Math.round((B.right-P.left)/s+8)+"px"; um.style.maxWidth=`calc(100% - ${((B.right-P.left)/s+8+12)}px)`; }
 /* ink loader: plays while an attachment uploads. Typing re-renders the phone, so the running loader's nodes are moved into the new render
    instead of restarting the animation; it only (re)starts when the set of uploading attachments changes. */
+/* Fast uploads (BR-7144 edge case, Hannes 04.12): done within INK_DELAY → no loader, the file fades in; once the dots show they stay
+   INK_MIN, then the file snaps in. "ink-loader-min" = the BR-7144 Default with the known fill shortened to INK_MIN (registered as the bundle loads). */
+const INK_DELAY=300, INK_MIN=800, UP_SPEEDS=[["fast","Fast (0.2 s)",200],["medium","Medium (0.6 s)",600],["slow","Slow",null]];
+(function(){ let rt; try{ Object.defineProperty(window,"MWB_RUNTIME",{configurable:true,get(){ return rt; },set(v){ rt=v; const reg=v.register.bind(v);
+  v.register=(id,def)=>{ reg(id,def); if(id==="ink-loader"){ const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals})); } }; }}); }catch(e){} })();
+function upSpeedBar(){ const S=document.getElementById("stage"); if(!S) return; let b=document.getElementById("upspeed"); const st=curState(), show=!!st&&st.id.startsWith("u-");
+  if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; upSpeedBar(); }); }
+  const cur=ui.upSpeed||"slow"; b.style.display=show?"":"none"; b.innerHTML=`<span>Upload speed</span>`+UP_SPEEDS.map(([id,n])=>`<button data-sp="${id}" class="${id===cur?"on":""}">${n}</button>`).join(""); }
 let _inkSig="", _inkNodes=[];
 function attachInk(){ if(typeof MOTION==="undefined") return; const ph=$("#pwrap .phone"); if(!ph) return;
   const now=[...ph.querySelectorAll(".acard[data-ink]")], sig=(ui.live&&ui.live.atts||[]).filter(t=>t==="loading"||t.endsWith("~")).join(",")+"|"+ui.variant+"|"+ui.context;
   if(sig===_inkSig&&now.length&&_inkNodes.length===now.length){ now.forEach((n,i)=>n.replaceWith(_inkNodes[i])); return; }
-  _inkSig=sig; _inkNodes=now; MOTION.attach(ph, !now.length?"":(ui.live.atts||[]).some(t=>t.endsWith("~"))?"u-att-known":"u-att");
+  _inkSig=sig; _inkNodes=now; MOTION.attach(ph, !now.length?"":(ui.live.atts||[]).some(t=>t.endsWith("~"))?(ui.live.upMin?"u-att-medium":"u-att-known"):"u-att");
   /* the unknown loader ends with the file arriving (BR-7144 Default): then the attachment counts as uploaded, so send turns active */
   if(now.length&&(ui.live.atts||[]).includes("loading")){ const M=ui.live; setTimeout(()=>{ if(ui.live!==M||_inkSig!==sig) return; const k=M.atts.indexOf("loading"); if(k<0) return; M.atts[k]="image"; rerenderKeepCaret(); try{ syncSel(); }catch(e){} },3400); } }
 function renderStage(){
   const W=document.getElementById("pwrap"); const st=curState(); if(!st){ W.innerHTML=""; return; }
   W.innerHTML=`<svg class="lines" id="lines"></svg>${phoneHTML(st,ui.live,true)}`;
   /* attachment menu sits 8px above the composer, wherever the composer is (fake keyboard in the frame, real keyboard on the phone) */
-  placeUpMenu(); markShortMsgs(); attachInk();
+  placeUpMenu(); markShortMsgs(); attachInk(); upSpeedBar();
   growInput(); fit(); placeBadges(); renderMinimap(); setTimeout(()=>{ try{ placeAgtDots(); updTpBadges(); }catch(e){} },30);
   const ch=$("#pwrap .p-chat"), ph=$("#pwrap .phone");
   if(ch){ ch.scrollTop=ch.scrollHeight;
@@ -558,7 +567,12 @@ document.getElementById("pwrap").addEventListener("click",e=>{
   else if(id==="pick-next"){ M.pickKind="docsel"; }
   else if(id==="pick-back"){ M.pickKind="doc"; }
   else if(id==="view-close"){ M.picker=false; M.focused=!!M.viewKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
-  else if(id==="pick-add"){ M.picker=false; const up=(M.pickType||"image")+"~"; M.atts.push(up); setTimeout(()=>{ const k=M.atts.indexOf(up); if(k<0) return; M.atts[k]=attBase(up); rerenderKeepCaret(); syncSel(); },typeof MOTION!=="undefined"&&MOTION.has("ink-loader","known")?3400:1800); M.focused=!!M.menuKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
+  else if(id==="pick-add"){ M.picker=false; const base=M.pickType||"image", sp=UP_SPEEDS.find(x=>x[0]===(ui.upSpeed||"slow")), ms=sp[2];
+    const done=(k)=>{ if(k<0) return; M.atts[k]=base; M.upMin=false; rerenderKeepCaret(); syncSel(); };
+    if(ms!=null&&ms<=INK_DELAY){ setTimeout(()=>{ M.atts.push(base); M.fadeIn=M.atts.length-1; rerenderKeepCaret(); syncSel(); setTimeout(()=>{ M.fadeIn=null; },400); },ms); }   /* fast: no loader, the file fades in */
+    else if(ms!=null){ const up=base+"~"; setTimeout(()=>{ M.upMin=true; M.atts.push(up); rerenderKeepCaret(); syncSel(); setTimeout(()=>done(M.atts.indexOf(up)),Math.max(INK_MIN,ms-INK_DELAY)); },INK_DELAY); }   /* medium: dots from 0.3 s, at least 0.8 s */
+    else { const up=base+"~"; M.atts.push(up); setTimeout(()=>done(M.atts.indexOf(up)),typeof MOTION!=="undefined"&&MOTION.has("ink-loader","known")?3400:1800); }
+    M.focused=!!M.menuKbd; rerenderKeepCaret(M.focused); syncSel(); return; }
   else if(id==="send"){ if(M.waiting) return; const txt=M.text.trim(); if(!txt&&!M.atts.some(t=>t!=="loading"&&!t.endsWith("~"))) return;
     /* Learning Diary: chat history out of scope (Hannes 24.11) -> sending only resets the field, the empty state stays */
     if((ui.context||"")==="diary"){ M.text=""; M.atts=[]; M.focused=false; M.fs=false; M.stacked=false; M.thread=[]; saveThread(); try{document.activeElement&&document.activeElement.blur();}catch(e){} rerenderKeepCaret(); syncSel(); return; }

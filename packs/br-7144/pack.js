@@ -8,7 +8,10 @@ const PACK={
   /* transitions (shell 1.1.13): placeholder = the CSS ink below; the animation workbench's Default replaces it (Hannes 01.12) */
   transitions:[
     {id:"upload-wait", mode:"assets", from:"as-loading", to:"as-image", anim:"ink-loader", kind:"unknown", trigger:"enter", label:"Upload, progress unknown"},
-    {id:"upload-known", mode:"assets", from:"as-loading", to:"as-image", anim:"ink-loader", kind:"known", trigger:"tap", label:"Upload, progress known (tap the attachment)"}],
+    {id:"upload-known", mode:"assets", from:"as-loading", to:"as-image", anim:"ink-loader", kind:"known", trigger:"tap", label:"Upload, progress known (tap the attachment)"},
+    /* upload speed "Medium" (Fast uploads edge case, Hannes 04.12): same Default, known fill shortened to the minimum time */
+    {id:"upload-wait-min", mode:"assets", from:"as-loading-medium", to:"as-image", anim:"ink-loader-min", kind:"unknown", trigger:"enter", label:"Upload, progress unknown (speed Medium)"},
+    {id:"upload-known-min", mode:"assets", from:"as-loading-medium", to:"as-image", anim:"ink-loader-min", kind:"known", trigger:"tap", label:"Upload done soon after the loader showed: minimum time (tap the attachment)"}],
   links:[ /* link hub (Implementation), from pack.json → links */
     {label:"Design", name:"Figma · BR-7144", url:"https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12117-80"},
     {label:"Copies", name:"none yet", url:""},
@@ -213,7 +216,20 @@ function thumb(k,loading,cls=""){
   if(k==="drawing") return `<span class="th th-draw ${cls} ${ld?"ld":""}">${ld?ink(loading):`<img src="assets/drawing.png" alt="Canvas">`}</span>`;
   return `<span class="th th-doc ${cls} ${ld?"ld":""}">${docSVG(ld)}${ld?`<span class="dink">${ink(loading)}</span>`:""}${!ld&&!cls.includes("st")?`<span class="pg tag" aria-label="3 pages">${PG_IC}3</span>`:""}</span>`;
 }
+/* Fast uploads (edge case, Hannes 04.12): done within INK_DELAY → no loader, the file fades in; once the dots show they stay at least
+   INK_MIN, then the file snaps in. "ink-loader-min" = the Default with the known fill shortened to INK_MIN (registered as the bundle loads).
+   The stage switch "Upload speed" picks what a tap on the uploading attachment shows: Fast = file fades in, Medium = minimum time, Slow = full fill. */
+const INK_DELAY=300, INK_MIN=800, UP_SPEEDS=[["fast","Fast (0.2 s)"],["medium","Medium (0.6 s)"],["slow","Slow"]];
+(function(){ let rt; try{ Object.defineProperty(window,"MWB_RUNTIME",{configurable:true,get(){ return rt; },set(v){ rt=v; const reg=v.register.bind(v);
+  v.register=(id,def)=>{ reg(id,def); if(id==="ink-loader"){ const vals=Object.assign({},def.values); ["1","2","3"].forEach(n=>{ vals["durKnown"+n]=INK_MIN; }); reg("ink-loader-min",Object.assign({},def,{values:vals})); } }; }}); }catch(e){} })();
+function upSpeedBar(){ const S=document.getElementById("stage"); if(!S) return; let b=document.getElementById("upspeed"); const show=!!$("#pwrap .as-up");
+  if(!b){ b=document.createElement("div"); b.id="upspeed"; S.appendChild(b); b.addEventListener("click",e=>{ const x=e.target.closest("[data-sp]"); if(!x) return; ui.upSpeed=x.dataset.sp; renderStage(); }); }
+  const cur=ui.upSpeed||"slow"; b.style.display=show?"":"none"; b.innerHTML=`<span>Upload speed</span>`+UP_SPEEDS.map(([id,n])=>`<button data-sp="${id}" class="${id===cur?"on":""}">${n}</button>`).join(""); }
 function assetHTML(a,g){
+  if(a.loading&&(ui.upSpeed||"slow")==="fast") return assetHTML(Object.assign({},a,{loading:false}),g).replace('class="as ','class="as as-up as-fadein ');
+  if(a.loading) return assetHTML0(a,g).replace('class="as ','class="as as-up ');
+  return assetHTML0(a,g); }
+function assetHTML0(a,g){
   const id=a.loading?"att-loading":a.k==="two"||a.k==="more"?"att-multi":"att-"+a.k;
   const label=a.loading?"Attachment, loading":{image:"Image attachment",drawing:"Canvas attachment",doc:"Document attachment",file:"File without preview",two:"Two attachments",more:"Several attachments"}[a.k];
   const at=el(id,label,g);
@@ -306,7 +322,8 @@ function renderStage(){
   /* viewer screens: show the viewer on an example (canvas: the doc + canvas message, on the canvas; files: the stack of several files) */
   const vk=kindOf(st); if(!proto&&/^viewer-/.test(vk)){ const as=$(vk==="viewer-canvas"?"#pwrap .as-two":"#pwrap .as-more")||$("#pwrap .as-image"); if(as) openViewer(as,vk==="viewer-canvas"?as.querySelectorAll(".col")[1]:null); }
   /* the uploading file sits in the thread on every screen, so its transitions play wherever it shows, not only on Loading (Hannes 04.12.) */
-  if(typeof MOTION!=="undefined"){ const ph=$("#pwrap .phone"); MOTION.attach(ph, ph&&ph.querySelector("[data-ink]")?"as-loading":st.id); }   /* transitions out of this state (shell 1.1.13) */
+  if(typeof MOTION!=="undefined"){ const ph=$("#pwrap .phone"); MOTION.attach(ph, ph&&ph.querySelector("[data-ink]")?((ui.upSpeed||"slow")==="medium"?"as-loading-medium":"as-loading"):st.id); }
+  upSpeedBar(); document.querySelectorAll("#pwrap .as-fadein").forEach(n=>n.addEventListener("click",()=>{ n.classList.remove("as-fadein"); void n.offsetWidth; n.classList.add("as-fadein"); }));   /* transitions out of this state (shell 1.1.13) */
   placeBadges(); renderMinimap(); setTimeout(()=>{ try{ placeAgtDots(); updTpBadges(); }catch(e){} },30);
 }
 function wireChat(kind,proto){

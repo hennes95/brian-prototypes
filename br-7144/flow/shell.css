@@ -333,3 +333,7 @@ span.ai.thcur{background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 3
 .apop{width:280px;display:flex;flex-direction:column;gap:6px}
 .apop label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
 .apop select{flex:1;max-width:190px;font:12px var(--ui);border:1px solid #f0c000;border-radius:6px;background:#fffdf0;color:#3d3200;padding:2px 4px}
+
+/* 1.1.14 animation link next to a screen name */
+.sec-h .sanim{font:500 12px var(--ui);color:var(--accent);text-decoration:none;white-space:nowrap}
+.sec-h .sanim:hover{text-decoration:underline}

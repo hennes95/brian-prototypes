@@ -118,3 +118,35 @@
     if (ch){ save(); try{ updateCounters(); syncAgtHash(); }catch(e){} } }catch(e){} }, 12000);
   let n = 0; const t = setInterval(async ()=>{ if (await start() || ++n > 60) clearInterval(t); }, 500);   /* round 2 was applied directly in the database (04.12.); running it in the page raced with live edits */
 })();
+
+/* New-version bar (BR-7144 pilot 04.12.; for every workbench: retro item "Open workbench tabs keep running old code after a publish").
+   At each publish Claude writes the build id to the database (meta/build). An open tab with an older build reloads by itself when
+   you're not in the middle of something (keeping screen and scroll), otherwise it shows a small bar "New version · Reload". */
+(function(){
+  if (window.WB_VERSION) return;
+  const KEY = "wb-br7144-resume", TRIED = "wb-br7144-reload-tried";
+  /* after a reload: back to the same screen and scroll position */
+  try{ const r = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (r){ sessionStorage.removeItem(KEY);
+    const go = ()=>{ if (typeof ui === "undefined" || typeof render !== "function") return setTimeout(go, 300);
+      try{ if (r.sel) ui.sel = r.sel; if (r.variant) ui.variant = r.variant; render(true); renderStage();
+        setTimeout(()=>{ const sc = document.getElementById("edscroll"); if (sc) sc.scrollTop = r.scroll || 0; }, 300); }catch(e){} };
+    setTimeout(go, 1200); } }catch(e){}
+  const busy = ()=>{ const a = document.activeElement;
+    return !!(document.querySelector(".thpop,.cpop,#agtpop") || (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))); };
+  function bar(){ if (document.getElementById("wbNewBar")) return;
+    const b = document.createElement("div"); b.id = "wbNewBar";
+    b.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483600;display:flex;gap:10px;align-items:center;background:#1c1c1e;color:#fff;border-radius:10px;padding:8px 10px 8px 14px;font:500 13px/1.3 var(--ui,system-ui);box-shadow:0 6px 20px rgba(0,0,0,.25)";
+    b.innerHTML = '<span>New version</span><button type="button" style="border:0;border-radius:7px;padding:5px 10px;background:#fff;color:#000;font:600 12px var(--ui,system-ui);cursor:pointer">Reload</button>';
+    b.querySelector("button").addEventListener("click", reload); document.body.appendChild(b); }
+  function reload(){ try{ const sc = document.getElementById("edscroll");
+      sessionStorage.setItem(KEY, JSON.stringify({ sel: ui.sel, variant: ui.variant, scroll: sc ? sc.scrollTop : 0 })); }catch(e){}
+    location.reload(); }
+  let latest = null, timer = 0;
+  function check(){ if (!latest || !window.WB_BUILD || latest <= window.WB_BUILD) return;
+    let tried = null; try{ tried = sessionStorage.getItem(TRIED); }catch(e){}
+    if (tried === latest){ bar(); return; }   /* a reload didn't bring it (artifact still serving the old version): only offer it */
+    if (busy()){ bar(); clearTimeout(timer); timer = setTimeout(check, 4000); return; }
+    try{ sessionStorage.setItem(TRIED, latest); }catch(e){} reload(); }
+  const wait = setInterval(()=>{ if (typeof DB === "undefined" || !DB) return; clearInterval(wait);
+    try{ DB.doc("meta/build").onSnapshot(snap=>{ const d = unwrap(snap); latest = d && d.id || null; check(); }); }catch(e){} }, 500);
+})();

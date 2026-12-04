@@ -43,7 +43,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.13"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.14"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
@@ -77,6 +77,15 @@ function animLinks(m){ const A=(PACK.animations||{})[m.id]||[], R=(S.animReq||{}
   const tr=(typeof MOTION!=="undefined"?MOTION.of(m.id):[]), tip=tr.length?" · Transitions: "+tr.map(t=>`${t.label}: ${t.def?`Default ${t.def.variant.replace(/^[A-Z]$/,c=>"V"+(c.charCodeAt(0)-64))} · ${t.def.version}`:"placeholder"}`).join(" · "):"";
   return A.map(a=>` <a class="manim" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in the animation workbench${esc(tip)}">${esc(a.name)} ↗</a>`).join("")
     +(R&&R.status!=="done"?`<button class="mreq" data-animreq="${m.id}" title="Requested from Claude: click to edit">Animation requested</button>`:`<button class="mx manim-add" data-animreq="${m.id}" title="Ask Claude for an animation workbench for this section">+ Animation</button>`); }
+/* 1.1.14 (Hannes 04.12): a screen with a transition also links its animation workbench next to its name, so it's found while reading that
+   screen's spec. Taken from PACK.transitions (from === screen); the link is the section's PACK.animations entry whose `anim` matches the
+   transition's anim (or the section's only entry). */
+function stateAnimLinks(m,st){ const tr=(PACK.transitions||[]).filter(t=>t.mode===m.id&&t.from===st.id); if(!tr.length) return "";
+  const A=(PACK.animations||{})[m.id]||[], seen=new Set(); let h="";
+  tr.forEach(t=>{ const a=A.find(x=>x.anim===t.anim)||(A.length===1?A[0]:null); if(!a||seen.has(a.url)) return; seen.add(a.url);
+    const labs=tr.filter(x=>x.anim===t.anim).map(x=>x.label).join(" · ");
+    h+=` <a class="sanim" href="${esc(a.url)}" target="_blank" rel="noopener" title="Open in the animation workbench · ${esc(labs)}">${esc(a.name)} ↗</a>`; });
+  return h; }
 function animReqPop(btn){ const id=btn.dataset.animreq, m=mode(id); if(!m) return; document.querySelector(".cpop")?.remove();
   const R=(S.animReq=S.animReq||{})[id]||{}, opts=sel=>m.states.map(st=>`<option value="${st.id}" ${st.id===sel?"selected":""}>${esc(st.name)}</option>`).join("");
   const d=document.createElement("div"); d.className="cpop fixed apop";
@@ -357,7 +366,7 @@ function renderDoc(force){
   for(const m of S.modes){
     h+=`<div class="mode-h" data-mode="${m.id}" data-grp="solution">${(()=>{ const n=m.states.length, f=m.states.filter(x=>textOf(x.doc).trim()).length; const cls=f===0?"none":f===n?"all":"some"; return `<span class="mdot ${cls}" data-mdot="${m.id}" title="${f} of ${n} screens specced"></span>`; })()}<input class="mode-name" data-mname="${m.id}" value="${esc(m.name)}" aria-label="Mode name">${m.figma?` <a href="${esc(m.figma)}" target="_blank" rel="noopener">Figma ↗</a>`:""}${animLinks(m)}<button class="mx" data-delm="${m.id}" title="Delete mode">Delete mode</button></div>`;
     for(const st of m.states){ const v=covOf(st);
-      h+=`<section class="dsec" data-sec="state:${st.id}" data-grp="solution"><h3 class="sec-h"><input class="sec-name" data-state="${st.id}" value="${esc(st.name)}" aria-label="Screen name"><span class="sec-cov" data-state="${st.id}">${v.n?`${v.c}/${v.n}`:""}</span></h3><div class="ed" contenteditable="true" data-state="${st.id}" data-ph="${PH_STATE}" spellcheck="true">${st.doc||""}</div></section>`; }
+      h+=`<section class="dsec" data-sec="state:${st.id}" data-grp="solution"><h3 class="sec-h"><input class="sec-name" data-state="${st.id}" value="${esc(st.name)}" aria-label="Screen name"><span class="sec-cov" data-state="${st.id}">${v.n?`${v.c}/${v.n}`:""}</span>${stateAnimLinks(m,st)}</h3><div class="ed" contenteditable="true" data-state="${st.id}" data-ph="${PH_STATE}" spellcheck="true">${st.doc||""}</div></section>`; }
     h+=`<button class="addscr" data-adds="${m.id}">+ screen</button>`;
   }
   h+=`<button class="addmode" data-addm="1">+ mode</button>`;
