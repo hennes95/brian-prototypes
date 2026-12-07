@@ -389,9 +389,12 @@
 
 /* v3 "Icon + label" (Hannes 07.12.): icon always; Hidden / Excluded also show their name (plain, bold), Visible only a quiet eye */
 .fx .v3 .sa-rest{gap:8px;font-size:14px;line-height:1.4}
-.fx .v3 .sa-rest .sa-vis{display:inline-flex;color:var(--mono-600,#858585)}
-.fx .v3 .sa-rest .heye{color:var(--mono-800,#3a3a3a)}
-.fx .v3 .sa-lab{font-weight:700;color:var(--mono-800,#3a3a3a);white-space:nowrap}
+/* 07.12. comment: one grey for every state (icon and label), the table text grey */
+.fx .v3 .sa-rest{color:var(--mono-700,#585858)}
+.fx .v3 .sa-rest .sa-vis,.fx .v3 .sa-rest .heye{display:inline-flex;color:inherit}
+.fx .v3 .sa-lab{font-weight:700;color:inherit;white-space:nowrap}
+/* v4: label exactly like the Uploaded / Tags cells (14px, 500, Mono-700); bold only in the hover button */
+.fx .v4 .sa-lab{font-weight:500}
 
 /* Column tooltip opens on hover / focus of "Student access" (Hannes 07.12.); the cm-tip state shows it pinned */
 .fx .c-acc .c-tip.hov{display:none}
