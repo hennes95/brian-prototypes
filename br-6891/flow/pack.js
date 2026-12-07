@@ -77,12 +77,12 @@ const TI = {
 const YES = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>`;
 const NO = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#858585" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>`;
 const hidTip = (cls, el) => `<div class="htip ${cls||""}" role="tooltip"${el?' data-el="cm.tip" data-label="Tooltip"':""}>
-  <p class="htip-t">You can protect documents from student access<br>The Teaching Assistant can still use it to create activities.</p>
+  <p class="htip-t">Choose what students can see.<br>The Teaching Assistant can use all files to create activities.</p>
   <table class="htip-tbl"><thead><tr><th></th><th>Students can see</th><th>Brian can use</th></tr></thead><tbody>
     <tr><th>Visible</th><td>${YES}</td><td>${YES}</td></tr><tr><th>Hidden</th><td>${NO}</td><td>${YES}</td></tr><tr><th>Excluded</th><td>${NO}</td><td>${NO}</td></tr></tbody></table></div>`;
 /* info icon in the dropdown: one image each (Hannes 27.11.) */
-const OPT_TXT = { v:"Students see the source and can open it.", h:"Students get the answer, but no source or direct citation.", x:"Neither students nor Brian can access this material.", qx:"Students cannot access this file" };
-const optTip = (k) => k === "x" || k === "qx" ? `<div class="htip otip" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p></div>` : `<div class="htip otip ${k==="h"?"two":""}" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p>
+const OPT_TXT = { v:"Students see the source and can open it.", h:"Students get the answer, but no source or direct citation.", x:"Neither students nor Brian can access this material.", qh:"Students can't see this file because you marked it as \u201cHidden\u201d in Course Materials.", qx:"Students can't see this file because you marked it as \u201cExcluded\u201d in Course Materials." };   /* quiz tooltips, Hannes 07.12. */
+const optTip = (k) => k === "x" || k === "qx" || k === "qh" ? `<div class="htip otip" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p></div>` : `<div class="htip otip ${k==="h"?"two":""}" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p>
   <div class="htip-prev">${k==="h"?`<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p><span>Workbook Maths 8 Solutions, p. 3</span>${SPK}</div>`:""}<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p>${k!=="h"?"<span>Workbook Maths 8 Solutions, p. 3</span>":""}${SPK}</div></div></div>`;
 /* Hidden: two images, with source (Visible) next to without (Hidden), like the V1 tooltip (Hannes 27.11.) */
 const SPK = `<svg class="htip-spk" aria-hidden="true" width="7" height="7" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M1.5 6h2.5l4-3v10l-4-3H1.5z"/><path d="M10.5 6.2c.6.5.6 3.1 0 3.6M12.5 4.8c1.4 1.3 1.4 5.1 0 6.4"/></svg>`;
@@ -293,7 +293,7 @@ function quizPage(m){
     const hid = f.excluded || (m.qzHidden ? !!m.qzHidden[f.id] : f.hidden);
     const ic = f.icon === "video" ? QZI.video : f.icon === "text" ? QZI.text : KBI.doc;
     return `<div class="qz-row ${hid?"hid":""}"><span class="qz-ic">${ic}</span><div class="qz-tx"><b>${esc(f.name)}</b><span>${esc(f.meta)}</span></div>
-      ${hid?(f.id==="qv"?`<span class="qz-eye" role="img" aria-label="Hidden from students" data-el="qz.hidden" data-label="Hidden attached file (blocked, no tooltip)">${IC.eyeOff(16)}</span>`:f.excluded?hidEye("qz-eye", ' data-tipk="qx" data-el="qz.excl" data-label="Excluded attached file"', "x"):hidEye("qz-eye", ' data-tipk="qx" data-label="Hidden attached file (tooltip)"')):""}</div>`;
+      ${hid?(f.id==="qv"?`<span class="qz-eye" role="img" aria-label="Hidden from students" data-el="qz.hidden" data-label="Hidden attached file (blocked, no tooltip)">${IC.eyeOff(16)}</span>`:f.excluded?hidEye("qz-eye", ' data-tipk="qx" data-el="qz.excl" data-label="Excluded attached file"', "x"):hidEye("qz-eye", ' data-tipk="qh" data-label="Hidden attached file (tooltip)"')):""}</div>`;
   }).join("");
   return `<div class="ac qz">
     <div class="ac-bar"><div class="ac-crumbs"><span>Content</span>${KBI.arrowR}<span>Quiz</span><span class="ac-copy">${KBI.link}Copy link for students</span></div>
@@ -503,7 +503,7 @@ function act(t){
     else if (a === "bulk-pick"){ const v = t.dataset.v; Object.keys(s).forEach(k => { if (!s[k]) return; if (v === "v") delete h[k]; else h[k] = v; }); KEEP.hidden = h; api.set({ hidden:h, selected:{}, bulkMenu:false }, "cm-rest"); }
     else if (a === "sel"){ s[id] = !s[id]; const any = Object.values(s).some(Boolean); api.set({ selected:s }, any ? "cm-bulk" : "cm-rest"); }
     else if (a === "sel-all"){ const files = FILES.concat(m.added?[NEW_FILE]:[]); const all = files.every(f => s[f.id]); const n = {}; if (!all) files.forEach(f => n[f.id] = true); api.set({ selected:n }, all ? "cm-rest" : "cm-bulk"); }
-    else if (a === "tip"){ api.set({ tip: !m.tip }, m.tip ? "cm-rest" : "cm-tip"); }
+    else if (a === "tip"){ /* V3: the column tooltip opens on hover / focus only, a click does nothing (Hannes 07.12.) */ }
     else if (a === "up-keep" || a === "up-hide"){ h.n = a === "up-hide"; api.set({ hidden:h, added:true }, "cm-rest"); }
     else if (a === "up-close" || a === "kb-close"){ api.go("cm-rest"); }
     else if (a === "kb-sync"){ api.set({ kbSync: !m.kbSync, kbDirty:true }, m.kbSync ? "kb-custom" : "kb-sync"); }
