@@ -1,8 +1,16 @@
 # BR-6891 · Hidden course material — spec
 
-> Generated from the Feature Workbench at commit `127a859`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
+> Generated from the Feature Workbench at commit `f5c2450`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
 
 ## Brief
+
+#### Problem
+
+- Teachers upload solutions and teacher notes as course material
+- Since we now have ALL course material added to the knowledge base, solutions can leak
+  - Brian cites sources, and students can open the cited PDF 
+-> Leak
+  - Also in general teachers might not want students to be able to see certain files
 
 #### Goal
 
@@ -42,21 +50,10 @@
   - Not as a source under a citation
   - Not in attached files
   - Not quoted directly by Brian
-- **R5** Teacher side marks the state with an icon only
-  - No text, tag or lock at rest
-  - Hidden: crossed-out eye
-  - Excluded: Prohibit icon
-  - Visible: nothing
-- **R6** Each surface explains only whats relevant in its context
-  - Course Materials: full overview (column tooltip with the table)
-  - Edit Knowledge Base and quiz attached files: hovering the icon shows the tooltip for that state
-    - Hidden:
-      - text and two images (with source, without source)
-    - Excluded:
-      - text only
-        - Edit Knowledge Base: about students and Brian
-        - Quiz attached files: about students
-- **R7** Where a file can't be used, its row is inactive
+- **R5** Course Materials shows each file's state as a dropdown button in every row (icon, name, caret)
+  - Visible and Hidden: blue (Light-Blue / Dark-Blue); Excluded: red (Flagged-BG / Dark-Red)
+  - Edit Knowledge Base and quiz attached files: icon only, as before
+- **R6** Where a file can't be used, its row is inactive
   - Greyed, can't be selected
   - Edit Knowledge Base: Excluded
   - Quiz attached files: Hidden and Excluded (same effect for students)
@@ -72,8 +69,7 @@
 
 #### Row hover (`cm-hover`)
 
-- Trigger: row hover or keyboard focus
-- Shows: button with the current state (icon, name) and caret
+- The button is always shown (R5); row hover only highlights the row
 - Click: opens the access menu
 
 #### Access menu open (`cm-menu`)
@@ -85,9 +81,11 @@
 - Check on the current state
 - Pick: applies, menu closes
 - Click outside: closes
+- Rows tinted like the button: Visible and Hidden blue, Excluded red
 
 #### Info tooltip (`cm-tip`)
 
+- Opens on hover or keyboard focus of the column name or the info icon; a click does nothing
 - Short intro
 - Table (R1)
   - Rows: Visible, Hidden, Excluded
@@ -112,8 +110,10 @@
 - List read-only
 - Visible and Hidden: ticked
 - Hidden: icon (R5)
-- Excluded: inactive row, never ticked (R7)
-- Icon hover: tooltip for the respective state (R6)
+- Excluded: inactive row, never ticked (R6)
+- Icon hover: tooltip for that state
+  - Hidden: text and two images (with source, without source)
+  - Excluded: text only, about students and Brian
 
 #### Not synced (toggle off) (`kb-custom`)
 
@@ -125,8 +125,8 @@
 
 #### Attached files (`qz-files`)
 
-- Hidden and Excluded: inactive rows (R7), icons per R5
-- Icon hover: tooltip for that state (R6), right next to the icon
+- Hidden and Excluded: inactive rows (R6), icons per R5
+- Icon hover: text-only tooltip, right next to the icon, that names the state the teacher set (Hidden or Excluded)
 - Blocked files (BR-6428): keep their own tooltip
   - No extra distinction from hidden files: same effect for students
 
@@ -174,23 +174,25 @@ _not checked_
 ## Implementation
 
 - Design: [Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470)
-- Copies: [Copies BR-6891](https://app.notion.com/p/429fca9f403c81dea9d1c5905f4459c6)
+- Copies: [Copies BR-6891](https://app.notion.com/p/42ffca9f403c813fa6b8e85503cea05c)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo)
+- Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-6891/flow/)
 - Handoff: [packs/br-6891/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff)
 
 ### Design system changes
 
 - Uploads Table
   - Column "Student access"
-  - Row button: ButtonTeacher Secondary (icon, state, caret)
-- New Components
-  - Dropdown / List
-  - Dropdown / Option
-  - Student access menu (built from both)
+  - Row button: Select, Style=Blue / Red (icon, state, caret)
+- Dropdown (Design System, page Dropdown)
+  - Select: new Style Blue / Red (Default, Hover, Open)
+  - Option List: new Style=Colored (tinted rows, 1 px white lines)
+  - New component Dropdown Option: Color Default / Blue / Red × State
+  - Student access menu = Option List Style=Colored
 - Tooltip / Image Slot
   - Column tooltip (tables can now be shown in tooltips)
 - Citation: no new state (R4)
 
 ## Open questions
 
-_none_
+- [ ] None

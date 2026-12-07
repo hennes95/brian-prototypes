@@ -11,3 +11,8 @@
 - Blocked files (BR-6428) are not distinguished from Hidden files in quiz attached files.
 - Tooltip placement (right next to the hovered icon) is a global prototype rule, not ticket spec.
 - Teacher sidebar changes (Nucleo icons, collapse) are template work, not this ticket.
+- V3 (07.12.): no resting icon-only cell and no hover-only button in Course Materials; the state dropdown shows in every row (earlier variants v1–v4 dropped).
+- V3: the old rule "each surface explains only what's relevant" (R6) is removed; the per-surface tooltips are described in each state.
+- V3: clicking the column info icon does not pin the tooltip; it opens on hover / focus only.
+- V3: one shared quiz tooltip ("Students cannot access this file") replaced by two that name the state (Hidden / Excluded).
+- V3: hover on the access button and menu rows darkens only the background, never the text.

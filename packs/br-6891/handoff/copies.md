@@ -1,6 +1,6 @@
 # BR-6891 · copies
 
-> Copy of the Notion Copies page (https://app.notion.com/p/429fca9f403c81dea9d1c5905f4459c6) at export. Use these keys and texts; never write UI text yourself.
+> Copy of the Notion Copies page (https://app.notion.com/p/42ffca9f403c813fa6b8e85503cea05c) at export. Use these keys and texts; never write UI text yourself.
 
 ## Teacher app
 
@@ -32,8 +32,8 @@
 
 | Key | EN | DE | FR | ES |
 | --- | --- | --- | --- | --- |
-| `courseMaterials.accessTooltip.title` | You can protect documents from student access | Du kannst Dokumente vor dem Zugriff durch Lernende schützen | Tu peux protéger des documents de l'accès des apprenant(e)s | Puedes proteger documentos del acceso de los estudiantes |
-| `courseMaterials.accessTooltip.body` | The Teaching Assistant can still use them to create activities. | Der Lehrassistent kann sie trotzdem nutzen, um Aktivitäten zu erstellen. | L'Assistant d'enseignement peut quand même les utiliser pour créer des activités. | El Asistente de enseñanza puede seguir usándolos para crear actividades. |
+| `courseMaterials.accessTooltip.title` | Choose what students can see. | Lege fest, welche Dateien Lernende sehen können. | Choisis ce que les apprenant(e)s peuvent voir. | Elige qué pueden ver los estudiantes. |
+| `courseMaterials.accessTooltip.body` | The Teaching Assistant can use all files to create activities. | Der Lehrassistent kann alle Dateien nutzen, um Aktivitäten zu erstellen. | L'Assistant d'enseignement peut utiliser tous les fichiers pour créer des activités. | El Asistente de enseñanza puede usar todos los archivos para crear actividades. |
 | `courseMaterials.accessTooltip.table.studentsCanSee` | Students can see | Lernende können es sehen | Les apprenant(e)s le voient | Los estudiantes lo ven |
 | `courseMaterials.accessTooltip.table.brianCanUse` | Brian can use | Brian kann es nutzen | Brian peut l'utiliser | Brian puede usarlo |
 | `courseMaterials.accessTooltip.table.yes.alt` | Yes | Ja | Oui | Sí |
@@ -64,4 +64,5 @@
 
 | Key | EN | DE | FR | ES |
 | --- | --- | --- | --- | --- |
-| `quiz.attachedFiles.noAccessTooltip` (hidden or excluded) | Students cannot access this file | Lernende haben keinen Zugriff auf diese Datei | Les apprenant(e)s n'ont pas accès à ce fichier | Los estudiantes no tienen acceso a este archivo |
+| `quiz.attachedFiles.hiddenTooltip` | Students can't see this file because you marked it as “Hidden” in Course Materials. | Diese Datei wird Lernenden nicht angezeigt, da du sie in den Kursmaterialien als „Verborgen“ gekennzeichnet hast. | Les apprenant(e)s ne voient pas ce fichier, car tu l'as marqué comme « Masqué » dans les supports de cours. | Los estudiantes no pueden ver este archivo porque lo marcaste como «Oculto» en los materiales del curso. |
+| `quiz.attachedFiles.excludedTooltip` | Students can't see this file because you marked it as “Excluded” in Course Materials. | Diese Datei wird Lernenden nicht angezeigt, da du sie in den Kursmaterialien als „Ausgeschlossen“ gekennzeichnet hast. | Les apprenant(e)s ne voient pas ce fichier, car tu l'as marqué comme « Exclu » dans les supports de cours. | Los estudiantes no pueden ver este archivo porque lo marcaste como «Excluido» en los materiales del curso. |
