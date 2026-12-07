@@ -399,3 +399,18 @@
 /* Column tooltip opens on hover / focus of "Student access" (Hannes 07.12.); the cm-tip state shows it pinned */
 .fx .c-acc .c-tip.hov{display:none}
 .fx .c-acc:hover .c-tip.hov,.fx .c-acc:focus-within .c-tip.hov{display:block}
+
+/* v5 "Dropdown always" (Hannes 07.12., Figma 10693:53627 + menu 10705:54589): the state button shows in every row; Visible / Hidden blue, Excluded red */
+.fx .v5 .sa{display:inline-flex}
+.fx .v5 .sa.acc-x{background:var(--flagged-bg,#ffd7d7);color:var(--dark-red,#d94d4d)}
+.fx .v5 .am{width:378px;padding:0;gap:1px;border:0;background:#fff;overflow:hidden}
+.fx .v5 .am:not(.up){left:-12px}
+.fx .v5 .am-o{border-radius:0;padding:11px 12px;background:var(--light-blue,#c8e9ff);color:var(--dark-blue,#157ec5)}
+.fx .v5 .am-o[data-v="x"]{background:var(--flagged-bg,#ffd7d7);color:var(--dark-red,#d94d4d)}
+.fx .v5 .am-o:hover,.fx .v5 .am-o:focus-visible{filter:brightness(.97)}
+.fx .v5 .am-o.on{background:var(--light-blue,#c8e9ff)}
+.fx .v5 .am-o.on[data-v="x"]{background:var(--flagged-bg,#ffd7d7)}
+.fx .v5 .am-ic,.fx .v5 .am-ck{color:inherit;margin-top:2px}
+.fx .v5 .am-tx{gap:0}
+.fx .v5 .am-tx b{font-size:14px;line-height:1.4}
+.fx .v5 .am-tx span{font-size:14px;line-height:1.4;color:inherit}

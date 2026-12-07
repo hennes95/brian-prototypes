@@ -129,7 +129,7 @@ document.getElementById("pwrap").addEventListener("focusout", e => { const eye =
 
 const accessCell = (f, k, variant, open) => {
   const btn = `<button class="sa acc-${k}" data-act="sa-open" data-id="${f.id}" data-el="cm.access" data-label="Student access button" aria-haspopup="menu" aria-expanded="${!!open}" aria-label="Student access for ${esc(f.name)}: ${ACC_NAME[k]}">${ACC_IC[k]()}${ACC_NAME[k]}<span class="sa-car">${TI.chevron}</span></button>${open?accessMenu(k, f.id):""}`;
-  if (variant === "v1") return `<div class="sa-cell">${btn}</div>`;
+  if (variant === "v1" || variant === "v5") return `<div class="sa-cell">${btn}</div>`;   /* v5: dropdown always shown (Figma 10693:53627) */
   /* v3: every row shows its icon at rest (Visible quietly), Hidden and Excluded also their name; same spot as the hover button, so nothing jumps */
   if (variant === "v3" || variant === "v4") return `<div class="sa-cell ${open?"open":""}"><span class="sa-rest">${k==="v"?`<span class="sa-vis" role="img" aria-label="Visible to students">${ACC_IC.v()}</span>`:hidEye("", ` data-el="cm.rest" data-label="Resting icon"`, k)+`<b class="sa-lab">${ACC_NAME[k]}</b>`}</span>${btn}</div>`;
   return `<div class="sa-cell ${open?"open":""}"><span class="sa-rest">${k!=="v"?hidEye("", ` data-el="cm.rest" data-label="Resting icon"`, k):""}</span>${btn}</div>`;
@@ -387,7 +387,7 @@ const MODES = [
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
   modes: MODES.map(m => ({ id:m.id, name:m.name, status:"open", figma:m.figma, states:m.states.map(([id,name]) => ({ id, name, kind:id, doc:STATE_DOCS[id]||"", links:{} })) })) };
-const VARIANTS = [ { id:"v2", name:"Hover only" }, { id:"v3", name:"Icon + label" }, { id:"v4", name:"Icon + label (table text)" } ];   /* Nucleo sidebar chosen 01.12. (now always on) */   /* "Toggle always" (v1) removed, Hannes 01.12. */
+const VARIANTS = [ { id:"v2", name:"Hover only" }, { id:"v3", name:"Icon + label" }, { id:"v4", name:"Icon + label (table text)" }, { id:"v5", name:"Dropdown always" } ];   /* Nucleo sidebar chosen 01.12. (now always on) */   /* "Toggle always" (v1) removed, Hannes 01.12. */
 const CONTEXTS = [
   { id:"cms", name:"Course Materials", ctx:"cms", figma:FIG("10491-24801") },
   { id:"kb", name:"AI Dialogue · Knowledge Base", ctx:"kb", figma:FIG("10442-5055") },
@@ -427,7 +427,7 @@ function seed(kind){ const m = preset(kind, { hidden:KEEP.hidden, added:KEEP.add
 function ensureModel(){ if (!ui.live || !ui.live._m){ const st = curState(); ui.live = seed(st ? st.kind : "cm-rest"); } return ui.live; }
 function screen(stateId, variant, m){
     const mode = stateId.split("-")[0];
-    NUCSIDE = true; variant = (variant === "v3" || variant === "v4") ? variant : "v2";   /* v3 "Icon + label", v4 "Icon + label (table text)" (Hannes 07.12.) */
+    NUCSIDE = true; variant = (variant === "v3" || variant === "v4" || variant === "v5") ? variant : "v2";   /* v3 "Icon + label", v4 "Icon + label (table text)" (Hannes 07.12.) */
     if (mode === "cm") return teacherShell(courseMaterials(variant, m));
     if (mode === "kb") return teacherShell(dialogueContent(), kbDialog(m), "Content");
     if (mode === "qz") return teacherShell(quizPage(m), "", "Content", "Maths Grade 7");
