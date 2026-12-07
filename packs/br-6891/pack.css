@@ -326,10 +326,15 @@
 .fx .v5 .am:not(.up){left:-12px}
 .fx .v5 .am-o{border-radius:0;padding:11px 12px;background:var(--light-blue,#c8e9ff);color:var(--dark-blue,#157ec5)}
 .fx .v5 .am-o[data-v="x"]{background:var(--flagged-bg,#ffd7d7);color:var(--dark-red,#d94d4d)}
-.fx .v5 .am-o:hover,.fx .v5 .am-o:focus-visible{filter:brightness(.97)}
+.fx .v5 .am-o:hover,.fx .v5 .am-o:focus-visible{background:#b8dcf5}
+.fx .v5 .am-o[data-v="x"]:hover,.fx .v5 .am-o[data-v="x"]:focus-visible{background:#f5c6c6}
 .fx .v5 .am-o.on{background:var(--light-blue,#c8e9ff)}
 .fx .v5 .am-o.on[data-v="x"]{background:var(--flagged-bg,#ffd7d7)}
 .fx .v5 .am-ic,.fx .v5 .am-ck{color:inherit;margin-top:2px}
 .fx .v5 .am-tx{gap:0}
 .fx .v5 .am-tx b{font-size:14px;line-height:1.4}
 .fx .v5 .am-tx span{font-size:14px;line-height:1.4;color:inherit}
+
+/* Hover darkens only the background, never the text (Hannes 07.12.): button and menu rows use the same darker tint */
+.fx .v5 .sa:hover,.fx .v5 .sa:focus-visible{background:#b8dcf5;color:var(--dark-blue,#157ec5)}
+.fx .v5 .sa.acc-x:hover,.fx .v5 .sa.acc-x:focus-visible{background:#f5c6c6;color:var(--dark-red,#d94d4d)}
