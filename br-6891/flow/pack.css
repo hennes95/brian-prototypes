@@ -386,3 +386,13 @@
 .fx .t-app.nav-c .t-collapse.nuc{transform:none}
 .fx .t-bulk .bk-btn .sa-car{transform:rotate(180deg)} /* menu opens upwards: caret up, as in Figma (Nucleo CaretUp) */
 .fx .htip.float{pointer-events:none} /* sits over the row-high hover area: never steal the hover */
+
+/* v3 "Icon + label" (Hannes 07.12.): icon always; Hidden / Excluded also show their name (plain, bold), Visible only a quiet eye */
+.fx .v3 .sa-rest{gap:8px;font-size:14px;line-height:1.4}
+.fx .v3 .sa-rest .sa-vis{display:inline-flex;color:var(--mono-600,#858585)}
+.fx .v3 .sa-rest .heye{color:var(--mono-800,#3a3a3a)}
+.fx .v3 .sa-lab{font-weight:700;color:var(--mono-800,#3a3a3a);white-space:nowrap}
+
+/* Column tooltip opens on hover / focus of "Student access" (Hannes 07.12.); the cm-tip state shows it pinned */
+.fx .c-acc .c-tip.hov{display:none}
+.fx .c-acc:hover .c-tip.hov,.fx .c-acc:focus-within .c-tip.hov{display:block}
