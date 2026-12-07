@@ -3,8 +3,8 @@
 const PACK={
   id:"BR-6891", title:"Hidden course material",
   protoUrl:"https://hennes95.github.io/brian-prototypes/br-6891/flow/",
-  dbDoc:"workbench/br-6891-v2", legacyDbDoc:"workbench/br-6891", lsKey:"wb-br6891-v2",
-  ui:{sel:{kind:"state",mode:"cm",state:"cm-rest"},variant:"v2",context:"cms"},
+  dbDoc:"workbench/br-6891-v3", legacyDbDoc:"workbench/br-6891-v2", lsKey:"wb-br6891-v3",
+  ui:{sel:{kind:"state",mode:"cm",state:"cm-rest"},variant:"v5",context:"cms"},
   protoStartKind:"cm-rest",
   links:[{"label": "Ticket", "name": "BR-6891 · Hidden course material", "url": "https://app.notion.com/p/3f7fca9f403c80d5a296cd7f343bf5c0"}, {"label": "Design", "name": "Figma · BR-6891 V2", "url": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470"}, {"label": "Copies", "name": "Copies BR-6891 V2", "url": "https://app.notion.com/p/429fca9f403c81dea9d1c5905f4459c6"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo"}, {"label": "Prototype", "name": "Prototype (browser / phone)", "url": "https://hennes95.github.io/brian-prototypes/br-6891/flow/"}, {"label": "Handoff", "name": "packs/br-6891/handoff", "url": "https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff"}]   /* link hub (Implementation), from pack.json → links */
 };
@@ -387,7 +387,7 @@ const MODES = [
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
   modes: MODES.map(m => ({ id:m.id, name:m.name, status:"open", figma:m.figma, states:m.states.map(([id,name]) => ({ id, name, kind:id, doc:STATE_DOCS[id]||"", links:{} })) })) };
-const VARIANTS = [ { id:"v2", name:"Hover only" }, { id:"v3", name:"Icon + label" }, { id:"v4", name:"Icon + label (table text)" }, { id:"v5", name:"Dropdown always" } ];   /* Nucleo sidebar chosen 01.12. (now always on) */   /* "Toggle always" (v1) removed, Hannes 01.12. */
+const VARIANTS = [ { id:"v5", name:"Dropdown always" } ];   /* V3 (07.12.): "Dropdown always" is the baseline; V2's variants stay in the frozen V2 copy */   /* Nucleo sidebar chosen 01.12. (now always on) */   /* "Toggle always" (v1) removed, Hannes 01.12. */
 const CONTEXTS = [
   { id:"cms", name:"Course Materials", ctx:"cms", figma:FIG("10491-24801") },
   { id:"kb", name:"AI Dialogue · Knowledge Base", ctx:"kb", figma:FIG("10442-5055") },
@@ -400,6 +400,14 @@ const META = id => MODES.find(m => m.id === id) || MODES[0];
 
 /* data from the first BR-6891 workbench (its own format, 20.11.26 morning) */
 function migrate(old){
+  /* V3 (07.12.): start from the V2 spec, with the dropdown-always change as blue proposals */
+  if (old && old.v === 2 && Array.isArray(old.modes) && old.docs){ const d = structuredClone(old); d.updated = null;
+    const r5 = '<li><span class="ai" data-p="p-v3a"><b>R5</b> Course Materials shows each file\'s state as a dropdown button in every row (icon, name, caret)</span><ul><li><span class="ai" data-p="p-v3b">Visible and Hidden: blue (Light-Blue / Dark-Blue); Excluded: red (Flagged-BG / Dark-Red)</span></li><li><span class="ai" data-p="p-v3c">Edit Knowledge Base and quiz attached files: icon only, as before</span></li></ul></li>';
+    d.docs.rules = (d.docs.rules || "").replace(/<li><b>R5<\/b>[\s\S]*?(?=<li><b>R6<\/b>)/, r5);
+    const cm = d.modes.find(m => m.id === "cm");
+    if (cm){ const h = cm.states.find(s => s.id === "cm-hover"); if (h) h.doc = '<ul><li><span class="ai" data-p="p-v3d">The button is always shown (R5); row hover only highlights the row</span></li><li>Click: opens the access menu</li></ul>';
+      const mnu = cm.states.find(s => s.id === "cm-menu"); if (mnu){ const i = mnu.doc.lastIndexOf("</ul>"); if (i >= 0) mnu.doc = mnu.doc.slice(0, i) + '<li><span class="ai" data-p="p-v3e">Rows tinted like the button: Visible and Hidden blue, Excluded red (Figma 10705:54589)</span></li>' + mnu.doc.slice(i); } }
+    return d; }
   const d = structuredClone(DEFAULT); if (!old || !old.docs) return d;
   Object.assign(d.docs, old.docs);
   for (const m of d.modes){ if (old.modeStatus && old.modeStatus[m.id]) m.status = old.modeStatus[m.id];
@@ -427,7 +435,7 @@ function seed(kind){ const m = preset(kind, { hidden:KEEP.hidden, added:KEEP.add
 function ensureModel(){ if (!ui.live || !ui.live._m){ const st = curState(); ui.live = seed(st ? st.kind : "cm-rest"); } return ui.live; }
 function screen(stateId, variant, m){
     const mode = stateId.split("-")[0];
-    NUCSIDE = true; variant = (variant === "v3" || variant === "v4" || variant === "v5") ? variant : "v2";   /* v3 "Icon + label", v4 "Icon + label (table text)" (Hannes 07.12.) */
+    NUCSIDE = true; variant = "v5";   /* V3: "Dropdown always" is the only variant; v2–v4 live in the frozen V2 copy */
     if (mode === "cm") return teacherShell(courseMaterials(variant, m));
     if (mode === "kb") return teacherShell(dialogueContent(), kbDialog(m), "Content");
     if (mode === "qz") return teacherShell(quizPage(m), "", "Content", "Maths Grade 7");
