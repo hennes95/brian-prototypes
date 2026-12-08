@@ -37,8 +37,9 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
   function ease(cfg, span){ if(ctx.curve) return ctx.curve(cfg, span);
     if(cfg && cfg.ease){ const [x1,y1,x2,y2] = cfg.ease, bz = (a,b,u)=>3*a*u*(1-u)*(1-u)+3*b*u*u*(1-u)+u*u*u;
       return t=>{ if(t<=0) return 0; if(t>=span) return 1; const x = t/span; let lo = 0, hi = 1; for(let i=0;i<24;i++){ const m = (lo+hi)/2; if(bz(x1,x2,m)<x) lo = m; else hi = m; } return bz(y1,y2,(lo+hi)/2); }; }
-    const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
-    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
+    const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;   /* end where the spring has settled: no jump */
+    let st = vd*1.25; for(let u = vd*.5; u <= vd*8; u += 5){ if(g.next(u).done){ st = u; break; } }
+    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*st).value, 0, 1.15); }; }
 
   /* schedule from the timing dials. Total duration scales the whole storyboard (Hannes 08.12.): the timing dials set the
      proportions, k = total / natural length stretches or squeezes every phase, typing speed included. */

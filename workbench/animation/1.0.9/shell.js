@@ -191,8 +191,11 @@
       if(t<0||t>1||Math.abs(f(t,x1,x2)-x)>1e-4){ let lo=0, hi=1; t=x; for(let i=0;i<30;i++){ const v=f(t,x1,x2); if(v<x) lo=t; else hi=t; t=(lo+hi)/2; } } return f(t,y1,y2); }; }
   function curve(cfg, span){ cfg = cfg||{};
     if(Array.isArray(cfg.ease) && cfg.ease.length===4){ const e = bezier(...cfg.ease); return t=>t<=0 ? 0 : t>=span ? 1 : e(t/span); }
+    /* 1.0.9: the phase ends where the spring has settled (Hannes 08.12.: no jump in the last pixels). Before, it ended at
+       1.25 × visual duration, where a spring is only ~99 % there, and snapped to 1. */
     const g = MotionLib.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
-    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
+    let st = vd*1.25; for(let u = vd*.5; u <= vd*8; u += 5){ if(g.next(u).done){ st = u; break; } }
+    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*st).value, 0, 1.15); }; }
 
   /* ================= COPY / PASTE a panel (Hannes 01.12): the panel's copy icon also keeps its values here; ⌘V on any other
      animation or variant of this workbench pastes every value that has a match (same name and unit; curves onto curves).

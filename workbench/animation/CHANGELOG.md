@@ -2,6 +2,7 @@
 
 ## 1.0.9 (08.12.26)
 - Looping animations (kind `loop`, or `loops: true` on the model) keep playing after load: at the end they start again instead of stopping (Hannes 08.12.: useful when it plays all the time).
+- Spring curves end where the spring has settled, so nothing jumps in the last pixels (before: the phase ended at 1.25 × visual duration, ~99 %, then snapped to the end).
 - The timeline button is play / pause now (Space too): pause keeps the frame, play resumes from there. Chips still restart their animation; scrubbing pauses.
 
 ## 1.0.8 (04.12.26)

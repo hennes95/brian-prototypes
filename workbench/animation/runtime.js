@@ -11,7 +11,8 @@
   function curve(cfg, span){ cfg = cfg||{};   // same as the animation workbench (shell 1.0.6+): spring or easing, stretched over the phase
     if(Array.isArray(cfg.ease) && cfg.ease.length===4){ const e = bezier(...cfg.ease); return t=>t<=0 ? 0 : t>=span ? 1 : e(t/span); }
     const g = MotionLib.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
-    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
+    let st = vd*1.25; for(let u = vd*.5; u <= vd*8; u += 5){ if(g.next(u).done){ st = u; break; } }   /* end where the spring has settled: no jump (08.12.) */
+    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*st).value, 0, 1.15); }; }
   const ANIMS = {}, live = [];
   function stopAll(){ live.splice(0).forEach(p=>p.stop()); }
   /* one animation on one rendered phone: its transitions out of the current state */
