@@ -167,9 +167,12 @@
     // "Base" (the reference for change markers and reset) = the package's values, not the engine's raw defaults
     const pv = k=>{ const mv = pkg.manifest.values||{}; return JSON.parse(JSON.stringify(k in mv ? mv[k] : DEF[k])); };
     pn.tweaks.forEach(t=>{ t.def = pv(t.k); }); pn.springs.forEach(sp=>{ sp.def = pv(sp.k); });
-    pn.tweaks.filter(isDur).forEach(t=>{ LAB[t.label] = t.k; cfg[t.label] = [t.def,t.min,t.max,t.step]; });
+    /* 1.0.9 (Hannes 08.12.): one order for every animation: Total duration → Timing → Curves → Size & distance (ui.js adds the headings) */
+    const addT = t=>{ LAB[t.label] = t.k; cfg[t.label] = [t.def,t.min,t.max,t.step]; };
+    pn.tweaks.filter(isDur).forEach(addT);
+    pn.tweaks.filter(t=>!isDur(t) && t.role==='timing').forEach(addT);
     pn.springs.forEach(s=>{ LAB[s.label] = s.k; SPR[s.k] = 1; cfg[s.label] = Object.assign({type:'spring'}, s.def); });
-    pn.tweaks.filter(t=>!isDur(t)).forEach(t=>{ LAB[t.label] = t.k; cfg[t.label] = [t.def,t.min,t.max,t.step]; });
+    pn.tweaks.filter(t=>!isDur(t) && t.role!=='timing').forEach(addT);
     dkFirst = true;
     dkKit = DK.createDialKit(vName(variant)+' · '+aName(kind), cfg, {id:'mwb-'+variant+'-'+kind, persist:false});
     const init = {};

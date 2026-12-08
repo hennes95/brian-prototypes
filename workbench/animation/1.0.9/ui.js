@@ -314,3 +314,22 @@
     e.preventDefault(); __mwb.seek(Math.max(0, Math.min(m.dur, __mwb.state().tNow + d*(e.shiftKey ? 100 : 1000/60)))); });
   setInterval(()=>{ if(!sc._k) upd(); }, 300);
 })();
+
+/* ---------- 1.0.9 panel sections (Hannes 08.12.): headings Timing / Curves / Size & distance; a curve's own Duration is hidden
+   (each curve is stretched to its phase, so the phase length lives in Timing and the curve keeps Bounce / Easing) ---------- */
+(function(){
+  const norm = s=>String(s||'').trim();
+  function sections(){ const m = window.__mwb, E = m && m.engine && m.engine(); if(!E || !E.panelAll) return; const s = m.state(), pn = E.panelAll(s.variant, s.kind);
+    const root = document.querySelector('.dialkit-root'); if(!root) return;
+    const rows = [...root.querySelectorAll('.dialkit-slider-wrapper')], byLabel = l=>rows.find(w=>norm((w.querySelector('.dialkit-slider-label')||{}).textContent)===l && !w.closest('.dialkit-folder:not(.dialkit-folder-root)'));
+    const folders = [...root.querySelectorAll('.dialkit-folder:not(.dialkit-folder-root)')];
+    const first = {Timing: (pn.tweaks.find(t=>t.role==='timing')||{}).label, 'Size & distance': (pn.tweaks.find(t=>t.role==='feel')||{}).label};
+    const at = {Timing: first.Timing && byLabel(first.Timing), Curves: folders[0], 'Size & distance': first['Size & distance'] && byLabel(first['Size & distance'])};
+    Object.keys(at).forEach(name=>{ const el = at[name]; if(!el) return; const prev = el.previousElementSibling;
+      if(prev && prev.classList.contains('mk-sec') && prev.textContent===name) return;
+      root.querySelectorAll('.mk-sec').forEach(h=>{ if(h.textContent===name) h.remove(); });
+      const h = document.createElement('div'); h.className = 'mk-sec'; h.textContent = name; el.parentNode.insertBefore(h, el); });
+    folders.forEach(f=>f.querySelectorAll('.dialkit-slider-wrapper').forEach(w=>{ const l = norm((w.querySelector('.dialkit-slider-label')||{}).textContent);
+      const hide = l==='Duration'; if(w.style.display !== (hide ? 'none' : '')) w.style.display = hide ? 'none' : ''; })); }
+  let q = 0; new MutationObserver(()=>{ if(!q) q = setTimeout(()=>{ q = 0; try{ sections(); }catch(e){} }, 50); }).observe(document.body, {childList:true, subtree:true});
+})();

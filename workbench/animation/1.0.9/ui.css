@@ -327,3 +327,6 @@ body.native #wrap,body.native .wrap{transform:none!important}
 .dialkit-slider-value{flex:none!important;margin-left:12px!important}
 .dialkit-slider-wrapper .dialkit-slider-value::after{content:var(--mk-unit,"");margin-left:.3em;opacity:.6}
 .dialkit-slider-wrapper.mk-changed .dialkit-slider-value,.dialkit-slider-wrapper.mk-changed .dialkit-slider-label,.dialkit-folder-header.mk-changed .dialkit-folder-title-row{color:var(--d-text)!important}
+
+/* 1.0.9 panel section headings */
+.dialkit-root .mk-sec{font:600 11px/1 var(--ui,system-ui);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:14px 2px 6px}
