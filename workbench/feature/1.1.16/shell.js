@@ -733,8 +733,11 @@ function edUndoable(ed,mutate){ const before=ed.innerHTML; mutate(); const after
     done=document.execCommand("insertHTML",false,after); if(done){ cleanSpans(ed); sl.removeAllRanges(); } }catch(e){ done=false; }
   /* the browser keeps a wrapping block it was asked to remove (e.g. an imported .imp div around the whole section):
      check the result and fall back to a plain replace (not undoable) when proposals don't match */
+  /* also when it nests blocks differently (it wrapped lists in a heading: the whole Brief turned bold, Hannes 08.12.):
+     compare the block structure and the text; any difference → plain replace */
   if(done){ const want=document.createElement("div"); want.innerHTML=after; const cnt=r=>r.querySelectorAll("span.ai,.imp").length;
-    if(cnt(ed)!==cnt(want)) done=false; }
+    const sig=r=>[...r.querySelectorAll("h1,h2,h3,h4,h5,h6,p,ul,ol,li,div")].map(n=>n.tagName+">"+(n.parentElement===r?"":n.parentElement.tagName)).join(","), txt=r=>r.textContent.replace(/\s+/g," ").trim();
+    if(cnt(ed)!==cnt(want) || sig(ed)!==sig(want) || txt(ed)!==txt(want)) done=false; }
   if(!done) ed.innerHTML=after;
   if(sc) sc.scrollTop=top; return ed; }
 /* undo / redo of an accept or decline: proposals that are back get their thread reopened */

@@ -23,7 +23,8 @@
     const variant = k=>(A.defaults[k||kind]||{}).variant, tapT = trans.find(t=>t.trigger==='tap');
     function run(k){ kind = k; cancelAnimationFrame(raf); model = E.modelFor(variant(k), k, null); if(!model) return;
       view.enter && view.enter(model); t0 = performance.now();
-      const step = now=>{ const t = Math.min(model.dur, now - t0); view.draw(model, model.at(t)); if(t < model.dur) raf = requestAnimationFrame(step); };
+      const loops = model.loops===true || model.kind==='loop';   /* 08.12.: looping animations (an empty state's build-up) keep running */
+      const step = now=>{ let t = Math.min(model.dur, now - t0); if(loops && t >= model.dur){ t0 = now; t = 0; } view.draw(model, model.at(t)); if(loops || t < model.dur) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step); }
     const api = {host:'feature', play:(k)=>run(tapT ? tapT.kind : k), kind:()=>kind, variant:()=>variant(), goto(){}, rest(){}, runs:()=>null, model:()=>model,
       tNow:()=>model ? performance.now()-t0 : 0, tlMode:()=>'', opened:()=>true, modelFor:E.modelFor, realKeyboard:false, scale:()=>1};

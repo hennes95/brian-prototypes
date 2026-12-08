@@ -69,8 +69,10 @@ for i in (3, 2, 1):
     st = body.index(f'<div class="bu bu{i}"')
     a, e = card_span(body, st)
     body = body[:a] + '<span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; text-wrap: pretty">{{card' + str(i) + "}}</span>" + body[e:]
-body = re.sub(r'class="bu bu(\d)"', r'class="b79bu b79bu\1" data-el="es.card\1" data-label="Activity card \1"', body)
-body = body.replace('class="h2in"', 'class="b79h2in"')
+body = re.sub(r'class="bu bu(\d)"', r'class="b79bu b79bu\1" data-card="\1" data-el="es.card\1" data-label="Activity card \1"', body)
+body = body.replace('class="h2in"', 'class="b79h2in" data-hill2=""')
+# the first unit name: the animation slides it up after card 1 takes off (Hannes 08.12.)
+body = body.replace('<p style="margin: 0 0 4px; font-size: 11px', '<p data-unit1="" style="margin: 0 0 4px; font-size: 11px', 1)
 # one-line cards and tighter spacing so the animation has room at the bottom (Hannes 08.12., Figma Teacher-CMS 10803:198)
 def sub1(old, new, count):
     global body
@@ -103,6 +105,9 @@ base = """/* BR-7179 pack: board 5 base styles (scoped) */
 .b79 .cta{padding-top:4px!important}.b79 .cta svg{margin-top:-4px}   /* Nunito Sans caps sit ~1.5 px high in a 32 px button: optical centring (Hannes 08.12., measured) */
 #pwrap .phone.dev-desktop{background:#fff;overflow:hidden;position:relative;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.18)}
 .b79 .b79bu{position:relative;z-index:5;transform-origin:50% 50%}
+/* the animation workbench's Default runs here (motion/buildup.js): CSS animation off, the engine draws every frame */
+.b79.b79rt .b79bu,.b79.b79rt .b79h2in,.b79.b79rt .b79l,.b79.b79rt .b79l::after,.b79.b79rt .b79ph,.b79.b79rt .b79cr{animation:none!important}
+.b79.b79rt .b79l.cur::after{opacity:1!important}.b79.b79rt .b79cr.on{opacity:1!important}
 .b79 .b79ph{position:absolute;left:2px;top:0;white-space:nowrap;color:#9a9a9a;font-weight:500;opacity:0}
 .b79 .b79cr{position:absolute;left:0;top:1px;bottom:1px;width:1.5px;background:#3a3a3a;opacity:0}
 .b79 .b79l{position:relative;opacity:0}.b79 .b79l::after{content:"";position:absolute;left:100%;top:1px;bottom:1px;width:1.5px;background:#3a3a3a;opacity:0}

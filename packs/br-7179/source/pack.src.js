@@ -8,7 +8,9 @@ const PACK={
   ui:{sel:{kind:"state",mode:"es",state:"es-build"},variant:"v5",context:"content"},
   protoStartKind:"es-build",
   links:[],   /* filled from pack.json → links below */
-  animations:{es:[{name:"Build-up", url:"https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi"}]}
+  animations:{es:[{name:"Build-up", url:"https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi", anim:"buildup"}]},
+  /* the build-up loop from the animation workbench (baked by tools/bake_motion.py → motion/buildup.js); the CSS version stays as fallback */
+  transitions:[{id:"es-buildup", mode:"es", from:"es-build", to:"es-build", anim:"buildup", kind:"loop", trigger:"enter", label:"Build-up"}]
 };
 const FIG = id => "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=" + id;
 
@@ -100,6 +102,9 @@ function renderStage(){
   const W = document.getElementById("pwrap"); const st = curState(); if (!st){ W.innerHTML = ""; return; }
   if (!ui.live) ui.live = { _m:1 };
   W.innerHTML = `<svg class="lines" id="lines"></svg>${phoneHTML(st, ui.live, true)}`;
+  const ph = W.querySelector(".phone"), rt = st.kind === "es-build" && MOTION.has("buildup", "loop");
+  if (rt) ph.querySelector(".b79").classList.add("b79rt");
+  MOTION.attach(rt ? ph : null, st.id);
   langUI(); fit(); placeBadges(); renderMinimap(); setTimeout(() => { try{ placeAgtDots(); updTpBadges(); }catch(e){} }, 30);
 }
 function fit(){
