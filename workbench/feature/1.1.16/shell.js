@@ -731,6 +731,10 @@ function edUndoable(ed,mutate){ const before=ed.innerHTML; mutate(); const after
   const sc=$("#edscroll"), top=sc?sc.scrollTop:0; ed.innerHTML=before;
   let done=false; try{ ed.focus({preventScroll:true}); const r=document.createRange(); r.selectNodeContents(ed); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r);
     done=document.execCommand("insertHTML",false,after); if(done){ cleanSpans(ed); sl.removeAllRanges(); } }catch(e){ done=false; }
+  /* the browser keeps a wrapping block it was asked to remove (e.g. an imported .imp div around the whole section):
+     check the result and fall back to a plain replace (not undoable) when proposals don't match */
+  if(done){ const want=document.createElement("div"); want.innerHTML=after; const cnt=r=>r.querySelectorAll("span.ai,.imp").length;
+    if(cnt(ed)!==cnt(want)) done=false; }
   if(!done) ed.innerHTML=after;
   if(sc) sc.scrollTop=top; return ed; }
 /* undo / redo of an accept or decline: proposals that are back get their thread reopened */

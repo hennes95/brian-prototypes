@@ -7,6 +7,7 @@
 - Undo for proposals: accepting or declining one of Claude's proposals (✓ / ✕, also in its thread and "Accept all") goes into the section's own undo history, so ⌘Z / ⌘⇧Z undo and redo it like typing. The cursor lands in that section, so ⌘Z works right after the click. (Hannes 08.12., BR-7179; Gaps & Issues "Undo accept / decline of Claude's proposals")
 - A proposal brought back by undo gets its thread reopened (status cleared).
 - "Accept all" touches several sections: ⌘Z undoes it section by section.
+- Fix (same day): accepting an imported block (grey "From ticket") that wraps a whole section did nothing, because the browser kept the wrapper. Such changes now fall back to a plain replace (not undoable).
 
 ## 1.1.15 (04.12.26)
 - A reply typed in a proposal thread is kept per proposal in the browser (localStorage) and restored when the thread opens again, also after a reload; cleared on Send, Accept or Decline (Hannes lost a reply by clicking outside).
