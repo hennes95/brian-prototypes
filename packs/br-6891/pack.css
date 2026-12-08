@@ -350,7 +350,7 @@
 .fx .ip-text{padding:16px;min-height:150px;font-size:14px;line-height:1.5;color:var(--dark-grey);display:flex;flex-direction:column;gap:12px}
 .fx .ip-text p{margin:0}.fx .ip-text a{color:#1a5fd1}
 .fx .ip-select{display:flex;align-items:center;justify-content:space-between;width:300px;border:1px solid var(--mono-400);border-radius:4px;padding:10px 16px;font-size:14px;color:var(--dark-grey);background:var(--white)}
-.fx .ip .ac-kb,.fx .cb .ac-kb{max-width:420px}
+.fx .ip .ac-kb{max-width:420px}
 .fx .cb{display:flex;flex-direction:column;gap:16px;overflow-y:auto}
 .fx .cb-main{display:flex;gap:40px;align-items:flex-start}
 .fx .cb-left{width:300px;flex:0 0 300px;display:flex;flex-direction:column;gap:20px}
