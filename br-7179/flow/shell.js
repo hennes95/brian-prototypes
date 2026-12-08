@@ -43,7 +43,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.15"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.16"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
@@ -443,7 +443,7 @@ function exec(cmd){
   if(cmd==="outdent") document.execCommand("outdent");
   if(cmd==="ask"){ insertAsk(); return; }
   cleanSpans(ed);
-  if(cmd==="accept"){ document.querySelectorAll("#edscroll .ed").forEach(x=>{ if(x.querySelector("span.ai,.imp")){ x.querySelectorAll("span.ai,.imp").forEach(sp=>sp.replaceWith(...sp.childNodes)); edSave(x); } }); placeAiCtl(); return; }
+  if(cmd==="accept"){ document.querySelectorAll("#edscroll .ed").forEach(x=>{ if(x.querySelector("span.ai,.imp")){ edUndoable(x,()=>x.querySelectorAll("span.ai,.imp").forEach(sp=>sp.replaceWith(...sp.childNodes))); edSave(x); } }); placeAiCtl(); return; }
   edSave(ed);
 }
 docEl.addEventListener("click",e=>{ const b=e.target.closest("[data-cmd]"); if(b){ e.preventDefault(); exec(b.dataset.cmd); return; }
@@ -722,9 +722,21 @@ function prHeads(sc){ return prGroups(sc).map(g=>g[0]); }
 function prGrp(sp){ prGroups(); return (sp&&sp._grp&&sp._grp.includes(sp))?sp._grp:[sp]; }
 function prText(sp){ return prGrp(sp).map(x=>x.textContent).join(" · "); }
 function prApply(sp,ok){ const g=prGrp(sp), ed=g[0].closest(".ed"); g.forEach(x=>thDone(x, ok?"accepted":"declined"));
+  return edUndoable(ed,()=>{
   [...g].reverse().forEach(x=>{ if(ok) x.replaceWith(...x.childNodes); else { const li=x.closest("li"); x.remove(); if(li&&!textOf(li.innerHTML).trim()&&!li.querySelector("span.ai,.imp")) li.remove(); } });
-  if(!ok) ed.querySelectorAll("ul,ol").forEach(l=>{ if(!l.children.length) l.remove(); });
-  return ed; }
+  if(!ok) ed.querySelectorAll("ul,ol").forEach(l=>{ if(!l.children.length) l.remove(); }); }); }
+/* 1.1.16: accept / decline go into the section's own undo history (⌘Z / ⌘⇧Z), like typing (Hannes 08.12., BR-7179).
+   The change is worked out on the live section, then put back and applied with insertHTML, which the browser records as one step. */
+function edUndoable(ed,mutate){ const before=ed.innerHTML; mutate(); const after=ed.innerHTML; if(after===before) return ed;
+  const sc=$("#edscroll"), top=sc?sc.scrollTop:0; ed.innerHTML=before;
+  let done=false; try{ ed.focus({preventScroll:true}); const r=document.createRange(); r.selectNodeContents(ed); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r);
+    done=document.execCommand("insertHTML",false,after); if(done){ cleanSpans(ed); sl.removeAllRanges(); } }catch(e){ done=false; }
+  if(!done) ed.innerHTML=after;
+  if(sc) sc.scrollTop=top; return ed; }
+/* undo / redo of an accept or decline: proposals that are back get their thread reopened */
+document.addEventListener("input",e=>{ if(e.inputType!=="historyUndo"&&e.inputType!=="historyRedo") return; const ed=e.target.closest&&e.target.closest(".ed"); if(!ed) return;
+  const T=thAll(); let ch=false; ed.querySelectorAll("span.ai,.imp").forEach(sp=>{ const t=sp.dataset.p&&T[sp.dataset.p]; if(t&&(t.status==="accepted"||t.status==="declined")){ delete t.status; ch=true; } });
+  if(ch) save(); requestAnimationFrame(()=>{ try{ placeAiCtl(); updateCounters(); }catch(_){} }); });
 function thAll(){ S.threads=S.threads||{}; return S.threads; }
 function thWaiting(){ const T=thAll(); return prHeads().filter(sp=>sp.dataset.p&&T[sp.dataset.p]&&T[sp.dataset.p].wait).length; }
 function thIds(sc){ let changed=new Set(); sc.querySelectorAll(".ed span.ai,.ed .imp").forEach(sp=>{ if(!sp.dataset.p){ sp.dataset.p=uid("p-"); changed.add(sp.closest(".ed")); } }); changed.forEach(ed=>{ if(ed){ const f=ed.dataset.state?find(ed.dataset.state):null; if(f) f.s.doc=ed.innerHTML; else if(ed.dataset.key) S.docs[ed.dataset.key]=ed.innerHTML; } }); if(changed.size) save(); }

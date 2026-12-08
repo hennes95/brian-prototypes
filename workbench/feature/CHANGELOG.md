@@ -3,6 +3,11 @@
 ## Repo workflow · 04.12.26 (no shell code change)
 - Gaps check on every commit: `.githooks/commit-msg` refuses a commit without a line `Gaps: none` or `Gaps: logged "<item>"`. The build tools (`assemble.py`, `assemble_motion.py`, `phone_build.py`, `bake_motion.py`) switch the hook on in every clone. Why: logging gaps was a written rule only and got skipped in long threads (Hannes 04.12.).
 
+## 1.1.16 (08.12.26)
+- Undo for proposals: accepting or declining one of Claude's proposals (✓ / ✕, also in its thread and "Accept all") goes into the section's own undo history, so ⌘Z / ⌘⇧Z undo and redo it like typing. The cursor lands in that section, so ⌘Z works right after the click. (Hannes 08.12., BR-7179; Gaps & Issues "Undo accept / decline of Claude's proposals")
+- A proposal brought back by undo gets its thread reopened (status cleared).
+- "Accept all" touches several sections: ⌘Z undoes it section by section.
+
 ## 1.1.15 (04.12.26)
 - A reply typed in a proposal thread is kept per proposal in the browser (localStorage) and restored when the thread opens again, also after a reload; cleared on Send, Accept or Decline (Hannes lost a reply by clicking outside).
 - The shell's own popovers (thread popover, comment card with "Mark as done", spec/screen comment popups) carry `data-annotation-popup`, which Agentation skips: clicks on their buttons no longer reach the comment tool (Accept, Send and Mark as done did nothing live).
