@@ -8,8 +8,8 @@
   "note": "Quick fix (08.12.): texts live here until the ticket's Copies page exists; then this file is filled from it. DE is Claude's draft. FR/ES fall back to EN.",
   "texts": {
     "courseContent.emptyState.title": {
-      "en": "Create the first activity for your course",
-      "de": "Erstelle die erste Aktivität für deinen Kurs"
+      "en": "Create your first activity",
+      "de": "Erstelle deine erste Aktivität"
     },
     "courseContent.emptyState.body": {
       "en": "Courses are made of activities your students work through step by step. Try the first one in your next lesson.",
