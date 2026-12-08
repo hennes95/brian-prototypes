@@ -8,12 +8,12 @@
   "note": "Quick fix (08.12.): texts live here until the ticket's Copies page exists; then this file is filled from it. DE is Claude's draft. FR/ES fall back to EN.",
   "texts": {
     "courseContent.emptyState.title": {
-      "en": "Add the first activity to your course",
-      "de": "Füge deinem Kurs die erste Aktivität hinzu"
+      "en": "Create the first activity for your course",
+      "de": "Erstelle die erste Aktivität für deinen Kurs"
     },
     "courseContent.emptyState.body": {
-      "en": "Courses are made of activities: different modules your students work through. Start with your first one and test it in your next lesson.",
-      "de": "Kurse bestehen aus Aktivitäten – verschiedene Module, die deine Lernenden erledigen. Starte mit deiner ersten und teste sie in der nächsten Stunde."
+      "en": "Courses are made of activities your students work through step by step. Try the first one in your next lesson.",
+      "de": "Kurse bestehen aus Aktivitäten, die deine Lernenden Schritt für Schritt bearbeiten. Teste die erste gleich in deiner nächsten Stunde."
     },
     "courseContent.emptyState.cta": {
       "en": "Create first activity",
