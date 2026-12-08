@@ -28,6 +28,7 @@ button{cursor: pointer;}
 .b79 .cta svg{margin-top: -4px;}
 #pwrap .phone.dev-desktop{background: rgb(255, 255, 255); overflow: hidden; position: relative; border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.18) 0px 18px 60px;}
 .b79 .b79bu{position: relative; z-index: 5; transform-origin: 50% 50%;}
+.b79.b79rt .b79bu, .b79.b79rt .b79h2in, .b79.b79rt .b79l, .b79.b79rt .b79l::after, .b79.b79rt .b79ph, .b79.b79rt .b79cr{animation: auto ease 0s 1 normal none running none !important;}
 .b79 .b79ph{position: absolute; left: 2px; top: 0px; white-space: nowrap; color: rgb(154, 154, 154); font-weight: 500; opacity: 0;}
 .b79 .b79cr{position: absolute; left: 0px; top: 1px; bottom: 1px; width: 1.5px; background: rgb(58, 58, 58); opacity: 0;}
 .b79 .b79l{position: relative; opacity: 0;}

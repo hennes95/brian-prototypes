@@ -71,6 +71,8 @@ for i in (3, 2, 1):
     body = body[:a] + '<span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; text-wrap: pretty">{{card' + str(i) + "}}</span>" + body[e:]
 body = re.sub(r'class="bu bu(\d)"', r'class="b79bu b79bu\1" data-card="\1" data-el="es.card\1" data-label="Activity card \1"', body)
 body = body.replace('class="h2in"', 'class="b79h2in" data-hill2=""')
+# activity visuals: the Not started state of each Figma activity component (Hannes 08.12.: new activities, no progress)
+body = body.replace('alt="AI Dialogue, oral"', 'alt="AI Dialogue"')
 # the first unit name: the animation slides it up after card 1 takes off (Hannes 08.12.)
 body = body.replace('<p style="margin: 0 0 4px; font-size: 11px', '<p data-unit1="" style="margin: 0 0 4px; font-size: 11px', 1)
 # one-line cards and tighter spacing so the animation has room at the bottom (Hannes 08.12., Figma Teacher-CMS 10803:198)
