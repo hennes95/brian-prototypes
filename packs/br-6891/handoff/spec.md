@@ -1,6 +1,6 @@
 # BR-6891 · Hidden course material — spec
 
-> Generated from the Feature Workbench at commit `f5c2450`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
+> Generated from the Feature Workbench at commit `21f3a0a`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
 
 ## Brief
 
@@ -52,11 +52,13 @@
   - Not quoted directly by Brian
 - **R5** Course Materials shows each file's state as a dropdown button in every row (icon, name, caret)
   - Visible and Hidden: blue (Light-Blue / Dark-Blue); Excluded: red (Flagged-BG / Dark-Red)
-  - Edit Knowledge Base and quiz attached files: icon only, as before
-- **R6** Where a file can't be used, its row is inactive
+- **R6** Everywhere else a file shows its state as an icon only
+  - Hidden: crossed-out eye; Excluded: Prohibit icon; Visible: nothing
+  - Hover on the icon: tooltip for that state
+- **R7** Where a file can't be used, its row is inactive
   - Greyed, can't be selected
-  - Edit Knowledge Base: Excluded
-  - Quiz attached files: Hidden and Excluded (same effect for students)
+  - File upload dialog (Edit Knowledge Base): Excluded
+  - Attached files (quiz, info page): Hidden and Excluded (same effect for students)
 
 ### Course Materials ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29229))
 
@@ -109,8 +111,8 @@
 
 - List read-only
 - Visible and Hidden: ticked
-- Hidden: icon (R5)
-- Excluded: inactive row, never ticked (R6)
+- Hidden: icon (R6)
+- Excluded: inactive row, never ticked (R7)
 - Icon hover: tooltip for that state
   - Hidden: text and two images (with source, without source)
   - Excluded: text only, about students and Brian
@@ -125,7 +127,7 @@
 
 #### Attached files (`qz-files`)
 
-- Hidden and Excluded: inactive rows (R6), icons per R5
+- Hidden and Excluded: inactive rows (R7), icons per R6
 - Icon hover: text-only tooltip, right next to the icon, that names the state the teacher set (Hidden or Excluded)
 - Blocked files (BR-6428): keep their own tooltip
   - No extra distinction from hidden files: same effect for students
@@ -148,6 +150,26 @@
 - Tool calls:
   - since Brian cannot access the blocked files those would automatically not be shown in the tool calls
   - For hidden files: they are shown in tool calls
+
+### Info Page · Attached Files ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10791-35476))
+
+#### Attached files (`ip-files`)
+
+- Attached Files: same list as quiz attached files (icon, name, pages and upload date), without the "Show attached files" toggle
+- Hidden and Excluded: inactive rows (R7), icons per R6, tooltip that names the state, as on the quiz
+- "Add Document" button stays below the list, unchanged
+- Students see only the Visible attached files (R4)
+
+### Chatbot · Knowledge Base ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10795-35275))
+
+#### Knowledge base (`cb-kb`)
+
+- Same knowledge base as the AI Dialogue (field instead of the "Add Document" button)
+- Remove the "add document" button and turn it into an "edit" button
+
+#### Edit Knowledge Base (`cb-edit`)
+
+- Same dialog and rules as Edit Knowledge Base
 
 ## Edge cases & touchpoints
 

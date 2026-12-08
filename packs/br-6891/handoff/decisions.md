@@ -16,3 +16,5 @@
 - V3: clicking the column info icon does not pin the tooltip; it opens on hover / focus only.
 - V3: one shared quiz tooltip ("Students cannot access this file") replaced by two that name the state (Hidden / Excluded).
 - V3: hover on the access button and menu rows darkens only the background, never the text.
+- V4 (08.12.): info page attached files are not a knowledge base field and have no own picker dialog; they look like quiz attached files (without the toggle) and keep "Add Document".
+- V4: the chatbot gets no spec of its own; its knowledge base is the AI Dialogue's (same field, same Edit Knowledge Base dialog and rules).

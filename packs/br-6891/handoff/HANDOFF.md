@@ -1,6 +1,6 @@
 # BR-6891 · Hidden course material — handoff
 
-**Source of truth:** `packs/br-6891/handoff/` at commit `f5c2450`. The Notion ticket holds a copy of `spec.md` for reading; it is regenerated from here, never edited by hand.
+**Source of truth:** `packs/br-6891/handoff/` at commit `21f3a0a`. The Notion ticket holds a copy of `spec.md` for reading; it is regenerated from here, never edited by hand.
 
 ## Read in this order
 1. `spec.md` — what the user sees and can do, per state (human-readable).

@@ -1,6 +1,6 @@
 {
   "ticket": "BR-6891",
-  "source": "packs/br-6891 @ f5c2450",
+  "source": "packs/br-6891 @ 21f3a0a",
   "states": [
     {
       "id": "cm-rest",
@@ -61,6 +61,24 @@
       "mode": "Student \u00b7 AI Tutor",
       "name": "Hidden (no citation)",
       "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10520-40919"
+    },
+    {
+      "id": "ip-files",
+      "mode": "Info Page \u00b7 Attached Files",
+      "name": "Attached files",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10791-35476"
+    },
+    {
+      "id": "cb-kb",
+      "mode": "Chatbot \u00b7 Knowledge Base",
+      "name": "Knowledge base",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10795-35275"
+    },
+    {
+      "id": "cb-edit",
+      "mode": "Chatbot \u00b7 Knowledge Base",
+      "name": "Edit Knowledge Base",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10795-35275"
     }
   ],
   "transitions": [],
