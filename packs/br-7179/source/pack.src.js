@@ -21,12 +21,7 @@ const DOCS = {
     "<h4>Goal</h4>" + ul("One clear next step on an empty course: create the first activity", "Show what a course is (a path of activities) without asking the teacher to plan it") +
     "<h4>Scope</h4>" + ul("Content tab of a course without activities (teacher web app)", "EN and DE copy") +
     "<h4>Out of scope</h4>" + ul("Activity creation itself (existing flow)", "\"Ask for material first\" (ticket idea #1), later", "Adapting the Create Course screen to the new video (later, backlog)"),
-  rules: ul(
-    ["<b>R1</b> Empty course: the Content tab shows the empty state instead of learning units (Hannes 07.12.)", "Learning units stay hidden until the first activity exists"],
-    ["<b>R2</b> One primary button: \"Create first activity\" (Hannes 08.12.)", "Opens the existing activity creation", "No secondary \"Set it up with Brian\""],
-    "<b>R3</b> Tabs and sidebar stay as they are (backlog 08.12.)",
-    ["<b>R4</b> On the right: a preview of a learning path that builds itself, as a loop (board 5)", "Info Page → Quiz on hill 1, then hill 2 appears, AI Dialogue on hill 2 (Hannes 08.12.)", "Each card: placeholder (\"New quiz\"), the title types itself, then the card flies to its spot in one move"],
-    ai("<b>R5</b> The preview is decoration: not clickable, hidden from screen readers")),
+  rules: ul(["<b>R1</b> Empty states: one clear next step (Hannes 08.12.)", "At most one call to action", "Always a visual, ideally an animation, that shows what is about to happen", "A short explanation and a clear call to action"]),
   edges: ul(
     ai("Course that had activities and all were deleted: shows the empty state again (R1)"),
     ai("Smaller browser windows: the preview shrinks with the card; below ~1100px wide it drops out and only the text and button stay"),
@@ -37,7 +32,7 @@ const DOCS = {
   questions: ul(ai("Animation: loop forever, or play 2–3 times and stop on the finished path?"), ai("Preview on small screens: hide it, or move it below the text?"))
 };
 const STATE_DOCS = {
-  "es-build": ul("Empty course, Content tab", ["Left: title, two-line text, primary button", "Right: learning-path preview, build-up loop (R4)"], "Button → existing activity creation"),
+  "es-build": ul("Empty course, Content tab: learning units stay hidden until the first activity exists (Hannes 07.12.)", "Tabs and sidebar stay as they are", "Left: title, short text, one button \"Create first activity\" → existing activity creation (R1)", ["Right: a learning path that builds itself, as a loop (R1)", "Info Page → Quiz on hill 1, then hill 2 appears, AI Dialogue on hill 2", "Each card: placeholder (\"New quiz\"), the title types itself, then the card flies to its spot in one move"]),
   "ac-create": ul("Existing activity creation (out of scope, placeholder)")
 };
 const MODES = [
