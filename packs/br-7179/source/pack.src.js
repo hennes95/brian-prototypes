@@ -26,8 +26,7 @@ const DOCS = {
     ["<b>R2</b> One primary button: \"Create first activity\" (Hannes 08.12.)", "Opens the existing activity creation", "No secondary \"Set it up with Brian\""],
     "<b>R3</b> Tabs and sidebar stay as they are (backlog 08.12.)",
     ["<b>R4</b> On the right: a preview of a learning path that builds itself, as a loop (board 5)", "Info Page → Quiz on hill 1, then hill 2 appears, AI Dialogue on hill 2 (Hannes 08.12.)", "Each card: placeholder (\"New quiz\"), the title types itself, then the card flies to its spot in one move"],
-    ai("<b>R5</b> Reduced motion (system setting): the finished path, no loop"),
-    ai("<b>R6</b> The preview is decoration: not clickable, hidden from screen readers")),
+    ai("<b>R5</b> The preview is decoration: not clickable, hidden from screen readers")),
   edges: ul(
     ai("Course that had activities and all were deleted: shows the empty state again (R1)"),
     ai("Smaller browser windows: the preview shrinks with the card; below ~1100px wide it drops out and only the text and button stay"),
@@ -39,11 +38,10 @@ const DOCS = {
 };
 const STATE_DOCS = {
   "es-build": ul("Empty course, Content tab", ["Left: title, two-line text, primary button", "Right: learning-path preview, build-up loop (R4)"], "Button → existing activity creation"),
-  "es-still": ul(ai("Reduced motion: finished path, all three cards in place, no placeholder or cursor")),
   "ac-create": ul("Existing activity creation (out of scope, placeholder)")
 };
 const MODES = [
-  { id:"es", name:"Content tab · empty course", ctx:"content", figma:FIG("10718-1140"), states:[["es-build","Empty state (build-up loop)"],["es-still","Reduced motion"]] },
+  { id:"es", name:"Content tab · empty course", ctx:"content", figma:FIG("10718-1140"), states:[["es-build","Empty state (build-up loop)"]] },
   { id:"ac", name:"Create first activity", ctx:"content", states:[["ac-create","Activity creation (existing)"]] }
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
