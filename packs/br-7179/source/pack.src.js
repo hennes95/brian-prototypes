@@ -20,19 +20,21 @@ const DOCS = {
       ["User tests: the course page overwhelms", "Empty page → \"I need to fill this\"", "Lots of choices (tabs, sidebar)", "No clear next step: three primary CTAs compete", "No progressive disclosure"]) + `</div>` +
     "<h4>Goal</h4>" + ul("One clear next step on an empty course: create the first activity", "Show what a course is (a path of activities) without asking the teacher to plan it") +
     "<h4>Scope</h4>" + ul("Content tab of a course without activities (teacher web app)", "EN and DE copy") +
-    "<h4>Out of scope</h4>" + ul("Activity creation itself (existing flow)", "\"Ask for material first\" (ticket idea #1), later", "Adapting the Create Course screen to the new video (later, backlog)"),
-  rules: ul(["<b>R1</b> Empty states: one clear next step (Hannes 08.12.)", "At most one call to action", "Always a visual, ideally an animation, that shows what is about to happen", "A short explanation and a clear call to action"]),
+    "<h4>Assumptions</h4>" + ul("No materials at hand", "Not lesson planning", "\"Next lesson\" framing confirmed") +
+    "<h4>Validation</h4>" + ul("Ralph reviews copy + animation async, then handover", "Ralph iterates once, then user tests (maybe two variants)") +
+    "<h4>Out of scope</h4>" + ul("Activity creation itself (existing flow)", "\"Ask for material first\" (ticket idea #1), later", "Adapting the Create Course screen to the new video (later, backlog)", "Student app: empty course keeps its existing empty state"),
+  rules: ul(["<b>R1</b> Empty states: one clear next step (Hannes 08.12.)", "At most one call to action", "A visual, ideally an animation", "Short explanation, clear CTA"],
+    "<b>R2</b> \"Preview Course in App\" hidden while the course has no activities and no course material"),
   edges: ul(
     ai("Course that had activities and all were deleted: shows the empty state again (R1)"),
-    ai("Smaller browser windows: the preview shrinks with the card; below ~1100px wide it drops out and only the text and button stay"),
-    ai("Student app: an empty course shows the existing empty unit state (\"Empty course units\" ticket), unchanged")),
+    ai("Smaller browser windows: the preview shrinks with the card; below ~1100px wide it drops out and only the text and button stay")),
   data: ul(ai("None: no new data, nothing changes on existing courses")),
-  side: ul(ai("Tracking: click on \"Create first activity\" (event name with Ralph; backlog: check existing data first)")),
+  side: ul("None yet (tracking: see open questions)"),
   ds: ul(ai("No new components; the activity cards and hills are the student-app map styles, scaled")),
-  questions: ul(ai("Animation: loop forever, or play 2–3 times and stop on the finished path?"), ai("Preview on small screens: hide it, or move it below the text?"))
+  questions: ul("Can we add conversion tracking here? (check existing data with Ralph first)", ai("Animation: loop forever, or play 2–3 times and stop on the finished path?"), ai("Preview on small screens: hide it, or move it below the text?"))
 };
 const STATE_DOCS = {
-  "es-build": ul("Empty course, Content tab: learning units stay hidden until the first activity exists (Hannes 07.12.)", "Tabs and sidebar stay as they are", "Left: title, short text, one button \"Create first activity\" → existing activity creation (R1)", ["Right: a learning path that builds itself, as a loop (R1)", "Info Page → Quiz on hill 1, then hill 2 appears, AI Dialogue on hill 2", "Each card: placeholder (\"New quiz\"), the title types itself, then the card flies to its spot in one move"]),
+  "es-build": ul("Tabs stay", "Animation on the right"),
   "ac-create": ul("Existing activity creation (out of scope, placeholder)")
 };
 const MODES = [

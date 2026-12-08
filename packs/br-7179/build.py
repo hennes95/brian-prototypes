@@ -31,6 +31,10 @@ for blob, f in {
     body = body.replace(f"/_blob/{blob}", f"assets/{f}")
 assert "/_blob/" not in body, "unmapped asset"
 
+# "Preview Course in App" hidden while the course has no activities and no course material (R2, Hannes 08.12.)
+body, n = re.subn(r'<button style="height: 32px; padding: 0 8px; border-radius: 4px; border: 0; background: #63c0ff;[^>]*>.*?Preview Course in App\s*</button>', "", body, flags=re.S)
+assert n == 1
+
 # primary CTA only (Hannes 08.12.): drop "Set it up with Brian"
 body, n = re.subn(r'<a href="#" style="height: 32px; padding: 0 8px; border-radius: 4px; background: #c8e9ff;.*?Set it up with Brian</a>', "", body, flags=re.S)
 assert n == 1
