@@ -3,4 +3,4 @@
 - Order: Info Page, Quiz (hill 1) → hill 2 rises in → AI Dialogue (hill 2).
 - Start position = bottom centre of the preview card, measured on the layout; end = the card's own slot.
 - The preview is decoration: no interaction.
-- The first unit name slides up shortly after card 1 is typed.
+- The first unit name slides up just after card 1 starts to fly.

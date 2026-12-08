@@ -7,7 +7,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__))); os.makedirs('out', exist_o
 rd = lambda p: open(p, encoding='utf-8').read()
 engine = rd('source/engine.js'); open('out/motion-engine.js','w').write(engine)
 manifest = {"format":"motion-package/1","id":"br-7179-buildup","title":"BR-7179 · Learning path build-up","screen":"Teacher CMS, empty Content tab (desktop)",
-  "valuesRevision":2,"artboard":{"w":1720,"h":1080,"statusBar":0},"fonts":"Nunito Sans 500 / 700 / 800 (Google Fonts)",
+  "valuesRevision":3,"artboard":{"w":1720,"h":1080,"statusBar":0},"fonts":"Nunito Sans 500 / 700 / 800 (Google Fonts)",
   "fontLinks":["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700;800&display=swap"],
   "variants":[{"id":"A","name":"V1","about":"Board 5: placeholder, typing, one-move flight"}],
   "defaultVariant":"A","defaultAnimation":"loop",

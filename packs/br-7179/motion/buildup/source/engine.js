@@ -2,7 +2,7 @@
  * One loop on the empty Content tab (board 5, Hannes 08.12.): three activity cards, one after the other.
  * Each card: appears at the bottom of the preview (bigger) → placeholder ("New quiz"), no cursor → the title types
  * itself from the left, steady cursor, blinking once it stops → short hold → flies to its slot on the map in one move while it shrinks.
- * The first unit name slides up shortly after card 1 is typed. After card 2 the second hill
+ * The first unit name slides up just after card 1 starts to fly. After card 2 the second hill
  * rises in; card 3 lands on it. Hold, everything fades, loop.
  * Pure function of time: modelFor(variant, animation, runs) -> { kind, dur, motionEnd, tapLead, seed, at(tMs) -> frame }
  * frame = { cards:[{op, rise 0..1, p 0..1 (flight), typed, ph 0..1, caret: -2 none | -1 at start | n after letter n, on 0/1}], hill:{op, y}, fade } */
@@ -21,7 +21,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
     T('phMs','Placeholder',0,2000,10,400,'ms','timing','Placeholder alone (no cursor) before typing starts.'),
     T('typeMs','Per letter',15,200,1,42,'ms','timing','Typing speed: time per letter.'),
     T('holdMs','Hold typed',0,2000,10,300,'ms','timing','Pause after the last letter, before the flight.'),
-    T('unitDelayMs','Unit name',0,2000,10,150,'ms','timing','When the first unit name slides in, after card 1 is typed.'),
+    T('unitDelayMs','Unit name',0,2000,10,120,'ms','timing','When the first unit name slides in, after card 1 starts to fly.'),
     T('unitMs','Unit name in',100,1500,10,400,'ms','timing','The first unit name fades and slides up.'),
     T('flyMs','Flight',200,2500,10,650,'ms','timing','From the bottom to the slot, in one move.'),
     T('gapMs','Next card',0,2000,10,100,'ms','timing','Pause between a landing and the next card.'),
@@ -45,7 +45,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
   const TIMING = ['startMs','appearMs','phMs','typeMs','holdMs','flyMs','gapMs','hillMs','unitDelayMs','unitMs','endHoldMs','fadeMs'];
   function raw(T){ const c = [], card = (S, n)=>{ const ap = S + T.appearMs, ts = ap + T.phMs, te = ts + n*T.typeMs, fs = te + T.holdMs; return {S, ap, ts, te, fs, fe:fs + T.flyMs, n}; };
     c[0] = card(T.startMs, LEN[0]); c[1] = card(c[0].fe + T.gapMs, LEN[1]);
-    const hill = {a:c[1].fe + T.gapMs, b:c[1].fe + T.gapMs + T.hillMs}, unit = {a:c[0].te + T.unitDelayMs, b:c[0].te + T.unitDelayMs + T.unitMs};
+    const hill = {a:c[1].fe + T.gapMs, b:c[1].fe + T.gapMs + T.hillMs}, unit = {a:c[0].fs + T.unitDelayMs, b:c[0].fs + T.unitDelayMs + T.unitMs};   /* just after card 1 starts to fly (Hannes 08.12.) */
     c[2] = card(hill.b + T.gapMs, LEN[2]);
     const total = c[2].fe + T.endHoldMs + T.fadeMs;
     return {c, hill, unit, total, end:total - T.fadeMs, T}; }
@@ -68,7 +68,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
         if(t >= c.ts && t < c.fs){ const done = c.ts + c.n*T.typeMs; caret = typed - 1; on = t < done ? 1 : (Math.floor((t - done)/530) % 2 === 0 ? 1 : 0); }
         return {op:inn*fade, rise:1-inn, p:fly(t - c.fs), typed, ph:t < c.ts ? 1 : 0, caret, on}; });
       const hp = t < P.hill.a ? 0 : hc(t - P.hill.a);
-      const up = t < P.unit.a ? 0 : uc(t - P.unit.a);   /* first unit name: slides up shortly after card 1 is typed (Hannes 08.12.) */
+      const up = t < P.unit.a ? 0 : uc(t - P.unit.a);   /* first unit name: slides up just after card 1 starts to fly (Hannes 08.12.) */
       return {cards, hill:{op:clamp(hp,0,1)*fade, y:(1-clamp(hp,0,1.15))*V.hillRise}, unit:{op:clamp(up,0,1)*fade, y:(1-clamp(up,0,1.15))*V.unitRise}, fade}; }}; }
 
   function panel(vr, kd){
