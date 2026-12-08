@@ -338,31 +338,3 @@
 /* Hover darkens only the background, never the text (Hannes 07.12.): button and menu rows use the same darker tint */
 .fx .v5 .sa:hover,.fx .v5 .sa:focus-visible{background:#b8dcf5;color:var(--dark-blue,#157ec5)}
 .fx .v5 .sa.acc-x:hover,.fx .v5 .sa.acc-x:focus-visible{background:#f5c6c6;color:var(--dark-red,#d94d4d)}
-
-/* V3 (Hannes 08.12.): Info page + Chatbot touchpoints, knowledge base field pattern */
-.fx button.ac-edit{border:0;cursor:pointer;font-family:inherit}
-.fx button.ac-edit:hover{background:#3aa9f5}
-.fx .ip-chip{padding:2px 8px;border-radius:4px;background:var(--mono-200,#eee);color:var(--mono-700);font-weight:600}
-.fx .ip-req{color:#d94d4d;margin-left:1px}
-.fx .ip-name{width:420px;font-weight:500}
-.fx .ip-editor{border:1px solid var(--bright-blue);border-radius:4px;background:var(--white)}
-.fx .ip-tools{display:flex;gap:18px;align-items:center;padding:10px 16px;background:#fafafa;border-bottom:1px solid var(--mono-300);font-size:14px;color:var(--dark-grey)}
-.fx .ip-text{padding:16px;min-height:150px;font-size:14px;line-height:1.5;color:var(--dark-grey);display:flex;flex-direction:column;gap:12px}
-.fx .ip-text p{margin:0}.fx .ip-text a{color:#1a5fd1}
-.fx .ip-select{display:flex;align-items:center;justify-content:space-between;width:300px;border:1px solid var(--mono-400);border-radius:4px;padding:10px 16px;font-size:14px;color:var(--dark-grey);background:var(--white)}
-.fx .ip .ac-kb,.fx .cb .ac-kb{max-width:420px}
-.fx .cb{display:flex;flex-direction:column;gap:16px;overflow-y:auto}
-.fx .cb-main{display:flex;gap:40px;align-items:flex-start}
-.fx .cb-left{width:300px;flex:0 0 300px;display:flex;flex-direction:column;gap:20px}
-.fx .cb-left h2{margin:0;font-size:28px;font-weight:800;color:var(--dark-grey)}
-.fx .cb-left .qz-g .ac-label{padding-bottom:6px}
-.fx .cb-slider{position:relative;height:4px;border-radius:2px;background:var(--mono-300);margin:10px 0}
-.fx .cb-slider i{position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--bright-blue);border-radius:2px}
-.fx .cb-slider b{position:absolute;left:50%;top:-8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bright-blue)}
-.fx .cb-steps{display:flex;justify-content:space-between;font-size:13px;color:var(--mono-700)}.fx .cb-steps .on{color:var(--bright-blue)}
-.fx .cb-sel span{display:flex;flex-direction:column}.fx .cb-sel small{font-size:12px;color:var(--mono-700)}
-.fx .cb-row{display:flex;align-items:center}.fx .cb-row .ac-label{padding:0}
-.fx .cb-right{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
-.fx .cb-right .ac-seg{align-self:flex-start}
-.fx .cb-tall{min-height:72px}
-.fx .cb-row .sw{margin-left:auto}

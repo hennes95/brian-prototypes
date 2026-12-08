@@ -212,7 +212,6 @@ function uploadDialog(){
 /* Edit Knowledge Base: layout from Figma 10500:25996 (dialog over the AI Dialogue Content tab) and 10452:224 (Uploads Table) */
 const IMG_BOOK="data:image/png;base64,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";
 const KBI = {
-  docw: `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg>`,
   link: `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`,
   info12: `<svg aria-hidden="true" width="12" height="12" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#63c0ff"/><rect x="9" y="8.5" width="2" height="6.5" rx="1" fill="#fff"/><circle cx="10" cy="5.8" r="1.25" fill="#fff"/></svg>`,
   close24: `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>`,
@@ -246,7 +245,7 @@ function dialogueContent(){
     </div></div>`;
 }
 
-function kbDialog(m, owner){
+function kbDialog(m){
   const files = FILES; const usable = FILES.filter(f => ACC(m, f.id) !== "x");
   const sync = m.kbSync;
   const custom = m.kbCustom;
@@ -258,21 +257,21 @@ function kbDialog(m, owner){
       ${k!=="v"?hidEye("kb-hid", ` data-tipk="${k}"`+(f.id==="s"?' data-el="kb.tag" data-label="Hidden icon"':f.id==="x1"?' data-el="kb.excl" data-label="Excluded icon"':""), k):""}</div>`;
   }).join("");
   return `<div class="dim"><div class="dlg kb-dlg" role="dialog" aria-label="Edit Knowledge Base">
-    <div class="kbd-h"><h2>Edit Knowledge Base</h2><button data-act="kb-close"${owner?` data-owner="${owner}"`:""} aria-label="Close">${KBI.close24}</button></div>
+    <div class="kbd-h"><h2>Edit Knowledge Base</h2><button data-act="kb-close" aria-label="Close">${KBI.close24}</button></div>
     <div class="kbd-b">
       <div class="kb-up"><div class="kb-seg"><span class="on">Drag &amp; Drop</span><span>Copy &amp; Paste</span><span>Video</span><span>Website</span></div>
         <div class="kb-drop"><img src="${IMG_BOOK}" alt="" width="80" height="105"><div class="kb-dropt"><p class="kb-dropb">Drag &amp; Drop<br>or <span>browse for a file</span></p><p>(.tiff, .md, .webp, .heif, .pages, .pdf, .key, .svg, .jpeg, .tif, .ods, .heic, .xls, .htm, .ppt, .pptx, .xlsx, .odt, .png, .txt, .numbers, .odp, .jpe, .html, .jpg, .doc, .rtf, .docx, .bmp)</p></div></div></div>
       <div class="kb-list ${sync?"kb-synced":""}">
         <div class="kb-head">
           <div class="kb-title">${KBI.link}<b>Sync with course materials</b>${KBI.info12}<span class="x-sp"></span>
-            <button class="sw ${sync?"on":""}" role="switch" aria-checked="${sync}" aria-label="Sync with course materials" data-act="kb-sync"${owner?` data-owner="${owner}"`:""} data-el="kb.toggle" data-label="Sync toggle"></button></div>
+            <button class="sw ${sync?"on":""}" role="switch" aria-checked="${sync}" aria-label="Sync with course materials" data-act="kb-sync" data-el="kb.toggle" data-label="Sync toggle"></button></div>
           <p class="kb-desc" data-el="kb.copy" data-label="Sync description">${sync?"All course materials are added and removed automatically, including material that is hidden from students.":"Choose the documents this activity uses. Your selection won't change when the course materials change."}</p>
         </div>
         <div class="kb-all">${kbCheck(sync||n===usable.length, `${sync?"disabled":""} aria-label="Select all"`)}<b>Select all</b><span class="x-sp"></span><span class="kb-n">${n} selected</span></div>
         <div class="kb-rows">${rows}</div>
       </div>
     </div>
-    <div class="kbd-f"><button class="btn" ${m.kbDirty?"":"disabled"} data-act="kb-close"${owner?` data-owner="${owner}"`:""}>Apply Changes</button></div>
+    <div class="kbd-f"><button class="btn" ${m.kbDirty?"":"disabled"} data-act="kb-close">Apply Changes</button></div>
   </div></div>`;
 }
 
@@ -304,76 +303,6 @@ function quizPage(m){
       <div class="qz-g">${label("Context")}<div class="qz-ctx"><div class="qz-video"><span>Integers: adding and subtracting</span>${QZI.play}</div><p>In diesem Quiz übst du das Addieren und Subtrahieren ganzer Zahlen mit positiven und negativen Vorzeichen.</p></div></div>
       <div class="qz-g"><div class="ac-label qz-lbl"><span class="qz-l">Attached Files${KBI.info12}</span><span class="qz-show">Show attached files${KBI.info12}<button class="sw ${m.qzShow===false?"":"on"}" role="switch" aria-checked="${m.qzShow!==false}" aria-label="Show attached files" data-act="qz-show"></button></span></div>
         <div class="qz-list" data-el="qz.list" data-label="Attached Files list">${rows}</div></div>
-    </div></div>`;
-}
-
-/* Knowledge base field (Figma 9997:8173 / 9998:8664, "Knowledge Base" in AI Dialogue): icon with count, label, Edit.
-   V3 (Hannes 08.12.): same pattern for an info page's Attached Files and a chatbot's Knowledge Base */
-function kbField(linked, n, text, act, el){
-  return `<div class="ac-kb" data-el="${el}" data-label="Knowledge base field"><span class="ac-kbic">${linked?KBI.link:KBI.docw}<i>${n}</i></span><span class="ac-kbtx">${esc(text)}</span><button class="ac-edit" data-act="${act}">Edit</button></div>`;
-}
-const IP_DEF = { b:true, v:true };
-/* Info page (Content → Info page), editor with Attached Files */
-function infoPage(m){
-  const label = (t, req, info) => `<div class="ac-label">${esc(t)}${req?'<span class="ip-req">*</span>':""}${info?KBI.info12:""}</div>`;
-  const pick = m.ipFiles || IP_DEF; const n = FILES.filter(f => pick[f.id] && ACC(m, f.id) === "v").length;
-  return `<div class="ac qz ip">
-    <div class="ac-bar"><div class="ac-crumbs"><span>Content</span>${KBI.arrowR}<span class="ip-chip">Info page</span><span>Coordinate System</span><span class="ac-copy">${KBI.link}Copy link for students</span></div>
-      <span class="ac-active">Active${KBI.caretUp}</span></div>
-    <div class="qz-body">
-      <div class="qz-g">${label("Page name", true)}<div class="qz-name ip-name">Coordinate System</div></div>
-      <div class="qz-g">${label("Content")}<div class="ip-editor"><div class="ip-tools"><span>Normal</span><b>B</b><i>I</i><u>U</u><span>• list</span><span>1. list</span><span>x₂ x²</span><span>❝ ‹/›</span><span>link · image · ƒx</span></div>
-        <div class="ip-text"><p>Before we start multiplying rational numbers, let's look at the coordinate system.</p><p>Get to know how numbers are shown on a coordinate grid with <a href="#">this interactive graph</a>.</p></div></div></div>
-      <div class="qz-g">${label("Points", false, true)}<div class="ip-select">5 points${KBI.caretDown}</div></div>
-      <div class="qz-g">${label("Attached Files")}${kbField(false, n, n === 1 ? "1 Document" : n + " Documents", "ip-edit", "ip.field")}</div>
-    </div></div>`;
-}
-/* Edit attached files: course materials to pick from. Students see attached files, so Hidden and Excluded rows are inactive (R6) */
-function attachDialog(m){
-  const pick = m.ipFiles || IP_DEF;
-  const usable = FILES.filter(f => ACC(m, f.id) === "v"); const n = usable.filter(f => pick[f.id]).length;
-  const rows = FILES.map(f => { const k = ACC(m, f.id), off = k !== "v", on = !off && !!pick[f.id];
-    return `<div class="kb-row ${off?"kb-off":""}">${kbCheck(on, `${off?"disabled":""} data-act="ip-pick" data-id="${f.id}" aria-label="${esc(f.name)}${off?` (${ACC_NAME[k].toLowerCase()})`:""}"`)}
-      <span class="kb-doc">${KBI.doc}</span><span class="kb-name">${esc(f.name)}</span>
-      ${off?hidEye("kb-hid", ` data-tipk="${k==="x"?"qx":"qh"}"`+(f.id==="s"?' data-el="ip.hidden" data-label="Hidden icon"':f.id==="x1"?' data-el="ip.excl" data-label="Excluded icon"':""), k):""}</div>`; }).join("");
-  return `<div class="dim"><div class="dlg kb-dlg" role="dialog" aria-label="Attached Files">
-    <div class="kbd-h"><h2>Attached Files</h2><button data-act="ip-close" aria-label="Close">${KBI.close24}</button></div>
-    <div class="kbd-b">
-      <div class="kb-up"><div class="kb-seg"><span class="on">Drag &amp; Drop</span><span>Copy &amp; Paste</span><span>Video</span><span>Website</span></div>
-        <div class="kb-drop"><img src="${IMG_BOOK}" alt="" width="80" height="105"><div class="kb-dropt"><p class="kb-dropb">Drag &amp; Drop<br>or <span>browse for a file</span></p></div></div></div>
-      <div class="kb-list">
-        <div class="kb-head"><div class="kb-title"><b>Course materials</b></div>
-          <p class="kb-desc" data-el="ip.copy" data-label="Attached files description">Students can open the files you attach here.</p></div>
-        <div class="kb-all">${kbCheck(n===usable.length, `data-act="ip-all" aria-label="Select all"`)}<b>Select all</b><span class="x-sp"></span><span class="kb-n">${n} selected</span></div>
-        <div class="kb-rows">${rows}</div>
-      </div>
-    </div>
-    <div class="kbd-f"><button class="btn" ${m.ipDirty?"":"disabled"} data-act="ip-close">Apply Changes</button></div>
-  </div></div>`;
-}
-/* Chatbot (Content → Chatbot), Configure tab with Knowledge Base */
-function chatbotPage(m){
-  const label = (t, req, info=true) => `<div class="ac-label">${esc(t)}${req?'<span class="ip-req">*</span>':""}${info?KBI.info12:""}</div>`;
-  const usable = FILES.filter(f => ACC(m, f.id) !== "x"); const custom = m.kbCustom || {};
-  const n = m.kbSync ? usable.length : usable.filter(f => custom[f.id]).length;
-  return `<div class="ac cb">
-    <div class="ac-bar"><div class="ac-crumbs"><span>Content</span>${KBI.arrowR}<span class="ip-chip">Chatbot</span><span>Phon</span><span class="ac-copy">${KBI.link}Copy link for students</span></div>
-      <span class="ac-active">Active${KBI.caretUp}</span></div>
-    <div class="cb-main">
-      <div class="cb-left"><h2>Phon</h2>
-        <div class="qz-g">${label("Course settings")}</div>
-        <div class="qz-g">${label("Language difficulty")}<div class="cb-slider"><i></i><b></b></div><div class="cb-steps"><span>Easy</span><span class="on">Normal</span><span>Advanced</span></div></div>
-        <div class="qz-g">${label("Course level", false, false)}<div class="ip-select cb-sel"><span>Primary school<small>(age 9–11)</small></span>${KBI.caretDown}</div></div>
-        <div class="qz-g">${label("AI model", false, false)}<div class="ip-select cb-sel"><span>Universal model<small>Fast and highly intelligent</small></span>${KBI.caretDown}</div></div>
-        <div class="cb-row">${label("Cheat protection")}<span class="x-sp"></span><span class="sw" role="switch" aria-checked="false"></span></div>
-      </div>
-      <div class="cb-right"><div class="ac-seg"><span class="on">Configure</span><span>Preview</span></div>
-        <div class="ac-panel">
-          <div class="ac-group">${label("Chatbot name", true, false)}<div class="ac-field">Phon</div></div>
-          <div class="ac-group">${label("Instructions for learners", true)}<div class="ac-field cb-tall">If you have questions about photosynthesis, Phon can help too.</div></div>
-          <div class="ac-group">${label("Internal Instruction for Chatbot", true)}<div class="ac-field cb-tall">You are a grade 5 teacher and help learners understand photosynthesis better.<br>Avoid direct solutions, encourage their own understanding.</div></div>
-          <div class="ac-group">${label("Knowledge Base")}${kbField(m.kbSync, n, m.kbSync ? "All course materials" : (n === 1 ? "1 Document" : n + " Documents"), "cb-edit", "cb.field")}</div>
-        </div></div>
     </div></div>`;
 }
 
@@ -454,9 +383,7 @@ const MODES = [
   { id:"cm", name:"Course Materials", ctx:"cms", device:"desktop", figma:FIG("10491-24801"), states:[["cm-rest","Resting"],["cm-hover","Row hover"],["cm-menu","Access menu open"],["cm-tip","Info tooltip"],["cm-bulk","Rows selected"]] },
   { id:"kb", name:"Edit Knowledge Base", ctx:"kb", device:"desktop", figma:FIG("10442-5055"), states:[["kb-sync","Synced (toggle on)"],["kb-custom","Custom selection"]] },
   { id:"qz", name:"Quiz · Attached Files", ctx:"quiz", device:"desktop", figma:FIG("10520-43974"), states:[["qz-files","Attached files"]] },
-  { id:"st", name:"Student · AI Tutor", ctx:"student", device:"phone", figma:FIG("10520-40919"), states:[["st-vis","Default (source visible)"],["st-hid","Hidden (no citation)"]] },
-  { id:"ip", name:"Info Page · Attached Files", ctx:"info", device:"desktop", figma:"", states:[["ip-files","Attached files"],["ip-edit","Edit attached files"]] },
-  { id:"cb", name:"Chatbot · Knowledge Base", ctx:"chatbot", device:"desktop", figma:"", states:[["cb-kb","Knowledge base"],["cb-edit","Edit Knowledge Base"]] }
+  { id:"st", name:"Student · AI Tutor", ctx:"student", device:"phone", figma:FIG("10520-40919"), states:[["st-vis","Default (source visible)"],["st-hid","Hidden (no citation)"]] }
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
   modes: MODES.map(m => ({ id:m.id, name:m.name, status:"open", figma:m.figma, states:m.states.map(([id,name]) => ({ id, name, kind:id, doc:STATE_DOCS[id]||"", links:{} })) })) };
@@ -465,11 +392,9 @@ const CONTEXTS = [
   { id:"cms", name:"Course Materials", ctx:"cms", figma:FIG("10491-24801") },
   { id:"kb", name:"AI Dialogue · Knowledge Base", ctx:"kb", figma:FIG("10442-5055") },
   { id:"quiz", name:"Quiz · Attached Files", ctx:"quiz", figma:FIG("10520-43974") },
-  { id:"student", name:"Student · AI Tutor / Chatbot", ctx:"student" },
-  { id:"info", name:"Info Page · Attached Files", ctx:"info" },
-  { id:"chatbot", name:"Chatbot · Knowledge Base", ctx:"chatbot" }
+  { id:"student", name:"Student · AI Tutor / Chatbot", ctx:"student" }
 ];
-const EL_ORDER = ["cm.col","cm.info","cm.rest","cm.access","cm.tip","cm.bulk","cm.bulkHide","cm.bulkShow","cm.menu","kb.excl","qz.excl","kb.toggle","kb.copy","kb.tag","qz.list","qz.hidden","st.chipVisible","st.chipHidden","cm.add","ip.field","ip.copy","ip.hidden","ip.excl","cb.field"];
+const EL_ORDER = ["cm.col","cm.info","cm.rest","cm.access","cm.tip","cm.bulk","cm.bulkHide","cm.bulkShow","cm.menu","kb.excl","qz.excl","kb.toggle","kb.copy","kb.tag","qz.list","qz.hidden","st.chipVisible","st.chipHidden","cm.add"];
 const DEVICES = { desktop:{ w:1720, h:1080 }, phone:{ w:402, h:874 } };
 const META = id => MODES.find(m => m.id === id) || MODES[0];
 
@@ -515,8 +440,6 @@ function screen(stateId, variant, m){
     if (mode === "kb") return teacherShell(dialogueContent(), kbDialog(m), "Content");
     if (mode === "qz") return teacherShell(quizPage(m), "", "Content", "Maths Grade 7");
     if (mode === "st") return student(m);
-    if (mode === "ip") return teacherShell(infoPage(m), stateId === "ip-edit" ? attachDialog(m) : "", "Content", "Maths – Rational Numbers");
-    if (mode === "cb") return teacherShell(chatbotPage(m), stateId === "cb-edit" ? kbDialog(m, "cb") : "", "Content", "Science Grade 5");
     return `<div style="height:100%;display:flex;align-items:center;justify-content:center;font:600 16px Nunito,sans-serif;color:#858585">New screen · spec it on the right</div>`;
 }
 
@@ -582,15 +505,8 @@ function act(t){
     else if (a === "sel-all"){ const files = FILES.concat(m.added?[NEW_FILE]:[]); const all = files.every(f => s[f.id]); const n = {}; if (!all) files.forEach(f => n[f.id] = true); api.set({ selected:n }, all ? "cm-rest" : "cm-bulk"); }
     else if (a === "tip"){ /* V3: the column tooltip opens on hover / focus only, a click does nothing (Hannes 07.12.) */ }
     else if (a === "up-keep" || a === "up-hide"){ h.n = a === "up-hide"; api.set({ hidden:h, added:true }, "cm-rest"); }
-    else if (a === "kb-close" && t.dataset.owner === "cb"){ api.set({ kbDirty:false }, "cb-kb"); }
     else if (a === "up-close" || a === "kb-close"){ api.go("cm-rest"); }
-    else if (a === "kb-sync" && t.dataset.owner === "cb"){ api.set({ kbSync: !m.kbSync, kbDirty:true }); }
     else if (a === "kb-sync"){ api.set({ kbSync: !m.kbSync, kbDirty:true }, m.kbSync ? "kb-custom" : "kb-sync"); }
-    else if (a === "cb-edit"){ api.set({ kbDirty:false }, "cb-edit"); }
-    else if (a === "ip-edit"){ api.set({ ipDirty:false }, "ip-edit"); }
-    else if (a === "ip-close"){ api.set({ ipDirty:false }, "ip-files"); }
-    else if (a === "ip-pick"){ const c = Object.assign({}, m.ipFiles || IP_DEF); c[id] = !c[id]; api.set({ ipFiles:c, ipDirty:true }); }
-    else if (a === "ip-all"){ const usable = FILES.filter(f => ACC(m, f.id) === "v"); const c = Object.assign({}, m.ipFiles || IP_DEF); const all = usable.every(f => c[f.id]); usable.forEach(f => c[f.id] = !all); api.set({ ipFiles:c, ipDirty:true }); }
     else if (a === "kb-pick"){ const c = Object.assign({}, m.kbCustom); c[id] = !c[id]; api.set({ kbCustom:c, kbDirty:true }); }
     
     else if (a === "qz-show"){ api.set({ qzShow: m.qzShow === false }); }
