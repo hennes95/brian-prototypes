@@ -176,6 +176,7 @@
     pn.tweaks.forEach(t=>{ if(V[t.k]!==t.def) init[t.label] = V[t.k]; });
     pn.springs.forEach(s=>{ if(JSON.stringify(V[s.k])!==JSON.stringify(s.def)) init[s.label] = Object.assign({type:V[s.k]&&V[s.k].ease?'easing':'spring'}, V[s.k]); });
     if(Object.keys(init).length){ try{ dkKit.setValues(init); }catch(e){} }
+    linkNat = null; linkTot = null; if(E.naturalTotal){ const tk = totalKey(); if(tk){ linkNat = E.naturalTotal(V); linkTot = V[tk]; } }
     if(window.__mockAfterPanel) setTimeout(window.__mockAfterPanel, 0);
     dkKit.subscribe(vals=>{
       Object.keys(LAB).forEach(l=>{ const k = LAB[l], v = vals[l]; if(v===undefined) return;
@@ -288,7 +289,16 @@
     const m = modelFor(variant,kd); if(!m) return;
     const kc = kind!==kd; kind = kd; model = m; tNow = 0; if(kc) renderPanel(); enterTimeline(); draw(); play();
   }
-  function onTweak(){ const m = modelFor(variant,kind); if(!m) return; model = m; tNow = Math.min(tNow,model.dur); if(tlMode) draw(); updateBar(); }
+  /* 1.0.9 (Hannes 08.12.): Total duration follows the timing dials. Shorten a phase and the later ones move up (the engine
+     schedules them back to back) and the total shrinks with it, so no gaps appear. Only for engines with naturalTotal(values). */
+  let linkNat = null, linkTot = null;
+  const totalKey = ()=>{ try{ const tl = E.timeline && E.timeline(variant,kind); return tl && tl.total && tl.total.k; }catch(e){ return null; } };
+  function linkTotal(){ const tk = totalKey(); if(!tk || !E.naturalTotal) return; const nat = E.naturalTotal(V);
+    if(linkNat && Math.abs(nat - linkNat) > .5 && V[tk] === linkTot){ V[tk] = Math.round(V[tk]*nat/linkNat/10)*10; syncPanel([tk]); }
+    linkNat = nat; linkTot = V[tk]; }
+  function syncPanel(keys){ if(!dkKit) return; const up = {}; Object.keys(LAB).forEach(l=>{ if(keys.includes(LAB[l]) && !SPR[LAB[l]]) up[l] = V[LAB[l]]; });
+    if(Object.keys(up).length){ try{ dkKit.setValues(up); }catch(e){} } }
+  function onTweak(){ linkTotal(); const m = modelFor(variant,kind); if(!m) return; model = m; tNow = Math.min(tNow,model.dur); if(tlMode) draw(); updateBar(); }
 
   /* ================= TIMELINE BAR ================= */
   const tlPlay = $('tlPlay'), tlRange = $('tlRange'), tlTime = $('tlTime'), tlRoll = $('tlRoll'), tlExport = $('tlExport'), tlTicks = $('tlTicks');
@@ -474,7 +484,7 @@
     const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !/^(range|button|checkbox)$/.test(t.type||''));
     if(typing) return; e.preventDefault(); if(pkg) toggle();
   });
-  window.__mwb = { model:()=>model, V:()=>V, dk:()=>dkKit, LAB:()=>LAB, pkg:()=>pkg, play, pause, toggle, gotoKind, setVariant,
+  window.__mwb = { model:()=>model, V:()=>V, dk:()=>dkKit, LAB:()=>LAB, pkg:()=>pkg, play, pause, toggle, gotoKind, setVariant, syncPanel:k=>syncPanel(k),
     seek:t=>{ if(!model) return; if(!tlMode) enterTimeline(); pause(); tNow = t; draw(); updateBar(); },
     retime:()=>{ save(); onTweak(); clearTimeout(dkTimer); dkTimer = setTimeout(()=>{ if(model){ tNow = 0; play(); } },90); },
     copyMacro, pasteMacro, packageMarkdown, exportJSON:m=>exportJSON(m), engine:()=>E, values:()=>V, setRun:(vr,kd,run)=>{ ks[vr][kd] = run; },

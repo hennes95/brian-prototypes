@@ -2,6 +2,8 @@
 
 ## 1.0.9 (08.12.26)
 - Looping animations (kind `loop`, or `loops: true` on the model) keep playing after load: at the end they start again instead of stopping (Hannes 08.12.: useful when it plays all the time).
+- Timing sliders are in the panel too (they were only on the timeline), and saved with the panel's versions. Timeline edges and sliders stay in step.
+- Total duration follows the timing (engines with `naturalTotal(values)`): shorten a phase and the later ones move up and the total shrinks with it, so no gaps. Changing Total duration itself still scales every phase.
 - Spring curves end where the spring has settled, so nothing jumps in the last pixels (before: the phase ended at 1.25 × visual duration, ~99 %, then snapped to the end).
 - The timeline button is play / pause now (Space too): pause keeps the frame, play resumes from there. Chips still restart their animation; scrubbing pauses.
 

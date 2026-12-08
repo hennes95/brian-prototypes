@@ -8,13 +8,13 @@
   const create = MotionEngine.create;
   MotionEngine.create = function(ctx){ const E = create(ctx), panel = E.panel;
     E.panelAll = panel;
-    E.panel = (vr,kd)=>{ const p = panel(vr,kd); return {tweaks:p.tweaks.filter(t=>t.role==='feel' || t.role==='duration'), springs:p.springs}; };   // duration + curve + feel
+    E.panel = (vr,kd)=>{ const p = panel(vr,kd); return {tweaks:p.tweaks.filter(t=>t.role==='feel' || t.role==='duration' || t.role==='timing'), springs:p.springs}; };   // duration + curve + feel + timing (1.0.9: timing sliders in the panel too)
     window.__E = E; return E; };
   const E = ()=>window.__E, st = ()=>__mwb.state(), V = ()=>__mwb.V(), DS = ()=>DialKit.DialStore;
   const pkgValue = k=>{ const man = __mwb.pkg().manifest; return k in man.values ? man.values[k] : E().defaults()[k]; };
   const pressMs = ()=>((__mwb.pkg().manifest.interactionDefaults||{}).pressMs);
   const tweakOf = (vr,kd,k)=>E().panelAll(vr,kd).tweaks.find(t=>t.k===k);
-  const offPanel = (vr,kd)=>E().panelAll(vr,kd).tweaks.filter(t=>t.role==='timing' || t.role==='interaction').map(t=>t.k);
+  const offPanel = (vr,kd)=>E().panelAll(vr,kd).tweaks.filter(t=>t.role==='interaction').map(t=>t.k);   // 1.0.9: timing lives in the panel (and its versions) now
 
   /* ---------- versions hold ALL values: DialKit keeps the panel values, we keep the rest per version ---------- */
   const extra = {}, lastActive = {};          // extra[panelId][presetId] = {key: value}
@@ -164,7 +164,7 @@
       el.innerHTML = '<span>'+(c.note||'')+'</span>';
       ['start','end'].forEach(side=>{ const e = c[side]; if(!e) return; const h = document.createElement('b'); h.className = 'h '+(side==='start'?'l':'r'); el.appendChild(h);
         drag(h, side==='start'?c.a:c.b, t=>{ const tw = tweakOf(vr,kd,e.k); V()[e.k] = snapTo(tw, e.raw ? t : (U(t)-e.base)/e.per); }); });
-      dot(el, ch, ()=>{ keys.forEach(k=>{ V()[k] = refOff(vr,kd,k); }); __mwb.retime(); setTimeout(renderTracks,120); });
+      dot(el, ch, ()=>{ keys.forEach(k=>{ V()[k] = refOff(vr,kd,k); }); syncTiming(); __mwb.retime(); setTimeout(renderTracks,120); });
       row.appendChild(el);
     });
     const sc = tracks.querySelector('.mk-scale'), scrub = e=>{ const r = sc.getBoundingClientRect(); __mwb.seek(Math.max(0,Math.min(m.dur,(e.clientX-r.left)/pxPerMs))); };
@@ -173,6 +173,7 @@
     const hgt = tl.offsetHeight; if(hgt!==renderTracks._h){ renderTracks._h = hgt; setTimeout(()=>window.dispatchEvent(new Event('resize')),0); }
     decorate();
   }
+  const syncTiming = ()=>{ const s = st(); __mwb.syncPanel(E().panelAll(s.variant,s.kind).tweaks.filter(t=>t.role==='timing').map(t=>t.k)); };   // timeline edges and panel sliders stay in step
   function drag(handle, t0, apply){
     handle.addEventListener('pointerdown', e=>{ if(e.target.classList.contains('mk-dot')) return; e.preventDefault(); e.stopPropagation();
       const x0 = e.clientX; handle.setPointerCapture(e.pointerId); __mwb.pause();
@@ -180,7 +181,7 @@
       const mv = ev=>{ const dx = ev.clientX-x0; apply(Math.max(0, t0 + dx/pxPerMs));
         if(clip){ if(left){ clip.style.left = (L0+dx)+'px'; clip.style.width = Math.max(4,W0-dx)+'px'; } else clip.style.width = Math.max(4,W0+dx)+'px'; } else handle.style.left = (L0+dx)+'px';
         cancelAnimationFrame(drag.r); drag.r = requestAnimationFrame(()=>__mwb.seek(st().tNow)); };
-      const up = ()=>{ handle.removeEventListener('pointermove',mv); handle.removeEventListener('pointerup',up); __mwb.retime(); setTimeout(renderTracks,120); };
+      const up = ()=>{ handle.removeEventListener('pointermove',mv); handle.removeEventListener('pointerup',up); syncTiming(); __mwb.retime(); setTimeout(renderTracks,120); };
       handle.addEventListener('pointermove',mv); handle.addEventListener('pointerup',up); });
   }
   window.__mockTick = ()=>{ const h = tracks.querySelector('.mk-head'); if(h && __mwb.model()) h.style.left = (168 + st().tNow*pxPerMs)+'px'; };

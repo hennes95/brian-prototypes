@@ -126,6 +126,8 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
 
   const resetAfter = ()=>false;
   function elements(){ return {cards:['Info Page (hill 1)','Quiz (hill 1)','AI Dialogue (hill 2)'], triggers:{loop:'the empty Content tab is shown'}}; }
-  return { id:'br-7179-buildup', setValues, values:()=>V, defaults:()=>JSON.parse(JSON.stringify(DEF)), panel, timeline, modelFor, vectors, mount, resetAfter, elements };
+  /* natural length from the timing dials alone (before Total duration scales it): the shell keeps Total duration in step when a phase changes */
+  function naturalTotal(vals){ const b = {}; TIMING.forEach(k=>{ b[k] = (vals && vals[k]!==undefined) ? vals[k] : DEF[k]; }); return raw(b).total; }
+  return { id:'br-7179-buildup', setValues, values:()=>V, defaults:()=>JSON.parse(JSON.stringify(DEF)), panel, timeline, modelFor, vectors, mount, resetAfter, elements, naturalTotal };
 }};
 })(typeof window!=='undefined' ? window : globalThis);
