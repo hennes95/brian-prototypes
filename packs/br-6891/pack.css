@@ -372,3 +372,10 @@
 
 .fx .ac-edit,.fx button.ac-edit{background:transparent;color:var(--dark-grey);padding:4px 16px;border-radius:4px;font-weight:700}
 .fx button.ac-edit:hover{background:var(--hover,#f0f9ff)}
+/* Hannes 08.12.: compact attached-file rows (quiz + info page, Figma rows 53 high); info page fields match the quiz page's */
+.fx .qz-row{min-height:0}
+.fx .qz-tx{gap:0;padding:8px 0}
+.fx .ip-name{width:283px;font-weight:700}
+.fx .ip-editor{border:1px solid var(--mono-400);border-radius:4px;overflow:hidden}
+.fx .ip-tools{background:var(--white);border-bottom:1px solid var(--mono-300)}
+.fx .ip-select{width:283px;border-radius:0;padding:8px 16px;font-weight:700;line-height:1.4}
