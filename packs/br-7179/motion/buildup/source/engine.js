@@ -1,7 +1,8 @@
 /* motion:engine — BR-7179 · course empty state: the learning path builds itself (Animation Workbench contract animation@1.0.0)
  * One loop on the empty Content tab (board 5, Hannes 08.12.): three activity cards, one after the other.
  * Each card: appears at the bottom of the preview (bigger) → placeholder ("New quiz"), no cursor → the title types
- * itself from the left, steady cursor, blinking once it stops → short hold → flies to its slot on the map in one move while it shrinks. After card 2 the second hill
+ * itself from the left, steady cursor, blinking once it stops → short hold → flies to its slot on the map in one move while it shrinks.
+ * The first unit name slides up shortly after card 1 is typed. After card 2 the second hill
  * rises in; card 3 lands on it. Hold, everything fades, loop.
  * Pure function of time: modelFor(variant, animation, runs) -> { kind, dur, motionEnd, tapLead, seed, at(tMs) -> frame }
  * frame = { cards:[{op, rise 0..1, p 0..1 (flight), typed, ph 0..1, caret: -2 none | -1 at start | n after letter n, on 0/1}], hill:{op, y}, fade } */
@@ -14,11 +15,14 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
     T('typeScale','Typing size',1,2,.05,1.5,'×','feel','How much bigger a card is while its title types.'),
     T('enterRise','Enter rise',0,80,1,30,'px','feel','How far a card rises while it fades in at the bottom.'),
     T('hillRise','Hill 2 rise',0,80,1,24,'px','feel','How far hill 2 rises while it fades in.'),
+    T('unitRise','Unit name rise',0,60,1,16,'px','feel','How far the first unit name slides up while it fades in.'),
     T('startMs','First card',0,2000,10,300,'ms','timing','When card 1 appears.'),
     T('appearMs','Card fade in',0,1000,10,350,'ms','timing','Fade in at the bottom.'),
     T('phMs','Placeholder',0,2000,10,550,'ms','timing','Placeholder alone (no cursor) before typing starts.'),
     T('typeMs','Per letter',15,200,1,55,'ms','timing','Typing speed: time per letter.'),
     T('holdMs','Hold typed',0,2000,10,450,'ms','timing','Pause after the last letter, before the flight.'),
+    T('unitDelayMs','Unit name',0,2000,10,200,'ms','timing','When the first unit name slides in, after card 1 is typed.'),
+    T('unitMs','Unit name in',100,1500,10,500,'ms','timing','The first unit name fades and slides up.'),
     T('flyMs','Flight',200,2500,10,1000,'ms','timing','From the bottom to the slot, in one move.'),
     T('gapMs','Next card',0,2000,10,120,'ms','timing','Pause between a landing and the next card.'),
     T('hillMs','Hill 2 in',100,2000,10,800,'ms','timing','Hill 2 fades and rises in after card 2.'),
@@ -38,13 +42,13 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
   /* schedule from the timing dials */
   function plan(){ const c = [], card = (S, n)=>{ const ap = S + V.appearMs, ts = ap + V.phMs, te = ts + n*V.typeMs, fs = te + V.holdMs; return {S, ap, ts, te, fs, fe:fs + V.flyMs, n}; };
     c[0] = card(V.startMs, LEN[0]); c[1] = card(c[0].fe + V.gapMs, LEN[1]);
-    const hill = {a:c[1].fe + V.gapMs, b:c[1].fe + V.gapMs + V.hillMs};
+    const hill = {a:c[1].fe + V.gapMs, b:c[1].fe + V.gapMs + V.hillMs}, unit = {a:c[0].te + V.unitDelayMs, b:c[0].te + V.unitDelayMs + V.unitMs};
     c[2] = card(hill.b + V.gapMs, LEN[2]);
     const total = Math.max(V.durTotal, c[2].fe + V.fadeMs + 100), end = total - V.fadeMs;
-    return {c, hill, total, end}; }
+    return {c, hill, unit, total, end}; }
 
   function modelFor(vr, kd, runs){
-    const run = (runs && runs[vr] && runs[vr][kd]) || {seed:1}, P = plan(), fly = ease(V.flyCurve, V.flyMs), hc = ease(V.hillCurve, V.hillMs);
+    const run = (runs && runs[vr] && runs[vr][kd]) || {seed:1}, P = plan(), fly = ease(V.flyCurve, V.flyMs), hc = ease(V.hillCurve, V.hillMs), uc = ease(V.hillCurve, V.unitMs);
     return {kind:kd, seed:run.seed, tapLead:0, dur:P.total, motionEnd:P.total, plan:P, at(t){
       const fade = 1 - clamp((t - P.end)/V.fadeMs, 0, 1);
       const cards = P.c.map(c=>{
@@ -57,7 +61,8 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
         if(t >= c.ts && t < c.fs){ const done = c.ts + c.n*V.typeMs; caret = typed - 1; on = t < done ? 1 : (Math.floor((t - done)/530) % 2 === 0 ? 1 : 0); }
         return {op:inn*fade, rise:1-inn, p:fly(t - c.fs), typed, ph:t < c.ts ? 1 : 0, caret, on}; });
       const hp = t < P.hill.a ? 0 : hc(t - P.hill.a);
-      return {cards, hill:{op:clamp(hp,0,1)*fade, y:(1-clamp(hp,0,1.15))*V.hillRise}, fade}; }}; }
+      const up = t < P.unit.a ? 0 : uc(t - P.unit.a);   /* first unit name: slides up shortly after card 1 is typed (Hannes 08.12.) */
+      return {cards, hill:{op:clamp(hp,0,1)*fade, y:(1-clamp(hp,0,1.15))*V.hillRise}, unit:{op:clamp(up,0,1)*fade, y:(1-clamp(up,0,1.15))*V.unitRise}, fade}; }}; }
 
   function panel(vr, kd){
     return {tweaks:TW.map(t=>({k:t.k, label:t.label, def:DEF[t.k], min:t.min, max:t.max, step:t.step, unit:t.unit, what:t.what, role:t.role})),
@@ -67,6 +72,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
     return {total:{k:'durTotal', natural:P.total}, lanes:[
       Object.assign(L(0, P.c[0]), {start:{k:'startMs', base:0, per:1}}),
       Object.assign(L(1, P.c[1]), {start:{k:'gapMs', base:P.c[0].fe, per:1}}),
+      {lane:'Unit name', a:P.unit.a, b:P.unit.b, note:'fade + slide up', end:{k:'unitMs', base:P.unit.a, per:1}},
       {lane:'Hill 2', a:P.hill.a, b:P.hill.b, note:'fade + rise', end:{k:'hillMs', base:P.hill.a, per:1}},
       L(2, P.c[2]),
       {lane:'Hold, fade out', a:P.c[2].fe, b:P.total, note:'loop', start:{k:'fadeMs', base:P.total, per:-1}}]}; }
@@ -80,7 +86,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
 
   /* ---------- view: the feature workbench's own screen (tools/feature_screen.py) ---------- */
   function mount(phone, api){
-    const pc = phone.querySelector('[data-pc]'), hills = [...phone.querySelectorAll('[data-hill2]')];
+    const pc = phone.querySelector('[data-pc]'), hills = [...phone.querySelectorAll('[data-hill2]')], unit = phone.querySelector('[data-unit1]');
     /* typed text behaves like a real text field: untyped letters take no space (display:none), so one line sits centred
        in the card and the text grows to two lines only when it wraps (Hannes 08.12.). Spaces become spans so they hide too. */
     const cards = [1,2,3].map(i=>{ const el = phone.querySelector(`[data-card="${i}"]`), tx = el.querySelector('.b79l').parentNode;
@@ -102,12 +108,13 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
         c.cr.style.display = f.caret === -1 ? 'inline-block' : 'none'; c.cr.classList.toggle('on', f.caret === -1 && !!f.on);
         c.seq.forEach(q=>{ q.x.style.display = q.rank <= f.typed ? '' : 'none'; q.x.style.opacity = 1; });
         c.ls.forEach((l, n)=>{ l.classList.toggle('cur', f.caret === n && !!f.on); }); });
-      hills.forEach(h=>{ h.style.opacity = fr.hill.op; h.style.transform = `translateY(${fr.hill.y}px)`; }); }
+      hills.forEach(h=>{ h.style.opacity = fr.hill.op; h.style.transform = `translateY(${fr.hill.y}px)`; });
+      if(unit && fr.unit){ unit.style.opacity = fr.unit.op; unit.style.transform = `translateY(${fr.unit.y}px)`; } }
     function rest(){ cards.forEach(c=>{ c.el.style.opacity = 1; c.el.style.transform = 'none'; c.ph.style.opacity = 0; c.ph.style.display = 'none'; c.cr.style.display = 'none'; c.cr.classList.remove('on'); c.seq.forEach(q=>{ q.x.style.display = ''; q.x.style.opacity = 1; }); c.ls.forEach(l=>l.classList.remove('cur')); });
-      hills.forEach(h=>{ h.style.opacity = 1; h.style.transform = 'none'; }); }
+      hills.forEach(h=>{ h.style.opacity = 1; h.style.transform = 'none'; }); if(unit){ unit.style.opacity = 1; unit.style.transform = 'none'; } }
     window.addEventListener('resize', ()=>{ cards.forEach(c=>{ c.d = null; }); });
     return { enter(){ cards.forEach(c=>{ c.d = null; }); }, draw, reset: rest,
-      specTargets(){ return [['Preview', pc], ['Card 1', cards[0].el], ['Hill 2', hills[0]]]; } }; }
+      specTargets(){ return [['Preview', pc], ['Card 1', cards[0].el], ['Unit name', unit], ['Hill 2', hills[0]]]; } }; }
 
   const resetAfter = ()=>false;
   function elements(){ return {cards:['Info Page (hill 1)','Quiz (hill 1)','AI Dialogue (hill 2)'], triggers:{loop:'the empty Content tab is shown'}}; }

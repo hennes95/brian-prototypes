@@ -1,5 +1,9 @@
 # Animation Workbench shell
 
+## 1.0.9 (08.12.26)
+- Looping animations (kind `loop`, or `loops: true` on the model) keep playing after load: at the end they start again instead of stopping (Hannes 08.12.: useful when it plays all the time).
+- The timeline button is play / pause now (Space too): pause keeps the frame, play resumes from there. Chips still restart their animation; scrubbing pauses.
+
 ## 1.0.8 (04.12.26)
 - Panel readability (Hannes 04.12): the label never runs into the value (cut with …, 12 px gap); the tweak's `unit` shows after the value ("4.5 px") instead of in the label; an edited row turns its label and value white, the blue stays on the markers (dot, fill, number badge).
 - Engines should pass labels without "(unit)"; labels that still end in "(unit)" keep it and get no unit after the value.
