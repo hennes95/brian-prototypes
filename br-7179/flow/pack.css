@@ -83,6 +83,8 @@
 .b79 a{color:#157ec5}.b79 a:hover{color:#3a3a3a}
 .b79 .cta:hover{background:#ffffff !important;color:#63c0ff !important;box-shadow:inset 0 0 0 1px #63c0ff}
 .b79 .nav:hover{background:rgba(255,255,255,0.25)}
+.b79 main > section{padding:40px!important}   /* even spacing around the preview: top = right = bottom (Hannes 08.12.) */
+.b79 .cta{padding-top:4px!important}.b79 .cta svg{margin-top:-4px}   /* Nunito Sans caps sit ~1.5 px high in a 32 px button: optical centring (Hannes 08.12., measured) */
 #pwrap .phone.dev-desktop{background:#fff;overflow:hidden;position:relative;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.18)}
 .b79 .b79bu{position:relative;z-index:5;transform-origin:50% 50%}
 .b79 .b79ph{position:absolute;left:2px;top:0;white-space:nowrap;color:#9a9a9a;font-weight:500;opacity:0}
