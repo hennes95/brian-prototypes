@@ -1,6 +1,6 @@
 # BR-6891 · copies
 
-> Copy of the Notion Copies page (https://app.notion.com/p/42ffca9f403c813fa6b8e85503cea05c) at export. Use these keys and texts; never write UI text yourself.
+> Copy of the Notion Copies page (https://app.notion.com/p/430fca9f403c81229238f0134ec678fb) at export. Use these keys and texts; never write UI text yourself.
 
 ## Teacher app
 

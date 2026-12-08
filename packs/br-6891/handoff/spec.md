@@ -196,7 +196,7 @@ _not checked_
 ## Implementation
 
 - Design: [Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470)
-- Copies: [Copies BR-6891](https://app.notion.com/p/42ffca9f403c813fa6b8e85503cea05c)
+- Copies: [Copies BR-6891](https://app.notion.com/p/430fca9f403c81229238f0134ec678fb)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo)
 - Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-6891/flow/)
 - Handoff: [packs/br-6891/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff)
