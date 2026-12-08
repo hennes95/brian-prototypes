@@ -1,0 +1,12 @@
+/* Language dropdown (quick fix 08.12., pack-only; retro: move into the shell). Sits top left on the stage, hidden in prototype/native view. */
+.b79-lang{position:absolute;left:14px;top:14px;z-index:9;font:500 12px var(--ui)}
+.b79-lang>button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;padding:5px 10px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.b79-lang>button .dot{width:6px;height:6px;border-radius:50%;background:#f5b400}
+.b79-lang .menu{position:absolute;left:0;top:calc(100% + 6px);min-width:180px;padding:4px;border:1px solid var(--line);background:var(--panel);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:none}
+.b79-lang.open .menu{display:block}
+.b79-lang .menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;color:var(--ink);font:inherit;padding:6px 8px;border-radius:6px;cursor:pointer;text-align:left}
+.b79-lang .menu button:hover{background:rgba(127,127,127,.12)}
+.b79-lang .menu button.on{font-weight:700}
+.b79-lang .menu small{color:var(--muted);font-weight:400}
+.b79-lang .menu .hint{padding:6px 8px 4px;color:var(--muted);font-weight:400;border-top:1px solid var(--line);margin-top:4px}
+body.native .b79-lang{display:none!important}

@@ -1,0 +1,15 @@
+{
+  "ticket": "BR-7179",
+  "title": "Course empty state",
+  "shell": "feature@1.1.15",
+  "notes": "Desktop-only pack (Hannes 08.12.): one Teacher CMS screen (1720×1080), scaled by the pack's fit(). Screen + animation generated from board 5 of the Claude Design canvas by build.py. Language dropdown for copy preview is a pack-level quick fix (08.12.), see Gaps & Issues.",
+  "links": {
+    "Ticket": "https://app.notion.com/p/408fca9f403c80299a4acf471aebbe32",
+    "Design": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10718-1140",
+    "Feature Workbench": "https://claude.ai/artifact/EbMvv8fRSxzdR7oukWjPLh",
+    "Prototype": "https://hennes95.github.io/brian-prototypes/br-7179/flow/"
+  },
+  "designSystems": [
+    "brian-teacher"
+  ]
+}

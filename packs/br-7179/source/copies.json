@@ -1,0 +1,18 @@
+{
+  "languages": ["en", "de", "fr", "es"],
+  "note": "Quick fix (08.12.): texts live here until the ticket's Copies page exists; then this file is filled from it. DE is Claude's draft. FR/ES fall back to EN.",
+  "texts": {
+    "courseContent.emptyState.title": {"en": "Add the first activity to your course", "de": "Füge deinem Kurs die erste Aktivität hinzu"},
+    "courseContent.emptyState.body": {"en": "Students work through the course one activity at a time. Start with one, and test it in your next lesson.", "de": "Lernende bearbeiten den Kurs Aktivität für Aktivität. Starte mit einer und teste sie in deiner nächsten Stunde."},
+    "courseContent.emptyState.cta": {"en": "Create first activity", "de": "Erste Aktivität erstellen"},
+    "courseContent.emptyState.preview.newInfoPage": {"en": "New info page", "de": "Neue Infoseite"},
+    "courseContent.emptyState.preview.newQuiz": {"en": "New quiz", "de": "Neues Quiz"},
+    "courseContent.emptyState.preview.newAiDialogue": {"en": "New AI dialogue", "de": "Neuer KI-Dialog"},
+    "sample.course": {"en": "Maths Grade 7", "de": "Mathe Klasse 7"},
+    "sample.unit1": {"en": "Linear functions", "de": "Lineare Funktionen"},
+    "sample.unit2": {"en": "Applying linear functions", "de": "Lineare Funktionen anwenden"},
+    "sample.card1": {"en": "What is a linear function?", "de": "Was ist eine lineare Funktion?"},
+    "sample.card2": {"en": "Check your basics", "de": "Teste deine Grundlagen"},
+    "sample.card3": {"en": "Explain the slope to Brian", "de": "Erkläre Brian die Steigung"}
+  }
+}
