@@ -40,8 +40,8 @@ button{cursor: pointer;}
 }
 .b79[data-lang="en"] .b79bu1{animation: 14s ease 0s infinite normal none running b79en1f;}
 @keyframes b79en1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 22% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 22% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   29.143%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -338,8 +338,8 @@ button{cursor: pointer;}
   22.007%, 100% { opacity: 0; }
 }
 @keyframes b79de1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 23.571% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 23.571% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   30.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -626,8 +626,8 @@ button{cursor: pointer;}
   23.579%, 100% { opacity: 0; }
 }
 @keyframes b79fr1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 22% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 22% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   29.143%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -878,8 +878,8 @@ button{cursor: pointer;}
   22.007%, 100% { opacity: 0; }
 }
 @keyframes b79es1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 22% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 22% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   29.143%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1131,8 +1131,8 @@ button{cursor: pointer;}
 }
 .b79[data-lang="en"] .b79bu2{animation: 14s ease 0s infinite normal none running b79en2f;}
 @keyframes b79en2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 46.321% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 46.321% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   53.464%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1334,8 +1334,8 @@ button{cursor: pointer;}
   46.329%, 100% { opacity: 0; }
 }
 @keyframes b79de2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 48.286% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 48.286% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   55.429%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1550,8 +1550,8 @@ button{cursor: pointer;}
   48.293%, 100% { opacity: 0; }
 }
 @keyframes b79fr2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 46.321% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 46.321% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   53.464%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1721,8 +1721,8 @@ button{cursor: pointer;}
   46.329%, 100% { opacity: 0; }
 }
 @keyframes b79es2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 46.321% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 46.321% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   53.464%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1893,8 +1893,8 @@ button{cursor: pointer;}
 }
 .b79[data-lang="en"] .b79bu3{animation: 14s ease 0s infinite normal none running b79en3f;}
 @keyframes b79en3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -2191,8 +2191,8 @@ button{cursor: pointer;}
   80.579%, 100% { opacity: 0; }
 }
 @keyframes b79de3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -2443,8 +2443,8 @@ button{cursor: pointer;}
   80.579%, 100% { opacity: 0; }
 }
 @keyframes b79fr3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -2695,8 +2695,8 @@ button{cursor: pointer;}
   80.579%, 100% { opacity: 0; }
 }
 @keyframes b79es3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }

@@ -92,7 +92,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
     /* flight start: bottom centre of the preview, measured on the real layout (no estimates) */
     function measure(){ cards.forEach(c=>{ c.el.style.transform = 'none'; });
       const pr = pc.getBoundingClientRect();
-      cards.forEach(c=>{ const r = c.el.getBoundingClientRect(), s = r.width/232, tx = pr.left + pr.width/2, ty = pr.bottom - .0745*pr.height;
+      cards.forEach(c=>{ const r = c.el.getBoundingClientRect(), s = r.width/258, tx = pr.left + pr.width/2, ty = pr.bottom - .0745*pr.height;
         c.d = {x:(tx - (r.left + r.width/2))/s, y:(ty - (r.top + r.height/2))/s}; }); }
     function draw(model, fr){ if(!cards[0].d) measure();
       fr.cards.forEach((f, i)=>{ const c = cards[i], k = V.typeScale, sc = k + (1 - k)*f.p, x = c.d.x*(1 - f.p), y = c.d.y*(1 - f.p) + f.rise*V.enterRise*(1 - f.p);

@@ -81,9 +81,9 @@
 
 <img src="hill-1.png" alt="" style="display: block; width: 590px; height: 335px; margin-top: 40px; position: relative; z-index: 1">
 <div style="flex: 1; background: #ffffff; display: flex; flex-direction: column; margin-top: -60px">
-<div style="align-self: flex-end; display: flex; flex-direction: column; gap: 10px; margin: -30px 52px 0 0; position: relative; z-index: 2"><p style="margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #3a3a3a; align-self: center; text-align: center; background: #ffffff; padding: 2px 8px; border-radius: 4px">Linear functions</p><div class="b79bu b79bu1" style="position: relative; width: 232px; height: 58px; flex: none" data-card="1"><div style="position: absolute; left: 18px; top: 5px; right: 0; bottom: 5px; box-sizing: border-box; background: #ffffff; border: 1.2px solid #3a3a3a; box-shadow: 4px 4px 0 #3a3a3a; display: flex; align-items: center; padding: 0 22px 0 46px"><span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; text-wrap: pretty"><span class="b79ph b79ph1">New info page</span><span class="b79cr b79cr1"></span><span class="b79l b79c1l0">W</span><span class="b79l b79c1l1">h</span><span class="b79l b79c1l2">a</span><span class="b79l b79c1l3">t</span> <span class="b79l b79c1l5">i</span><span class="b79l b79c1l6">s</span> <span class="b79l b79c1l8">a</span> <span class="b79l b79c1l10">l</span><span class="b79l b79c1l11">i</span><span class="b79l b79c1l12">n</span><span class="b79l b79c1l13">e</span><span class="b79l b79c1l14">a</span><span class="b79l b79c1l15">r</span> <span class="b79l b79c1l17">f</span><span class="b79l b79c1l18">u</span><span class="b79l b79c1l19">n</span><span class="b79l b79c1l20">c</span><span class="b79l b79c1l21">t</span><span class="b79l b79c1l22">i</span><span class="b79l b79c1l23">o</span><span class="b79l b79c1l24">n</span><span class="b79l b79c1l25">?</span></span><span style="position: absolute; right: 7px; top: 5px; width: 14px; height: 1px; background: #3a3a3a"></span><span style="position: absolute; right: 7px; bottom: 5px; width: 3px; height: 1px; background: #3a3a3a"></span></div><img src="act-info.png" alt="Info page" style="position: absolute; left: 0; top: -4px; width: 58px; height: 60px"></div><div class="b79bu b79bu2" style="position: relative; width: 232px; height: 58px; flex: none" data-card="2"><div style="position: absolute; left: 18px; top: 5px; right: 0; bottom: 5px; box-sizing: border-box; background: #ffffff; border: 1.2px solid #3a3a3a; box-shadow: 4px 4px 0 #3a3a3a; display: flex; align-items: center; padding: 0 22px 0 46px"><span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; text-wrap: pretty"><span class="b79ph b79ph2">New quiz</span><span class="b79cr b79cr2"></span><span class="b79l b79c2l0">C</span><span class="b79l b79c2l1">h</span><span class="b79l b79c2l2">e</span><span class="b79l b79c2l3">c</span><span class="b79l b79c2l4">k</span> <span class="b79l b79c2l6">y</span><span class="b79l b79c2l7">o</span><span class="b79l b79c2l8">u</span><span class="b79l b79c2l9">r</span> <span class="b79l b79c2l11">b</span><span class="b79l b79c2l12">a</span><span class="b79l b79c2l13">s</span><span class="b79l b79c2l14">i</span><span class="b79l b79c2l15">c</span><span class="b79l b79c2l16">s</span></span><span style="position: absolute; right: 7px; top: 5px; width: 14px; height: 1px; background: #3a3a3a"></span><span style="position: absolute; right: 7px; bottom: 5px; width: 3px; height: 1px; background: #3a3a3a"></span></div><img src="act-quiz.png" alt="Quiz" style="position: absolute; left: 0; top: -4px; width: 58px; height: 60px"></div></div>
-<img class="b79h2in" src="hill-2.png" alt="" style="display: block; width: 590px; height: 322px; margin-top: 10px" data-hill2="">
-<div class="b79h2in" style="align-self: flex-start; display: flex; flex-direction: column; gap: 10px; margin: -60px 0 0 52px; position: relative; z-index: 2" data-hill2=""><p style="margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #3a3a3a; align-self: center; text-align: center; background: #ffffff; padding: 2px 8px; border-radius: 4px">Applying linear functions</p><div class="b79bu b79bu3" style="position: relative; width: 232px; height: 58px; flex: none" data-card="3"><div style="position: absolute; left: 18px; top: 5px; right: 0; bottom: 5px; box-sizing: border-box; background: #ffffff; border: 1.2px solid #3a3a3a; box-shadow: 4px 4px 0 #3a3a3a; display: flex; align-items: center; padding: 0 22px 0 46px"><span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; text-wrap: pretty"><span class="b79ph b79ph3">New AI dialogue</span><span class="b79cr b79cr3"></span><span class="b79l b79c3l0">E</span><span class="b79l b79c3l1">x</span><span class="b79l b79c3l2">p</span><span class="b79l b79c3l3">l</span><span class="b79l b79c3l4">a</span><span class="b79l b79c3l5">i</span><span class="b79l b79c3l6">n</span> <span class="b79l b79c3l8">t</span><span class="b79l b79c3l9">h</span><span class="b79l b79c3l10">e</span> <span class="b79l b79c3l12">s</span><span class="b79l b79c3l13">l</span><span class="b79l b79c3l14">o</span><span class="b79l b79c3l15">p</span><span class="b79l b79c3l16">e</span> <span class="b79l b79c3l18">t</span><span class="b79l b79c3l19">o</span> <span class="b79l b79c3l21">B</span><span class="b79l b79c3l22">r</span><span class="b79l b79c3l23">i</span><span class="b79l b79c3l24">a</span><span class="b79l b79c3l25">n</span></span><span style="position: absolute; right: 7px; top: 5px; width: 14px; height: 1px; background: #3a3a3a"></span><span style="position: absolute; right: 7px; bottom: 5px; width: 3px; height: 1px; background: #3a3a3a"></span></div><img src="act-oral.png" alt="AI Dialogue, oral" style="position: absolute; left: 0; top: -4px; width: 58px; height: 60px"></div></div>
+<div style="align-self: flex-end; display: flex; flex-direction: column; gap: 6px; margin: -44px 52px 0 0; position: relative; z-index: 2"><p style="margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #3a3a3a; align-self: center; text-align: center; background: #ffffff; padding: 2px 8px; border-radius: 4px">Linear functions</p><div class="b79bu b79bu1" style="position: relative; width: 258px; height: 48px; flex: none" data-card="1"><div style="position: absolute; left: 16px; top: 3px; right: 0; bottom: 5px; box-sizing: border-box; background: #ffffff; border: 1.2px solid #3a3a3a; box-shadow: 4px 4px 0 #3a3a3a; display: flex; align-items: center; padding: 0 14px 0 40px"><span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; white-space: nowrap"><span class="b79ph b79ph1">New info page</span><span class="b79cr b79cr1"></span><span class="b79l b79c1l0">W</span><span class="b79l b79c1l1">h</span><span class="b79l b79c1l2">a</span><span class="b79l b79c1l3">t</span> <span class="b79l b79c1l5">i</span><span class="b79l b79c1l6">s</span> <span class="b79l b79c1l8">a</span> <span class="b79l b79c1l10">l</span><span class="b79l b79c1l11">i</span><span class="b79l b79c1l12">n</span><span class="b79l b79c1l13">e</span><span class="b79l b79c1l14">a</span><span class="b79l b79c1l15">r</span> <span class="b79l b79c1l17">f</span><span class="b79l b79c1l18">u</span><span class="b79l b79c1l19">n</span><span class="b79l b79c1l20">c</span><span class="b79l b79c1l21">t</span><span class="b79l b79c1l22">i</span><span class="b79l b79c1l23">o</span><span class="b79l b79c1l24">n</span><span class="b79l b79c1l25">?</span></span><span style="position: absolute; right: 7px; top: 5px; width: 14px; height: 1px; background: #3a3a3a"></span><span style="position: absolute; right: 7px; bottom: 5px; width: 3px; height: 1px; background: #3a3a3a"></span></div><img src="act-info.png" alt="Info page" style="position: absolute; left: 0; top: -2px; width: 48px; height: 50px"></div><div class="b79bu b79bu2" style="position: relative; width: 258px; height: 48px; flex: none" data-card="2"><div style="position: absolute; left: 16px; top: 3px; right: 0; bottom: 5px; box-sizing: border-box; background: #ffffff; border: 1.2px solid #3a3a3a; box-shadow: 4px 4px 0 #3a3a3a; display: flex; align-items: center; padding: 0 14px 0 40px"><span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; white-space: nowrap"><span class="b79ph b79ph2">New quiz</span><span class="b79cr b79cr2"></span><span class="b79l b79c2l0">C</span><span class="b79l b79c2l1">h</span><span class="b79l b79c2l2">e</span><span class="b79l b79c2l3">c</span><span class="b79l b79c2l4">k</span> <span class="b79l b79c2l6">y</span><span class="b79l b79c2l7">o</span><span class="b79l b79c2l8">u</span><span class="b79l b79c2l9">r</span> <span class="b79l b79c2l11">b</span><span class="b79l b79c2l12">a</span><span class="b79l b79c2l13">s</span><span class="b79l b79c2l14">i</span><span class="b79l b79c2l15">c</span><span class="b79l b79c2l16">s</span></span><span style="position: absolute; right: 7px; top: 5px; width: 14px; height: 1px; background: #3a3a3a"></span><span style="position: absolute; right: 7px; bottom: 5px; width: 3px; height: 1px; background: #3a3a3a"></span></div><img src="act-quiz.png" alt="Quiz" style="position: absolute; left: 0; top: -2px; width: 48px; height: 50px"></div></div>
+<img class="b79h2in" src="hill-2.png" alt="" style="display: block; width: 590px; height: 322px; margin-top: 49px" data-hill2="">
+<div class="b79h2in" style="align-self: flex-start; display: flex; flex-direction: column; gap: 6px; margin: -87px 0 0 52px; position: relative; z-index: 2" data-hill2=""><p style="margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #3a3a3a; align-self: center; text-align: center; background: #ffffff; padding: 2px 8px; border-radius: 4px">Applying linear functions</p><div class="b79bu b79bu3" style="position: relative; width: 258px; height: 48px; flex: none" data-card="3"><div style="position: absolute; left: 16px; top: 3px; right: 0; bottom: 5px; box-sizing: border-box; background: #ffffff; border: 1.2px solid #3a3a3a; box-shadow: 4px 4px 0 #3a3a3a; display: flex; align-items: center; padding: 0 14px 0 40px"><span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; white-space: nowrap"><span class="b79ph b79ph3">New AI dialogue</span><span class="b79cr b79cr3"></span><span class="b79l b79c3l0">E</span><span class="b79l b79c3l1">x</span><span class="b79l b79c3l2">p</span><span class="b79l b79c3l3">l</span><span class="b79l b79c3l4">a</span><span class="b79l b79c3l5">i</span><span class="b79l b79c3l6">n</span> <span class="b79l b79c3l8">t</span><span class="b79l b79c3l9">h</span><span class="b79l b79c3l10">e</span> <span class="b79l b79c3l12">s</span><span class="b79l b79c3l13">l</span><span class="b79l b79c3l14">o</span><span class="b79l b79c3l15">p</span><span class="b79l b79c3l16">e</span> <span class="b79l b79c3l18">t</span><span class="b79l b79c3l19">o</span> <span class="b79l b79c3l21">B</span><span class="b79l b79c3l22">r</span><span class="b79l b79c3l23">i</span><span class="b79l b79c3l24">a</span><span class="b79l b79c3l25">n</span></span><span style="position: absolute; right: 7px; top: 5px; width: 14px; height: 1px; background: #3a3a3a"></span><span style="position: absolute; right: 7px; bottom: 5px; width: 3px; height: 1px; background: #3a3a3a"></span></div><img src="act-oral.png" alt="AI Dialogue, oral" style="position: absolute; left: 0; top: -2px; width: 48px; height: 50px"></div></div>
 </div>
 </div></div></div>
 </div>
@@ -141,8 +141,8 @@ button{cursor: pointer;}
 }
 .b79[data-lang="en"] .b79bu1{animation: 14s ease 0s infinite normal none running b79en1f;}
 @keyframes b79en1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 22% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 22% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   29.143%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -439,8 +439,8 @@ button{cursor: pointer;}
   22.007%, 100% { opacity: 0; }
 }
 @keyframes b79de1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 23.571% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 23.571% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   30.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -727,8 +727,8 @@ button{cursor: pointer;}
   23.579%, 100% { opacity: 0; }
 }
 @keyframes b79fr1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 22% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 22% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   29.143%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -979,8 +979,8 @@ button{cursor: pointer;}
   22.007%, 100% { opacity: 0; }
 }
 @keyframes b79es1f { 
-  0%, 2.143% { opacity: 0; transform: translate(-126.7px, 577.2px) scale(1.5); }
-  4.643%, 22% { opacity: 1; transform: translate(-126.7px, 547.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 2.143% { opacity: 0; transform: translate(-113.7px, 573.6px) scale(1.5); }
+  4.643%, 22% { opacity: 1; transform: translate(-113.7px, 543.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   29.143%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1232,8 +1232,8 @@ button{cursor: pointer;}
 }
 .b79[data-lang="en"] .b79bu2{animation: 14s ease 0s infinite normal none running b79en2f;}
 @keyframes b79en2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 46.321% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 46.321% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   53.464%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1435,8 +1435,8 @@ button{cursor: pointer;}
   46.329%, 100% { opacity: 0; }
 }
 @keyframes b79de2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 48.286% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 48.286% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   55.429%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1651,8 +1651,8 @@ button{cursor: pointer;}
   48.293%, 100% { opacity: 0; }
 }
 @keyframes b79fr2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 46.321% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 46.321% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   53.464%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1822,8 +1822,8 @@ button{cursor: pointer;}
   46.329%, 100% { opacity: 0; }
 }
 @keyframes b79es2f { 
-  0%, 30% { opacity: 0; transform: translate(-126.7px, 509.2px) scale(1.5); }
-  32.5%, 46.321% { opacity: 1; transform: translate(-126.7px, 479.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 30% { opacity: 0; transform: translate(-113.7px, 519.6px) scale(1.5); }
+  32.5%, 46.321% { opacity: 1; transform: translate(-113.7px, 489.6px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   53.464%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -1994,8 +1994,8 @@ button{cursor: pointer;}
 }
 .b79[data-lang="en"] .b79bu3{animation: 14s ease 0s infinite normal none running b79en3f;}
 @keyframes b79en3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -2292,8 +2292,8 @@ button{cursor: pointer;}
   80.579%, 100% { opacity: 0; }
 }
 @keyframes b79de3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -2544,8 +2544,8 @@ button{cursor: pointer;}
   80.579%, 100% { opacity: 0; }
 }
 @keyframes b79fr3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -2796,8 +2796,8 @@ button{cursor: pointer;}
   80.579%, 100% { opacity: 0; }
 }
 @keyframes b79es3f { 
-  0%, 60.714% { opacity: 0; transform: translate(127.3px, 149.1px) scale(1.5); }
-  63.214%, 80.571% { opacity: 1; transform: translate(127.3px, 119.1px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  0%, 60.714% { opacity: 0; transform: translate(114.2px, 158.2px) scale(1.5); }
+  63.214%, 80.571% { opacity: 1; transform: translate(114.2px, 128.2px) scale(1.5); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
   87.714%, 94.286% { opacity: 1; transform: translate(0px, 0px) scale(1); }
   98.571%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
@@ -3158,7 +3158,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
     /* flight start: bottom centre of the preview, measured on the real layout (no estimates) */
     function measure(){ cards.forEach(c=>{ c.el.style.transform = 'none'; });
       const pr = pc.getBoundingClientRect();
-      cards.forEach(c=>{ const r = c.el.getBoundingClientRect(), s = r.width/232, tx = pr.left + pr.width/2, ty = pr.bottom - .0745*pr.height;
+      cards.forEach(c=>{ const r = c.el.getBoundingClientRect(), s = r.width/258, tx = pr.left + pr.width/2, ty = pr.bottom - .0745*pr.height;
         c.d = {x:(tx - (r.left + r.width/2))/s, y:(ty - (r.top + r.height/2))/s}; }); }
     function draw(model, fr){ if(!cards[0].d) measure();
       fr.cards.forEach((f, i)=>{ const c = cards[i], k = V.typeScale, sc = k + (1 - k)*f.p, x = c.d.x*(1 - f.p), y = c.d.y*(1 - f.p) + f.rise*V.enterRise*(1 - f.p);

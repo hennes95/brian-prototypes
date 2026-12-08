@@ -71,6 +71,19 @@ for i in (3, 2, 1):
     body = body[:a] + '<span style="position: relative; font-size: 13px; line-height: 1.25; font-weight: 700; color: #3a3a3a; text-wrap: pretty">{{card' + str(i) + "}}</span>" + body[e:]
 body = re.sub(r'class="bu bu(\d)"', r'class="b79bu b79bu\1" data-el="es.card\1" data-label="Activity card \1"', body)
 body = body.replace('class="h2in"', 'class="b79h2in"')
+# one-line cards and tighter spacing so the animation has room at the bottom (Hannes 08.12., Figma Teacher-CMS 10803:198)
+def sub1(old, new, count):
+    global body
+    assert body.count(old) == count, (old, body.count(old))
+    body = body.replace(old, new)
+sub1('style="position: relative; width: 232px; height: 58px; flex: none"', 'style="position: relative; width: 258px; height: 48px; flex: none"', 3)
+sub1('left: 18px; top: 5px; right: 0; bottom: 5px;', 'left: 16px; top: 3px; right: 0; bottom: 5px;', 3)
+sub1('padding: 0 22px 0 46px', 'padding: 0 14px 0 40px', 3)
+sub1('left: 0; top: -4px; width: 58px; height: 60px', 'left: 0; top: -2px; width: 48px; height: 50px', 3)
+sub1('font-weight: 700; color: #3a3a3a; text-wrap: pretty">{{card', 'font-weight: 700; color: #3a3a3a; white-space: nowrap">{{card', 3)
+sub1('gap: 10px; margin: -30px 52px 0 0', 'gap: 6px; margin: -44px 52px 0 0', 1)
+sub1('gap: 10px; margin: -60px 0 0 52px', 'gap: 6px; margin: -87px 0 0 52px', 1)
+sub1('width: 590px; height: 322px; margin-top: 10px', 'width: 590px; height: 322px; margin-top: 49px', 1)
 body = body.replace('data-pc="1"', 'data-pc="1" data-el="es.preview" data-label="Learning path preview"', 1)
 
 # the shell styles bare aside/header elements (and hides them in prototype view): use divs with the same role
@@ -80,7 +93,7 @@ tpl = '<div class="b79 ds-teacher" data-lang="{{lang}}">' + body.strip() + "</di
 
 # ---------- animation CSS (same timing as board 5; one block per language because titles differ in length) ----------
 D = 14.0; P = lambda t: f"{t / D * 100:.3f}%"
-CARDS = [dict(S=0.3, cx=1432.3, cy=530.6), dict(S=4.2, cx=1432.3, cy=583.3), dict(S=8.5, cx=1235.3, cy=862.6)]
+CARDS = [dict(S=0.3, cx=1422.2, cy=533.4), dict(S=4.2, cx=1422.2, cy=575.3), dict(S=8.5, cx=1245.4, cy=855.6)]   # measured after one-line cards (08.12.)
 TX, TY, K, CH, END, FADE = 1334, 955, 0.7756, 0.055, 13.2, 13.8
 base = """/* BR-7179 pack: board 5 base styles (scoped) */
 .b79 a{color:#157ec5}.b79 a:hover{color:#3a3a3a}
