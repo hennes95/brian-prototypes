@@ -367,3 +367,8 @@
 .fx .cb-tall{min-height:72px}
 .fx .cb-row .sw{margin-left:auto}
 .fx .ip-add{align-self:flex-start;margin-top:12px}
+/* Knowledge base field (Figma 10500:25979, Hannes 08.12.): 44 high, icon 10 px from the left like top/bottom (badge sits outside, absolute); Edit is a ghost button */
+.fx .ac-kb{height:44px;padding:0 8px 0 9.25px}
+
+.fx .ac-edit,.fx button.ac-edit{background:transparent;color:var(--dark-grey);padding:4px 16px;border-radius:4px;font-weight:700}
+.fx button.ac-edit:hover{background:var(--hover,#f0f9ff)}
