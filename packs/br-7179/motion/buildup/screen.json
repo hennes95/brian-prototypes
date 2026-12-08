@@ -1,0 +1,6 @@
+{
+ "ticket": "br-7179",
+ "build": "localStorage.setItem('wb-br7179-lang','en'); LANG='en'; go('es-build'); document.querySelectorAll('#pwrap [data-el]').forEach(e=>{ e.removeAttribute('data-el'); e.removeAttribute('data-label'); });",
+ "mark": "ph.querySelectorAll('.b79bu').forEach((c,i)=>{ c.setAttribute('data-card', String(i+1)); }); ph.querySelectorAll('.b79h2in').forEach(h=>h.setAttribute('data-hill2',''));",
+ "css": "\n#phone .b79 *{animation:none!important}\n#phone .b79bu{will-change:transform,opacity}\n.b79l.cur::after{opacity:1!important}\n.b79cr.on{opacity:1!important}\n"
+}

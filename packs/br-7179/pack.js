@@ -10,7 +10,8 @@ const PACK={
   dbDoc:"workbench/br-7179", lsKey:"wb-br7179",
   ui:{sel:{kind:"state",mode:"es",state:"es-build"},variant:"v5",context:"content"},
   protoStartKind:"es-build",
-  links:[{"label": "Ticket", "name": "BR-7179 · Funnel: Improve flow from course overview", "url": "https://app.notion.com/p/408fca9f403c80299a4acf471aebbe32"}, {"label": "Design", "name": "Figma · BR-7179 (Teacher-CMS)", "url": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10718-1140"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/EbMvv8fRSxzdR7oukWjPLh"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-7179/flow/"}]   /* from pack.json → links (build.py) */
+  links:[{"label": "Ticket", "name": "BR-7179 · Funnel: Improve flow from course overview", "url": "https://app.notion.com/p/408fca9f403c80299a4acf471aebbe32"}, {"label": "Design", "name": "Figma · BR-7179 (Teacher-CMS)", "url": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10718-1140"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/EbMvv8fRSxzdR7oukWjPLh"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-7179/flow/"}, {"label": "Animation Workbench", "name": "Animation Workbench · Build-up", "url": "https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi"}],   /* from pack.json → links (build.py) */
+  animations:{es:[{name:"Build-up", url:"https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi"}]}
 };
 const FIG = id => "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=" + id;
 

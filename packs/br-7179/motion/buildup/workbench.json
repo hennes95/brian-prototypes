@@ -1,0 +1,20 @@
+{
+ "shell": "animation@1.0.8",
+ "ticket": "BR-7179",
+ "title": "BR-7179 \u00b7 Learning path build-up \u00b7 Animation Workbench",
+ "package": "out/motion-package.md",
+ "engine": "out/motion-engine.js",
+ "out": "br-7179-motion-buildup",
+ "assets": [
+  "act-info.png",
+  "act-oral.png",
+  "act-quiz.png",
+  "hill-1.png",
+  "hill-2.png",
+  "logo.png"
+ ],
+ "feature": "https://claude.ai/artifact/EbMvv8fRSxzdR7oukWjPLh",
+ "phone": "https://hennes95.github.io/brian-prototypes/br-7179/motion/buildup/",
+ "phoneDir": "br-7179/motion/buildup",
+ "artifact": "https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi"
+}

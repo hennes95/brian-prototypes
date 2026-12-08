@@ -7,7 +7,8 @@ const PACK={
   dbDoc:"workbench/br-7179", lsKey:"wb-br7179",
   ui:{sel:{kind:"state",mode:"es",state:"es-build"},variant:"v5",context:"content"},
   protoStartKind:"es-build",
-  links:[]   /* filled from pack.json → links below */
+  links:[],   /* filled from pack.json → links below */
+  animations:{es:[{name:"Build-up", url:"https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi"}]}
 };
 const FIG = id => "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=" + id;
 

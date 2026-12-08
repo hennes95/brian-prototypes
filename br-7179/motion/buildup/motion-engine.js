@@ -1,0 +1,107 @@
+/* motion:engine — BR-7179 · course empty state: the learning path builds itself (Animation Workbench contract animation@1.0.0)
+ * One loop on the empty Content tab (board 5, Hannes 08.12.): three activity cards, one after the other.
+ * Each card: appears at the bottom of the preview (bigger) → placeholder ("New quiz") with a blinking cursor → the title types
+ * itself letter by letter → short hold → flies to its slot on the map in one move while it shrinks. After card 2 the second hill
+ * rises in; card 3 lands on it. Hold, everything fades, loop.
+ * Pure function of time: modelFor(variant, animation, runs) -> { kind, dur, motionEnd, tapLead, seed, at(tMs) -> frame }
+ * frame = { cards:[{op, rise 0..1, p 0..1 (flight), typed, ph 0..1, caret: -2 none | -1 at start | n after letter n, on 0/1}], hill:{op, y}, fade } */
+(function(root){
+root.MotionEngine = { id:'br-7179-buildup', create(ctx){
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+  const T = (k,label,min,max,step,def,unit,role,what)=>({k,label,min,max,step,def,unit,role,what});
+  const TW = [
+    T('durTotal','Total duration',8000,24000,100,14000,'ms','duration','One full loop: three cards, hill 2, hold, fade out.'),
+    T('typeScale','Typing size',1,2,.05,1.5,'×','feel','How much bigger a card is while its title types.'),
+    T('enterRise','Enter rise',0,80,1,30,'px','feel','How far a card rises while it fades in at the bottom.'),
+    T('hillRise','Hill 2 rise',0,80,1,24,'px','feel','How far hill 2 rises while it fades in.'),
+    T('startMs','First card',0,2000,10,300,'ms','timing','When card 1 appears.'),
+    T('appearMs','Card fade in',0,1000,10,350,'ms','timing','Fade in at the bottom.'),
+    T('phMs','Placeholder',0,2000,10,550,'ms','timing','Placeholder with blinking cursor before typing starts.'),
+    T('typeMs','Per letter',15,200,1,55,'ms','timing','Typing speed: time per letter.'),
+    T('holdMs','Hold typed',0,2000,10,450,'ms','timing','Pause after the last letter, before the flight.'),
+    T('flyMs','Flight',200,2500,10,1000,'ms','timing','From the bottom to the slot, in one move.'),
+    T('gapMs','Next card',0,2000,10,120,'ms','timing','Pause between a landing and the next card.'),
+    T('hillMs','Hill 2 in',100,2000,10,800,'ms','timing','Hill 2 fades and rises in after card 2.'),
+    T('fadeMs','Fade out',100,2000,10,600,'ms','timing','Everything fades before the loop restarts.')];
+  const SPR = {flyCurve:'Flight curve', hillCurve:'Hill curve'};
+  const SPR_DEF = {flyCurve:{visualDuration:.5, bounce:0}, hillCurve:{visualDuration:.5, bounce:0}};
+  const TITLES = [22, 15, 22];                     // typed letters per card title, spaces not counted (EN: "What is a linear function?", "Check your basics", "Explain the slope to Brian")
+  const DEF = {}; TW.forEach(t=>{ DEF[t.k] = t.def; }); Object.keys(SPR).forEach(k=>{ DEF[k] = JSON.parse(JSON.stringify(SPR_DEF[k])); });
+  let V = JSON.parse(JSON.stringify(DEF)), LEN = TITLES.slice();
+  function setValues(v){ V = v || {}; Object.keys(DEF).forEach(k=>{ if(V[k]===undefined) V[k] = JSON.parse(JSON.stringify(DEF[k])); }); }
+  function ease(cfg, span){ if(ctx.curve) return ctx.curve(cfg, span);
+    if(cfg && cfg.ease){ const [x1,y1,x2,y2] = cfg.ease, bz = (a,b,u)=>3*a*u*(1-u)*(1-u)+3*b*u*u*(1-u)+u*u*u;
+      return t=>{ if(t<=0) return 0; if(t>=span) return 1; const x = t/span; let lo = 0, hi = 1; for(let i=0;i<24;i++){ const m = (lo+hi)/2; if(bz(x1,x2,m)<x) lo = m; else hi = m; } return bz(y1,y2,(lo+hi)/2); }; }
+    const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
+    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
+
+  /* schedule from the timing dials */
+  function plan(){ const c = [], card = (S, n)=>{ const ap = S + V.appearMs, ts = ap + V.phMs, te = ts + n*V.typeMs, fs = te + V.holdMs; return {S, ap, ts, te, fs, fe:fs + V.flyMs, n}; };
+    c[0] = card(V.startMs, LEN[0]); c[1] = card(c[0].fe + V.gapMs, LEN[1]);
+    const hill = {a:c[1].fe + V.gapMs, b:c[1].fe + V.gapMs + V.hillMs};
+    c[2] = card(hill.b + V.gapMs, LEN[2]);
+    const total = Math.max(V.durTotal, c[2].fe + V.fadeMs + 100), end = total - V.fadeMs;
+    return {c, hill, total, end}; }
+
+  function modelFor(vr, kd, runs){
+    const run = (runs && runs[vr] && runs[vr][kd]) || {seed:1}, P = plan(), fly = ease(V.flyCurve, V.flyMs), hc = ease(V.hillCurve, V.hillMs);
+    return {kind:kd, seed:run.seed, tapLead:0, dur:P.total, motionEnd:P.total, plan:P, at(t){
+      const fade = 1 - clamp((t - P.end)/V.fadeMs, 0, 1);
+      const cards = P.c.map(c=>{
+        if(t < c.S) return {op:0, rise:0, p:0, typed:0, ph:0, caret:-2, on:0};
+        const inn = clamp((t - c.S)/Math.max(1, V.appearMs), 0, 1);
+        const typed = t < c.ts ? 0 : Math.min(c.n, Math.floor((t - c.ts)/V.typeMs) + 1);
+        let caret = -2, on = 0;
+        if(t < c.ts){ caret = -1; on = Math.floor((t - c.S)/350) % 2 === 0 ? 1 : 0; }
+        else if(t < c.fs){ caret = typed - 1; on = 1; }
+        return {op:inn*fade, rise:1-inn, p:fly(t - c.fs), typed, ph:t < c.ts ? 1 : 0, caret, on}; });
+      const hp = t < P.hill.a ? 0 : hc(t - P.hill.a);
+      return {cards, hill:{op:clamp(hp,0,1)*fade, y:(1-clamp(hp,0,1.15))*V.hillRise}, fade}; }}; }
+
+  function panel(vr, kd){
+    return {tweaks:TW.map(t=>({k:t.k, label:t.label, def:DEF[t.k], min:t.min, max:t.max, step:t.step, unit:t.unit, what:t.what, role:t.role})),
+            springs:Object.keys(SPR).map(k=>({k, label:SPR[k], def:DEF[k]}))}; }
+  function timeline(vr, kd){
+    const P = plan(), L = (i, c)=>({lane:'Card '+(i+1), a:c.S, b:c.fe, note:'appear · type · fly'});
+    return {total:{k:'durTotal', natural:P.total}, lanes:[
+      Object.assign(L(0, P.c[0]), {start:{k:'startMs', base:0, per:1}}),
+      Object.assign(L(1, P.c[1]), {start:{k:'gapMs', base:P.c[0].fe, per:1}}),
+      {lane:'Hill 2', a:P.hill.a, b:P.hill.b, note:'fade + rise', end:{k:'hillMs', base:P.hill.a, per:1}},
+      L(2, P.c[2]),
+      {lane:'Hold, fade out', a:P.c[2].fe, b:P.total, note:'loop', start:{k:'fadeMs', base:P.total, per:-1}}]}; }
+
+  /* test vectors: per card [op, p, typed] and hill op at T ms */
+  const VEC_T = [0, 500, 1500, 3000, 4500, 7000, 8000, 10000, 12500, 13500];
+  function vectors(vr, values){ const keep = V; if(values) setValues(values);
+    try{ const r3 = v=>Math.round(v*1000)/1000, m = modelFor(vr, 'loop', null);
+      return {T:VEC_T, duration:m.dur, s:VEC_T.map(t=>{ const f = m.at(t); return f.cards.map(c=>[r3(c.op), r3(c.p), c.typed]).concat([[r3(f.hill.op)]]); })}; }
+    finally{ V = keep; } }
+
+  /* ---------- view: the feature workbench's own screen (tools/feature_screen.py) ---------- */
+  function mount(phone, api){
+    const pc = phone.querySelector('[data-pc]'), hills = [...phone.querySelectorAll('[data-hill2]')];
+    const cards = [1,2,3].map(i=>{ const el = phone.querySelector(`[data-card="${i}"]`);
+      return {el, ph:el.querySelector('.b79ph'), cr:el.querySelector('.b79cr'), ls:[...el.querySelectorAll('.b79l')], d:null}; });
+    LEN = cards.map(c=>c.ls.length);
+    /* flight start: bottom centre of the preview, measured on the real layout (no estimates) */
+    function measure(){ cards.forEach(c=>{ c.el.style.transform = 'none'; });
+      const pr = pc.getBoundingClientRect();
+      cards.forEach(c=>{ const r = c.el.getBoundingClientRect(), s = r.width/232, tx = pr.left + pr.width/2, ty = pr.bottom - .0745*pr.height;
+        c.d = {x:(tx - (r.left + r.width/2))/s, y:(ty - (r.top + r.height/2))/s}; }); }
+    function draw(model, fr){ if(!cards[0].d) measure();
+      fr.cards.forEach((f, i)=>{ const c = cards[i], k = V.typeScale, sc = k + (1 - k)*f.p, x = c.d.x*(1 - f.p), y = c.d.y*(1 - f.p) + f.rise*V.enterRise*(1 - f.p);
+        c.el.style.opacity = f.op; c.el.style.transform = `translate(${x}px,${y}px) scale(${sc})`;
+        c.ph.style.opacity = f.ph; c.cr.classList.toggle('on', f.caret === -1 && !!f.on);
+        c.ls.forEach((l, n)=>{ l.style.opacity = n < f.typed ? 1 : 0; l.classList.toggle('cur', f.caret === n && !!f.on); }); });
+      hills.forEach(h=>{ h.style.opacity = fr.hill.op; h.style.transform = `translateY(${fr.hill.y}px)`; }); }
+    function rest(){ cards.forEach(c=>{ c.el.style.opacity = 1; c.el.style.transform = 'none'; c.ph.style.opacity = 0; c.cr.classList.remove('on'); c.ls.forEach(l=>{ l.style.opacity = 1; l.classList.remove('cur'); }); });
+      hills.forEach(h=>{ h.style.opacity = 1; h.style.transform = 'none'; }); }
+    window.addEventListener('resize', ()=>{ cards.forEach(c=>{ c.d = null; }); });
+    return { enter(){ cards.forEach(c=>{ c.d = null; }); }, draw, reset: rest,
+      specTargets(){ return [['Preview', pc], ['Card 1', cards[0].el], ['Hill 2', hills[0]]]; } }; }
+
+  const resetAfter = ()=>false;
+  function elements(){ return {cards:['Info Page (hill 1)','Quiz (hill 1)','AI Dialogue (hill 2)'], triggers:{loop:'the empty Content tab is shown'}}; }
+  return { id:'br-7179-buildup', setValues, values:()=>V, defaults:()=>JSON.parse(JSON.stringify(DEF)), panel, timeline, modelFor, vectors, mount, resetAfter, elements };
+}};
+})(typeof window!=='undefined' ? window : globalThis);

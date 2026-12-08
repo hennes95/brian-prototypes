@@ -1,0 +1,5 @@
+- Loop on the empty Content tab: three activity cards build the learning path, then everything fades and it starts again.
+- Per card: appears at the bottom of the preview, bigger → placeholder with blinking cursor → title types letter by letter → flies to its slot in one move, shrinking.
+- Order: Info Page, Quiz (hill 1) → hill 2 rises in → AI Dialogue (hill 2).
+- Start position = bottom centre of the preview card, measured on the layout; end = the card's own slot.
+- The preview is decoration: no interaction.
