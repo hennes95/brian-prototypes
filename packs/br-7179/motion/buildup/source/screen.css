@@ -23,6 +23,9 @@ button{cursor: pointer;}
 .b79 a:hover{color: rgb(58, 58, 58);}
 .b79 .cta:hover{box-shadow: rgb(99, 192, 255) 0px 0px 0px 1px inset; background: rgb(255, 255, 255) !important; color: rgb(99, 192, 255) !important;}
 .b79 .nav:hover{background: rgba(255, 255, 255, 0.25);}
+.b79 main > section{padding: 40px !important;}
+.b79 .cta{padding-top: 4px !important;}
+.b79 .cta svg{margin-top: -4px;}
 #pwrap .phone.dev-desktop{background: rgb(255, 255, 255); overflow: hidden; position: relative; border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.18) 0px 18px 60px;}
 .b79 .b79bu{position: relative; z-index: 5; transform-origin: 50% 50%;}
 .b79 .b79ph{position: absolute; left: 2px; top: 0px; white-space: nowrap; color: rgb(154, 154, 154); font-weight: 500; opacity: 0;}
@@ -2953,7 +2956,7 @@ body.native #phone > .phone{padding-top:env(safe-area-inset-top)}
 body.native #phone > .phone .p-status{display:none}
 #touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(58,58,58,.18);pointer-events:none;opacity:0;z-index:20}
 
-#phone .b79 *{animation:none!important}
+#phone .b79 *,#phone .b79 *::before,#phone .b79 *::after{animation:none!important}
 #phone .b79bu{will-change:transform,opacity}
 .b79l.cur::after{opacity:1!important}
 .b79cr.on{opacity:1!important}

@@ -124,6 +124,9 @@ button{cursor: pointer;}
 .b79 a:hover{color: rgb(58, 58, 58);}
 .b79 .cta:hover{box-shadow: rgb(99, 192, 255) 0px 0px 0px 1px inset; background: rgb(255, 255, 255) !important; color: rgb(99, 192, 255) !important;}
 .b79 .nav:hover{background: rgba(255, 255, 255, 0.25);}
+.b79 main > section{padding: 40px !important;}
+.b79 .cta{padding-top: 4px !important;}
+.b79 .cta svg{margin-top: -4px;}
 #pwrap .phone.dev-desktop{background: rgb(255, 255, 255); overflow: hidden; position: relative; border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.18) 0px 18px 60px;}
 .b79 .b79bu{position: relative; z-index: 5; transform-origin: 50% 50%;}
 .b79 .b79ph{position: absolute; left: 2px; top: 0px; white-space: nowrap; color: rgb(154, 154, 154); font-weight: 500; opacity: 0;}
@@ -3054,7 +3057,7 @@ body.native #phone > .phone{padding-top:env(safe-area-inset-top)}
 body.native #phone > .phone .p-status{display:none}
 #touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(58,58,58,.18);pointer-events:none;opacity:0;z-index:20}
 
-#phone .b79 *{animation:none!important}
+#phone .b79 *,#phone .b79 *::before,#phone .b79 *::after{animation:none!important}
 #phone .b79bu{will-change:transform,opacity}
 .b79l.cur::after{opacity:1!important}
 .b79cr.on{opacity:1!important}
@@ -3143,8 +3146,14 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
   /* ---------- view: the feature workbench's own screen (tools/feature_screen.py) ---------- */
   function mount(phone, api){
     const pc = phone.querySelector('[data-pc]'), hills = [...phone.querySelectorAll('[data-hill2]')];
-    const cards = [1,2,3].map(i=>{ const el = phone.querySelector(`[data-card="${i}"]`);
-      return {el, ph:el.querySelector('.b79ph'), cr:el.querySelector('.b79cr'), ls:[...el.querySelectorAll('.b79l')], d:null}; });
+    /* typed text behaves like a real text field: untyped letters take no space (display:none), so one line sits centred
+       in the card and the text grows to two lines only when it wraps (Hannes 08.12.). Spaces become spans so they hide too. */
+    const cards = [1,2,3].map(i=>{ const el = phone.querySelector(`[data-card="${i}"]`), tx = el.querySelector('.b79l').parentNode;
+      [...tx.childNodes].forEach(n=>{ if(n.nodeType===3 && n.textContent.trim()===''){ const sp = document.createElement('span'); sp.className = 'b79sp'; sp.textContent = ' '; n.replaceWith(sp); } });
+      const ph = el.querySelector('.b79ph'), cr = el.querySelector('.b79cr');
+      ph.style.position = 'static'; cr.style.position = 'relative'; cr.style.display = 'inline-block'; cr.style.height = '1.1em'; cr.style.verticalAlign = '-0.2em'; cr.style.left = '0';
+      let k = 0; const seq = [...tx.children].filter(x=>x.classList.contains('b79l') || x.classList.contains('b79sp')).map(x=>({x, rank: x.classList.contains('b79l') ? ++k : k + 1}));
+      return {el, ph, cr, seq, ls:[...el.querySelectorAll('.b79l')], d:null}; });
     LEN = cards.map(c=>c.ls.length);
     /* flight start: bottom centre of the preview, measured on the real layout (no estimates) */
     function measure(){ cards.forEach(c=>{ c.el.style.transform = 'none'; });
@@ -3154,10 +3163,12 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
     function draw(model, fr){ if(!cards[0].d) measure();
       fr.cards.forEach((f, i)=>{ const c = cards[i], k = V.typeScale, sc = k + (1 - k)*f.p, x = c.d.x*(1 - f.p), y = c.d.y*(1 - f.p) + f.rise*V.enterRise*(1 - f.p);
         c.el.style.opacity = f.op; c.el.style.transform = `translate(${x}px,${y}px) scale(${sc})`;
-        c.ph.style.opacity = f.ph; c.cr.classList.toggle('on', f.caret === -1 && !!f.on);
-        c.ls.forEach((l, n)=>{ l.style.opacity = n < f.typed ? 1 : 0; l.classList.toggle('cur', f.caret === n && !!f.on); }); });
+        c.ph.style.opacity = f.ph; c.ph.style.display = f.ph ? '' : 'none';
+        c.cr.style.display = f.caret === -1 ? 'inline-block' : 'none'; c.cr.classList.toggle('on', f.caret === -1 && !!f.on);
+        c.seq.forEach(q=>{ q.x.style.display = q.rank <= f.typed ? '' : 'none'; q.x.style.opacity = 1; });
+        c.ls.forEach((l, n)=>{ l.classList.toggle('cur', f.caret === n && !!f.on); }); });
       hills.forEach(h=>{ h.style.opacity = fr.hill.op; h.style.transform = `translateY(${fr.hill.y}px)`; }); }
-    function rest(){ cards.forEach(c=>{ c.el.style.opacity = 1; c.el.style.transform = 'none'; c.ph.style.opacity = 0; c.cr.classList.remove('on'); c.ls.forEach(l=>{ l.style.opacity = 1; l.classList.remove('cur'); }); });
+    function rest(){ cards.forEach(c=>{ c.el.style.opacity = 1; c.el.style.transform = 'none'; c.ph.style.opacity = 0; c.ph.style.display = 'none'; c.cr.style.display = 'none'; c.cr.classList.remove('on'); c.seq.forEach(q=>{ q.x.style.display = ''; q.x.style.opacity = 1; }); c.ls.forEach(l=>l.classList.remove('cur')); });
       hills.forEach(h=>{ h.style.opacity = 1; h.style.transform = 'none'; }); }
     window.addEventListener('resize', ()=>{ cards.forEach(c=>{ c.d = null; }); });
     return { enter(){ cards.forEach(c=>{ c.d = null; }); }, draw, reset: rest,
