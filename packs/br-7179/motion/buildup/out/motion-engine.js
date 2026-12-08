@@ -1,7 +1,7 @@
 /* motion:engine — BR-7179 · course empty state: the learning path builds itself (Animation Workbench contract animation@1.0.0)
  * One loop on the empty Content tab (board 5, Hannes 08.12.): three activity cards, one after the other.
- * Each card: appears at the bottom of the preview (bigger) → placeholder ("New quiz") with a blinking cursor → the title types
- * itself letter by letter → short hold → flies to its slot on the map in one move while it shrinks. After card 2 the second hill
+ * Each card: appears at the bottom of the preview (bigger) → placeholder ("New quiz"), no cursor → the title types
+ * itself from the left, steady cursor, blinking once it stops → short hold → flies to its slot on the map in one move while it shrinks. After card 2 the second hill
  * rises in; card 3 lands on it. Hold, everything fades, loop.
  * Pure function of time: modelFor(variant, animation, runs) -> { kind, dur, motionEnd, tapLead, seed, at(tMs) -> frame }
  * frame = { cards:[{op, rise 0..1, p 0..1 (flight), typed, ph 0..1, caret: -2 none | -1 at start | n after letter n, on 0/1}], hill:{op, y}, fade } */
@@ -16,7 +16,7 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
     T('hillRise','Hill 2 rise',0,80,1,24,'px','feel','How far hill 2 rises while it fades in.'),
     T('startMs','First card',0,2000,10,300,'ms','timing','When card 1 appears.'),
     T('appearMs','Card fade in',0,1000,10,350,'ms','timing','Fade in at the bottom.'),
-    T('phMs','Placeholder',0,2000,10,550,'ms','timing','Placeholder with blinking cursor before typing starts.'),
+    T('phMs','Placeholder',0,2000,10,550,'ms','timing','Placeholder alone (no cursor) before typing starts.'),
     T('typeMs','Per letter',15,200,1,55,'ms','timing','Typing speed: time per letter.'),
     T('holdMs','Hold typed',0,2000,10,450,'ms','timing','Pause after the last letter, before the flight.'),
     T('flyMs','Flight',200,2500,10,1000,'ms','timing','From the bottom to the slot, in one move.'),
@@ -52,8 +52,9 @@ root.MotionEngine = { id:'br-7179-buildup', create(ctx){
         const inn = clamp((t - c.S)/Math.max(1, V.appearMs), 0, 1);
         const typed = t < c.ts ? 0 : Math.min(c.n, Math.floor((t - c.ts)/V.typeMs) + 1);
         let caret = -2, on = 0;
-        if(t < c.ts){ caret = -1; on = Math.floor((t - c.S)/350) % 2 === 0 ? 1 : 0; }
-        else if(t < c.fs){ caret = typed - 1; on = 1; }
+        /* empty field: placeholder only, no cursor (nobody clicked in yet). Typing starts on the left with a steady cursor;
+           it blinks only once typing stops (Hannes 08.12.) */
+        if(t >= c.ts && t < c.fs){ const done = c.ts + c.n*V.typeMs; caret = typed - 1; on = t < done ? 1 : (Math.floor((t - done)/530) % 2 === 0 ? 1 : 0); }
         return {op:inn*fade, rise:1-inn, p:fly(t - c.fs), typed, ph:t < c.ts ? 1 : 0, caret, on}; });
       const hp = t < P.hill.a ? 0 : hc(t - P.hill.a);
       return {cards, hill:{op:clamp(hp,0,1)*fade, y:(1-clamp(hp,0,1.15))*V.hillRise}, fade}; }}; }
