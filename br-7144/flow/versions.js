@@ -4,7 +4,7 @@
 (function(){
   const VERSIONS = [
     { id:"v2", label:"V2", name:"Review feedback 03.12.", meta:"Current · started 04.12.", path:"index.html" },
-    { id:"v1", label:"V1", name:"Portrait & square previews", meta:"Frozen 04.12. · reviewed with Ralph 03.12.", path:"v1/index.html", frozen:true }
+    { id:"v1", label:"V1", name:"Portrait & square previews", meta:"Frozen 04.12. · reviewed with Ralph 03.12.", path:"v1/index.html?v=20261209104658", frozen:true }
   ];
   const curId = window.WB_VERSION || "v2";
   const cur = VERSIONS.find(v => v.id === curId) || VERSIONS[0];

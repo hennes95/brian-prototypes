@@ -43,7 +43,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.14"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.15"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
@@ -88,7 +88,7 @@ function stateAnimLinks(m,st){ const tr=(PACK.transitions||[]).filter(t=>t.mode=
   return h; }
 function animReqPop(btn){ const id=btn.dataset.animreq, m=mode(id); if(!m) return; document.querySelector(".cpop")?.remove();
   const R=(S.animReq=S.animReq||{})[id]||{}, opts=sel=>m.states.map(st=>`<option value="${st.id}" ${st.id===sel?"selected":""}>${esc(st.name)}</option>`).join("");
-  const d=document.createElement("div"); d.className="cpop fixed apop";
+  const d=document.createElement("div"); d.className="cpop fixed apop"; d.setAttribute("data-annotation-popup","");
   d.innerHTML=`<b>Animation for ${esc(m.name)}</b><label>From <select data-a="from"><option value="">(enters)</option>${opts(R.from)}</select></label><label>To <select data-a="to">${opts(R.to||m.states[0]?.id)}</select></label><textarea placeholder="What should move? e.g. the attachment fills with dots while it uploads">${esc(R.note||"")}</textarea><div class="row">${R.at?`<button data-a="cancel">Withdraw</button>`:"<span></span>"}<button data-a="ok">${R.at?"Update":"Ask Claude"}</button></div>`;
   document.body.appendChild(d); const r=btn.getBoundingClientRect(); d.style.left=Math.max(8,Math.min(r.left,innerWidth-d.offsetWidth-12))+"px"; d.style.top=Math.min(r.bottom+6,innerHeight-d.offsetHeight-8)+"px";
   d.querySelector("textarea").focus();
@@ -143,7 +143,7 @@ function covOf(st){ const nums=countFor(st).map(elNum), r=allRefs(); const c=num
 const cbtn=document.getElementById("cbtn");
 cbtn.addEventListener("click",e=>{ e.stopPropagation(); ui.commenting=!ui.commenting; cbtn.classList.toggle("on",ui.commenting); stageEl.classList.toggle("commenting",ui.commenting); document.body.classList.toggle("commenting",ui.commenting); cbtn.textContent=ui.commenting?"Click the screen…":"💬 Comment"; });
 function endCommenting(){ ui.commenting=false; cbtn.classList.remove("on"); stageEl.classList.remove("commenting"); document.body.classList.remove("commenting"); cbtn.textContent="💬 Comment"; document.querySelector(".cpop")?.remove(); }
-function popAt(cx,cy,html){ document.querySelector(".cpop")?.remove(); const sr=stageEl.getBoundingClientRect(); const d=document.createElement("div"); d.className="cpop";
+function popAt(cx,cy,html){ document.querySelector(".cpop")?.remove(); const sr=stageEl.getBoundingClientRect(); const d=document.createElement("div"); d.className="cpop"; d.setAttribute("data-annotation-popup","");
   d.style.left=Math.max(8,Math.min(cx-sr.left+10,sr.width-252))+"px"; d.style.top=Math.max(8,Math.min(cy-sr.top-10,sr.height-130))+"px"; d.innerHTML=html; stageEl.appendChild(d); return d; }
 stageEl.addEventListener("click",e=>{
   if(e.target.closest(".cpop")) return;
@@ -168,7 +168,7 @@ stageEl.addEventListener("click",e=>{
 
 /* ================= comment pins in the spec ================= */
 /* stored in S.docpins: anchored to the block (bullet/paragraph) that was clicked, via the start of its text, so pins follow edits */
-function docPop(cx,cy,html){ document.querySelector(".cpop")?.remove(); const d=document.createElement("div"); d.className="cpop fixed"; d.style.left=Math.max(8,Math.min(cx+10,innerWidth-252))+"px"; d.style.top=Math.max(8,Math.min(cy-10,innerHeight-130))+"px"; d.innerHTML=html; document.body.appendChild(d); return d; }
+function docPop(cx,cy,html){ document.querySelector(".cpop")?.remove(); const d=document.createElement("div"); d.className="cpop fixed"; d.setAttribute("data-annotation-popup",""); d.style.left=Math.max(8,Math.min(cx+10,innerWidth-252))+"px"; d.style.top=Math.max(8,Math.min(cy-10,innerHeight-130))+"px"; d.innerHTML=html; document.body.appendChild(d); return d; }
 function blockAt(el,sec){ let b=el&&el.closest&&el.closest("li,p,h1,h2,h3,h4,div"); if(b&&!sec.contains(b)) b=null; return b; }
 function renderDocPins(){ document.querySelectorAll(".dpin").forEach(n=>n.remove()); (S.docpins||[]).forEach((p,i)=>{ const sec=document.querySelector(`.dsec[data-sec="${CSS.escape(p.sec)}"]`); if(!sec) return;
   let top=p.y; const blocks=[...sec.querySelectorAll(".ed li,.ed p,.ed h2,.ed h3,.ed div")]; const b=p.anchor&&blocks.find(n=>n.textContent.trim().startsWith(p.anchor));
@@ -219,7 +219,7 @@ function placeAgtDotsOld(){ let L=document.getElementById("agtdots"); if(!L){ L=
     const b=document.createElement("button"); b.className="agtdot"+(miss?" miss":""); b.textContent=i+1; b.style.left=x+"px"; b.style.top=y+"px"; b.dataset.id=a.id; b.title=miss?"Element not visible in this variant/state":"Comment "+(i+1); L.appendChild(b); }); }
 function flashDots(){ document.querySelectorAll("#agtdots .agtdot").forEach(d=>{ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }); }
 function closeAgtPop(){ const p=document.getElementById("agtpop"); if(p) p.remove(); }
-document.addEventListener("click",e=>{ const d=e.target.closest&&e.target.closest(".agtdot"); if(d){ e.stopPropagation(); closeAgtPop(); const a=(S.agt||[]).find(x=>x.id===d.dataset.id); if(!a) return; const pop=document.createElement("div"); pop.id="agtpop";
+document.addEventListener("click",e=>{ const d=e.target.closest&&e.target.closest(".agtdot"); if(d){ e.stopPropagation(); closeAgtPop(); const a=(S.agt||[]).find(x=>x.id===d.dataset.id); if(!a) return; const pop=document.createElement("div"); pop.id="agtpop"; pop.setAttribute("data-annotation-popup","");
     const vn=(VARIANTS.find(v=>v.id===a.variant)||{}).name;
     pop.innerHTML=`<div class="m">${esc(a.element||"element")}${a.variant&&a.variant!==ui.variant?` · placed in variant "${esc(vn||a.variant)}"`:""}</div><p>${esc(a.comment||"")}</p><button data-done="${esc(a.id)}">Mark as done</button>`;
     document.body.appendChild(pop); const r=d.getBoundingClientRect(); pop.style.left=Math.min(Math.max(8,r.left-270),window.innerWidth-276)+"px"; pop.style.top=Math.min(r.bottom+8,window.innerHeight-pop.offsetHeight-8)+"px"; return; }
@@ -237,7 +237,7 @@ function agtTarget(a){ const root=document.querySelector("#pwrap .phone"); if(!r
     if(tx&&nt.includes(tx)) s+=2; const pv=el.previousElementSibling; if(before&&pv&&(pv.textContent||"").trim()===before) s+=3; if(a.selectedText&&tx.includes(a.selectedText)) s+=2;
     if(s>bs){ bs=s; best=el; } });
   return best; }
-function showAgtPop(a,r){ closeAgtPop(); const pop=document.createElement("div"); pop.id="agtpop"; const vn=(VARIANTS.find(v=>v.id===a.variant)||{}).name;
+function showAgtPop(a,r){ closeAgtPop(); const pop=document.createElement("div"); pop.id="agtpop"; pop.setAttribute("data-annotation-popup",""); const vn=(VARIANTS.find(v=>v.id===a.variant)||{}).name;
   const where=a.where==="spec"?"Spec":[(CONTEXTS.find(c=>c.ctx===a.ctx)||{}).name,vn,(a.state&&find(a.state)?find(a.state).s.name:"")].filter(Boolean).join(" · ");
   pop.innerHTML=`<div class="m">${esc(where||a.element||"comment")}</div><p>${esc(a.comment||"")}</p><button data-done="${esc(a.id)}">Mark as done</button>`;
   document.body.appendChild(pop); pop.style.left=Math.min(Math.max(8,r.left-270),window.innerWidth-276)+"px"; pop.style.top=Math.max(8,Math.min(r.bottom+8,window.innerHeight-pop.offsetHeight-8))+"px"; }
@@ -733,12 +733,16 @@ function thDone(sp,status){ const t=sp&&sp.dataset.p&&thAll()[sp.dataset.p]; if(
 function thLateRender(){ const a=document.activeElement; if(needRender&&!tmr&&!saving&&!document.querySelector(".thpop")&&!(a&&a.closest&&a.closest(".ed,.sec-name"))){ needRender=false; render(true); setSync("saved"); } }
 function thClose(){ document.querySelectorAll(".aictl.cur").forEach(x=>x.classList.remove("cur")); document.querySelectorAll(".thpop").forEach(x=>x.remove()); document.querySelectorAll("span.ai.thcur,.imp.thcur").forEach(x=>x.classList.remove("thcur"));  setTimeout(thLateRender,300); }
 const thEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* 1.1.15 (Hannes 04.12): a reply typed in a thread is never lost: kept per proposal in this browser (localStorage), restored when
+   the thread opens again, also after a reload; cleared on Send, Accept or Decline. */
+function thDrafts(){ if(ui._draft) return ui._draft; try{ ui._draft=JSON.parse(localStorage.getItem((PACK.lsKey||"wb")+":drafts")||"{}"); }catch(e){ ui._draft={}; } return ui._draft; }
+function thDraftsSave(){ try{ localStorage.setItem((PACK.lsKey||"wb")+":drafts",JSON.stringify(ui._draft||{})); }catch(e){} }
 function openThread(sp){
   const sc=$("#edscroll"); if(!sc||!sp||!sp.isConnected) return; thIds(sc); thClose(); sp=prGrp(sp)[0]; const grp=prGrp(sp);
   const all=prHeads(sc), i=all.indexOf(sp), id=sp.dataset.p, T=thAll(), t=T[id]||{msgs:[],prev:[]};
   grp.forEach(x=>x.classList.add("thcur")); sc.querySelectorAll(".aictl").forEach(c=>c.classList.toggle("cur",c._sp===sp));
   const ed=sp.closest(".ed"), so=sc.getBoundingClientRect(), col=ed.getBoundingClientRect(), rs=sp.getClientRects(), lrs=grp[grp.length-1].getClientRects(), last=lrs[lrs.length-1];
-  const pop=document.createElement("div"); pop.className="thpop"; pop.setAttribute("role","dialog"); pop.setAttribute("aria-label","Thread on this proposal");
+  const pop=document.createElement("div"); pop.className="thpop"; pop.setAttribute("data-annotation-popup",""); pop.setAttribute("role","dialog"); pop.setAttribute("aria-label","Thread on this proposal");
   pop.style.top=(last.bottom-so.top+sc.scrollTop+8)+"px"; pop.style.left=(col.left-so.left)+"px"; pop.style.width=Math.min(col.width,560)+"px";
   pop.style.setProperty("--ax",Math.max(14,Math.min((rs[0].left-col.left)+12,Math.min(col.width,560)-24))+"px");
   const msgs=(t.msgs||[]).map(m=>`<div class="m"><span class="who${m.w==="c"?" c":""}">${m.w==="c"?"Claude":"You"}</span>${thEsc(m.t)}</div>`).join("");
@@ -751,13 +755,13 @@ function openThread(sp){
   const inp=pop.querySelector("textarea");
   const grow=()=>{ inp.style.height="auto"; const lh=parseFloat(getComputedStyle(inp).lineHeight)||19.5, max=lh*7+16; inp.style.height=Math.min(inp.scrollHeight+2,max)+"px"; inp.style.overflowY=inp.scrollHeight+2>max?"auto":"hidden"; };
   inp.addEventListener("input",grow);
-  ui._draft=ui._draft||{}; if(ui._draft[id]){ inp.value=ui._draft[id]; setTimeout(grow,0); }
-  inp.addEventListener("input",()=>{ ui._draft[id]=inp.value; });
+  ui._draft=thDrafts(); if(ui._draft[id]){ inp.value=ui._draft[id]; setTimeout(grow,0); }
+  inp.addEventListener("input",()=>{ ui._draft[id]=inp.value; thDraftsSave(); });
   inp.addEventListener("input",()=>{ if(inp.value.trim()) thSeen(sp); });
-  const send=()=>{ const v=inp.value.trim(); if(!v) return; const T=thAll(); T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; T[id].text=prText(sp); delete ui._draft[id]; thSeen(sp); save(); placeAiCtl(); updateCounters(); openThread(sp); };
+  const send=()=>{ const v=inp.value.trim(); if(!v) return; const T=thAll(); T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; T[id].text=prText(sp); delete ui._draft[id]; thDraftsSave(); thSeen(sp); save(); placeAiCtl(); updateCounters(); openThread(sp); };
   inp.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); e.stopPropagation(); send(); } });
   const step=d=>{ const a=prHeads(sc); if(!a.length){ thClose(); return; } const j=(a.indexOf(sp)+d+a.length)%a.length; a[j].scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>openThread(a[j]),250); };
-  const finish=ok=>{ const why=inp.value.trim(); delete ui._draft[id]; const T=thAll(); if(why){ T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:why,at:new Date().toISOString(),why:!ok}); }
+  const finish=ok=>{ const why=inp.value.trim(); delete ui._draft[id]; thDraftsSave(); const T=thAll(); if(why){ T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:why,at:new Date().toISOString(),why:!ok}); }
     const ed2=prApply(sp,ok);
     edSave(ed2); placeAiCtl(); updateCounters(); const a=prHeads(sc); thClose(); if(a.length){ const nx=a[Math.min(i,a.length-1)]; nx.scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>openThread(nx),250); } };
   pop.addEventListener("click",e=>{ const b=e.target.closest("[data-th]"); if(!b) return; e.preventDefault(); const k=b.dataset.th;

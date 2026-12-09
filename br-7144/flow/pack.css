@@ -42,7 +42,7 @@ body.native .phone.dark .ci{padding-bottom:calc(12px + env(safe-area-inset-botto
 /* Chat_StudentMessage: indented, asset slot on top, workbook line under the answer */
 .sm{display:flex;flex-direction:column;align-items:flex-end;gap:16px;padding:12px 24px 12px 64px}
 .sm .ans{display:flex;flex-direction:column;gap:8px;width:fit-content;max-width:100%}
-.sm .ans .tx{max-width:100%}  /* width set by shrinkWrapMsg (pack.js) */
+.sm .ans .tx{max-width:100%}  /* width set by shrinkWrapMsg (pack.js?v=20261209104658) */
 .sm .tx{overflow-wrap:anywhere}
 .sm.short .ans{width:auto}
 .sm.short .tx{text-align:right}
@@ -63,7 +63,7 @@ body.native .phone.dark .ci{padding-bottom:calc(12px + env(safe-area-inset-botto
 /* drawing: frame line from CSS (0.75, like every attachment), the render's own 1px frame is cropped off; same 3px hard shadow (Hannes 23.11) */
 .th-draw{height:auto;aspect-ratio:320/188;background:#fff;box-shadow:3px 3px 0 var(--b-ink)}
 .th-draw img{object-fit:fill}
-.th-doc{aspect-ratio:321/183;position:relative}  /* page + fold drawn in docSVG (pack.js), as the Figma Document component */
+.th-doc{aspect-ratio:321/183;position:relative}  /* page + fold drawn in docSVG (pack.js?v=20261209104658), as the Figma Document component */
 .docsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(3px 3px 0 var(--b-ink))}  /* fixed 3px shadow at every size, like the canvas (Hannes 23.11) */
 .docsvg .dsh{fill:var(--b-ink)}
 .docsvg .dln{fill:none;stroke:var(--b-ink);stroke-width:.75;vector-effect:non-scaling-stroke}

@@ -1,0 +1,110 @@
+{
+  "ticket": "BR-7144",
+  "source": "packs/br-7144 @ 1fbafb9",
+  "states": [
+    {
+      "id": "layout-msgs",
+      "mode": "Message layout",
+      "name": "Tutor & student messages",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12126-163424"
+    },
+    {
+      "id": "dates-multi",
+      "mode": "Date badges",
+      "name": "Conversation over several days",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12126-163571"
+    },
+    {
+      "id": "as-image",
+      "mode": "Student attachments",
+      "name": "Image",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12495-98454"
+    },
+    {
+      "id": "as-drawing",
+      "mode": "Student attachments",
+      "name": "Canvas",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12495-98454"
+    },
+    {
+      "id": "as-doc",
+      "mode": "Student attachments",
+      "name": "Document",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12495-98454"
+    },
+    {
+      "id": "as-multi",
+      "mode": "Student attachments",
+      "name": "Several files",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12495-98454"
+    },
+    {
+      "id": "as-loading",
+      "mode": "Student attachments",
+      "name": "Loading",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12495-98454"
+    },
+    {
+      "id": "cite-direct",
+      "mode": "AI Tutor citations",
+      "name": "Direct citation",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12487-126"
+    },
+    {
+      "id": "cite-indirect",
+      "mode": "AI Tutor citations",
+      "name": "Indirect citation",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12487-126"
+    },
+    {
+      "id": "ia-card",
+      "mode": "AI interactive elements",
+      "name": "Interactive card",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12811-212"
+    },
+    {
+      "id": "loading-brian",
+      "mode": "Brian is answering",
+      "name": "Generating an answer",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12532-149445"
+    },
+    {
+      "id": "scroll-up",
+      "mode": "Scrolling back",
+      "name": "Bars fold away",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12117-92"
+    },
+    {
+      "id": "bp-tablet",
+      "mode": "Tablet & desktop",
+      "name": "Tablet",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12133-165865"
+    },
+    {
+      "id": "bp-desktop",
+      "mode": "Tablet & desktop",
+      "name": "Desktop",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12133-165865"
+    },
+    {
+      "id": "icons-top",
+      "mode": "Top bar & icons",
+      "name": "Top bar",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12532-146458"
+    },
+    {
+      "id": "s-1p9e5",
+      "mode": "Viewing attachements",
+      "name": "Documents & Images",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12811-212"
+    },
+    {
+      "id": "s-jvch7",
+      "mode": "Viewing attachements",
+      "name": "Canvas",
+      "figma": "https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12811-212"
+    }
+  ],
+  "transitions": [],
+  "notes": {}
+}
