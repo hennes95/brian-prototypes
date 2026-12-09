@@ -184,7 +184,7 @@ function docSVG(loading){
   const id="dpc"+(++docN), page="M0 0H291.1L316.5 24.8L317.1 178.8H0Z";
   return `<svg class="docsvg" viewBox="0 0 321 183" preserveAspectRatio="none" ${loading?'aria-hidden="true"':'role="img" aria-label="Document"'}>
     <defs><clipPath id="${id}"><path d="${page}"/></clipPath></defs>
-        <g clip-path="url(#${id})">${loading?`<rect width="321" height="183" fill="#fff"/>`:`<rect width="321" height="183" fill="#fff"/><image href="assets/document.png?v=20261209104658" width="317.1" height="178.8" preserveAspectRatio="xMidYMid slice"/><rect width="321" height="183" fill="#000" opacity=".03"/>`}</g>
+        <g clip-path="url(#${id})">${loading?`<rect width="321" height="183" fill="#fff"/>`:`<rect width="321" height="183" fill="#fff"/><image href="assets/document.png?v=20261209105649" width="317.1" height="178.8" preserveAspectRatio="xMidYMid slice"/><rect width="321" height="183" fill="#000" opacity=".03"/>`}</g>
     <path class="dln" d="${page}"/>
     <path class="dsh" d="M294 3.3V27.7H319.2Z"/>
     <path class="dfold" d="M291 .3V24.7H316.2Z"/>
@@ -195,7 +195,7 @@ function docSVGp(loading,W=170,H=240,blank=false,F=24.8){  /* F = fold size; sma
   const id="dpc"+(++docN), page=`M0 0H${W-4.5-F-.6}L${W-4.5} ${F}L${W-3.9} ${H-4.2}H0Z`;
   return `<svg class="docsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" ${loading?'aria-hidden="true"':'role="img" aria-label="Document"'}>
     <defs><clipPath id="${id}"><path d="${page}"/></clipPath></defs>
-    <g clip-path="url(#${id})"><rect width="${W}" height="${H}" fill="#fff"/>${loading||blank?"":`<image href="assets/document-portrait.png?v=20261209104658" width="${W-3.9}" height="${H-4.2}" preserveAspectRatio="xMidYMin slice"/><rect width="${W}" height="${H}" fill="#000" opacity=".03"/>`}</g>
+    <g clip-path="url(#${id})"><rect width="${W}" height="${H}" fill="#fff"/>${loading||blank?"":`<image href="assets/document-portrait.png?v=20261209105649" width="${W-3.9}" height="${H-4.2}" preserveAspectRatio="xMidYMin slice"/><rect width="${W}" height="${H}" fill="#000" opacity=".03"/>`}</g>
     <path class="dln" d="${page}"/>
     <path class="dsh" d="M${W-1.8-F-.4} 3.3V${F+2.9}H${W-1.8}Z"/>
     <path class="dfold" d="M${W-4.8-F-.4} .3V${F-.1}H${W-4.8}Z"/>
@@ -213,10 +213,10 @@ function thumb(k,loading,cls=""){
   /* the ink-loader Default is baked in (shell 1.1.13): the real file with the animation's hooks instead of the placeholder ink */
   if(ld&&!cls.includes("st")&&typeof MOTION!=="undefined"&&MOTION.has("ink-loader")){ const F=' data-ink-file style="opacity:0"';
     if(k==="image") return `<span class="th th-img ${cls}" data-ink data-ink-kind="photo"><span class="ph"><img${F} src="assets/${PORTRAIT()?"photo-portrait":"photo"}.png" alt="Photo"><span class="isurf" data-ink-surf><canvas></canvas></span></span></span>`;
-    if(k==="drawing") return `<span class="th th-draw ${cls}" data-ink data-ink-kind="photo"><img${F} src="assets/drawing.png?v=20261209104658" alt="Canvas"><span class="isurf" data-ink-surf><canvas></canvas></span></span>`;
+    if(k==="drawing") return `<span class="th th-draw ${cls}" data-ink data-ink-kind="photo"><img${F} src="assets/drawing.png?v=20261209105649" alt="Canvas"><span class="isurf" data-ink-surf><canvas></canvas></span></span>`;
     return `<span class="th th-doc ${cls}" data-ink data-ink-kind="doc">${docSVG(false).replace("<image ","<image"+F+" ")}<span class="pg tag"${F} aria-label="3 pages">${PG_IC}3</span><span class="dink" data-ink-surf><canvas></canvas></span></span>`; }
   if(k==="image") return `<span class="th th-img ${cls} ${ld?"ld":""}"><span class="ph">${ld?ink(loading):`<img src="assets/${PORTRAIT()?"photo-portrait":"photo"}.png" alt="Photo">`}</span></span>`;
-  if(k==="drawing") return `<span class="th th-draw ${cls} ${ld?"ld":""}">${ld?ink(loading):`<img src="assets/drawing.png?v=20261209104658" alt="Canvas">`}</span>`;
+  if(k==="drawing") return `<span class="th th-draw ${cls} ${ld?"ld":""}">${ld?ink(loading):`<img src="assets/drawing.png?v=20261209105649" alt="Canvas">`}</span>`;
   return `<span class="th th-doc ${cls} ${ld?"ld":""}">${docSVG(ld)}${ld?`<span class="dink">${ink(loading)}</span>`:""}${!ld&&!cls.includes("st")?`<span class="pg tag" aria-label="3 pages">${PG_IC}3</span>`:""}</span>`;
 }
 /* Fast uploads (edge case, Hannes 04.12): done within INK_DELAY → no loader, the file fades in; once the dots show they stay at least
@@ -286,7 +286,7 @@ function studentHTML(m){
   const wl=!wlDone&&m.text?(wlDone=true,el("wline","Workbook line (marks the student answer)","layout")):"";
   return `<div class="sm" data-g="${g}">${m.asset?assetHTML(m.asset,g):""}<div class="ans">${m.text?`<div class="tx">${esc(m.text)}</div>`:""}<div class="wl" ${wl}></div></div></div>`;
 }
-const brianHTML=g=>`<div class="bl" data-g="${g||""}" ${el("brian","Brian avatar + dots (only while generating)","loading")}><img src="assets/brian.png?v=20261209104658" alt="Brian"><span class="dots"><i></i><i></i><i></i></span></div>`;
+const brianHTML=g=>`<div class="bl" data-g="${g||""}" ${el("brian","Brian avatar + dots (only while generating)","loading")}><img src="assets/brian.png?v=20261209105649" alt="Brian"><span class="dots"><i></i><i></i><i></i></span></div>`;
 function itemHTML(m,dark){
   if(m.t==="t") return tutorHTML(m);
   if(m.t==="s") return studentHTML(m);
@@ -497,4 +497,4 @@ function wireViewer(v){
 const EL_ORDER=["menu","help","close","newchat","speaker","wline","att-image","att-drawing","att-doc","att-multi","att-loading","cite-source","cite-foot","interactive","date","brian"];
 
 /* ticket versions (V1 frozen, V2 current; pilot copied from BR-6891, 04.12.) */
-(function(){ if(window.WB_VERSION) return; const st=document.createElement("script"); st.src="stamp.js?v="+Date.now(); document.head.appendChild(st); const s=document.createElement("script"); s.src="versions.js?v=20261209104658"; document.head.appendChild(s); })();
+(function(){ if(window.WB_VERSION) return; const st=document.createElement("script"); st.src="stamp.js?v="+Date.now(); document.head.appendChild(st); const s=document.createElement("script"); s.src="versions.js?v=20261209105649"; document.head.appendChild(s); })();

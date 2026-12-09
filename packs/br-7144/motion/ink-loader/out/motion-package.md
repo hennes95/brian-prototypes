@@ -165,9 +165,6 @@ body.native #phone > .phone .p-status{display:none}
 [data-ink-surf]{position:absolute;inset:0;pointer-events:none}
 [data-ink-surf] canvas{display:block;width:100%;height:100%}
 
-/* TEST (Hannes 09.12.): chat history black, to check that a push shows up on the next reload. Revert after the test. */
-.cx{background:#000!important}
-
 ````
 ````js motion:engine
 /* motion:engine — BR-7144 · ink-dot loader for attachment previews (Animation Workbench contract animation@1.0.0)
