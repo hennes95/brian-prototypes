@@ -42,7 +42,8 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
   /* spring easing: Motion's spring from 0 to 1, its visual duration stretched over `span` ms */
   function ease(cfg, span){ if(ctx.curve) return ctx.curve(cfg, span);   // spring or easing curve (shell 1.0.6)
     const g = ctx.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
-    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
+    let st = vd*1.25; for(let u = vd*.5; u <= vd*8; u += 5){ if(g.next(u).done){ st = u; break; } }   /* end where the spring has settled: no jump (09.12.) */
+    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*st).value, 0, 1.15); }; }
 
   /* evenly spaced points centred in the paper: the same margin (one gap from edge to dot centre) on all four sides; the spacing per
      axis is stretched by a fraction of a pixel so both margins come out equal (Hannes 01.12). box = the paper inside the surface. */
@@ -135,6 +136,6 @@ root.MotionEngine = { id:'br-7144-ink-loader', create(ctx){
 
   const resetAfter = ()=>false;                     // the loader ends on the sent message (real files visible)
   function elements(){ return {surfaces:['document preview (portrait page, inside the page outline)','photo preview (inside the white frame)'], triggers:{all:'the message is sent'}}; }
-  return { id:'br-7144-ink-loader', grid, setValues, values:()=>V, defaults:()=>JSON.parse(JSON.stringify(DEF)), panel, timeline, modelFor, vectors, mount, resetAfter, elements, cells, SOFT };
+  return { id:'br-7144-ink-loader', grid, setValues, values:()=>V, defaults:()=>JSON.parse(JSON.stringify(DEF)), panel, timeline, modelFor, vectors, mount, resetAfter, elements, cells, SOFT  , curvesStretched:true };
 }};
 })(typeof window!=='undefined' ? window : globalThis);

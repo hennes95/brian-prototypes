@@ -27,3 +27,5 @@ open(os.path.join(out, 'index.html'), 'w').write('''<!DOCTYPE html>
 open(os.path.join(out,'manifest.webmanifest'),'w').write(json.dumps({"name":"BR-7001 · AI Tutor use cases","short_name":"BR-7001","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff",
   "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},indent=1))
 print('variant', bake['variant'], 'values', len(bake['values']))
+import sys, time, pathlib; sys.path.insert(0, os.path.join(REPO, 'tools')); from cachebust import version_refs
+print('versioned', version_refs(pathlib.Path(out), time.strftime('%Y%m%d%H%M%S')), 'file references')
