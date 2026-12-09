@@ -11610,7 +11610,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 }</script>
 <script>
-/* Animation Workbench shell (animation@1.0.8). Feature-agnostic: it holds no animation content. Everything about the
+/* Animation Workbench shell (animation@1.0.9). Feature-agnostic: it holds no animation content. Everything about the
    screen and the motion comes from ./motion-package.md (manifest, screen HTML/CSS, engine) and ./motion-engine.js
    (the same engine block as a file). Per ticket only the package differs: animations (chips), variants, dials and values.
    Engine contract: workbench/animation/MOTION-API.md.
@@ -11779,15 +11779,19 @@ Apply these values as the new defaults in the ${hookName} call.`;
     // "Base" (the reference for change markers and reset) = the package's values, not the engine's raw defaults
     const pv = k=>{ const mv = pkg.manifest.values||{}; return JSON.parse(JSON.stringify(k in mv ? mv[k] : DEF[k])); };
     pn.tweaks.forEach(t=>{ t.def = pv(t.k); }); pn.springs.forEach(sp=>{ sp.def = pv(sp.k); });
-    pn.tweaks.filter(isDur).forEach(t=>{ LAB[t.label] = t.k; cfg[t.label] = [t.def,t.min,t.max,t.step]; });
+    /* 1.0.9 (Hannes 08.12.): one order for every animation: Total duration → Timing → Curves → Size & distance (ui.js adds the headings) */
+    const addT = t=>{ LAB[t.label] = t.k; cfg[t.label] = [t.def,t.min,t.max,t.step]; };
+    pn.tweaks.filter(isDur).forEach(addT);
+    pn.tweaks.filter(t=>!isDur(t) && t.role==='timing').forEach(addT);
     pn.springs.forEach(s=>{ LAB[s.label] = s.k; SPR[s.k] = 1; cfg[s.label] = Object.assign({type:'spring'}, s.def); });
-    pn.tweaks.filter(t=>!isDur(t)).forEach(t=>{ LAB[t.label] = t.k; cfg[t.label] = [t.def,t.min,t.max,t.step]; });
+    pn.tweaks.filter(t=>!isDur(t) && t.role!=='timing').forEach(addT);
     dkFirst = true;
     dkKit = DK.createDialKit(vName(variant)+' · '+aName(kind), cfg, {id:'mwb-'+variant+'-'+kind, persist:false});
     const init = {};
     pn.tweaks.forEach(t=>{ if(V[t.k]!==t.def) init[t.label] = V[t.k]; });
     pn.springs.forEach(s=>{ if(JSON.stringify(V[s.k])!==JSON.stringify(s.def)) init[s.label] = Object.assign({type:V[s.k]&&V[s.k].ease?'easing':'spring'}, V[s.k]); });
     if(Object.keys(init).length){ try{ dkKit.setValues(init); }catch(e){} }
+    linkNat = null; linkTot = null; if(E.naturalTotal){ const tk = totalKey(); if(tk){ linkNat = E.naturalTotal(V); linkTot = V[tk]; } }
     if(window.__mockAfterPanel) setTimeout(window.__mockAfterPanel, 0);
     dkKit.subscribe(vals=>{
       Object.keys(LAB).forEach(l=>{ const k = LAB[l], v = vals[l]; if(v===undefined) return;
@@ -11803,8 +11807,11 @@ Apply these values as the new defaults in the ${hookName} call.`;
       if(t<0||t>1||Math.abs(f(t,x1,x2)-x)>1e-4){ let lo=0, hi=1; t=x; for(let i=0;i<30;i++){ const v=f(t,x1,x2); if(v<x) lo=t; else hi=t; t=(lo+hi)/2; } } return f(t,y1,y2); }; }
   function curve(cfg, span){ cfg = cfg||{};
     if(Array.isArray(cfg.ease) && cfg.ease.length===4){ const e = bezier(...cfg.ease); return t=>t<=0 ? 0 : t>=span ? 1 : e(t/span); }
+    /* 1.0.9: the phase ends where the spring has settled (Hannes 08.12.: no jump in the last pixels). Before, it ended at
+       1.25 × visual duration, where a spring is only ~99 % there, and snapped to 1. */
     const g = MotionLib.spring(Object.assign({keyframes:[0,1]}, cfg)), vd = (cfg.visualDuration||.5)*1000;
-    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*vd*1.25).value, 0, 1.15); }; }
+    let st = vd*1.25; for(let u = vd*.5; u <= vd*8; u += 5){ if(g.next(u).done){ st = u; break; } }
+    return t=>{ if(t<=0) return 0; if(t>=span) return 1; return clamp(g.next(t/span*st).value, 0, 1.15); }; }
 
   /* ================= COPY / PASTE a panel (Hannes 01.12): the panel's copy icon also keeps its values here; ⌘V on any other
      animation or variant of this workbench pastes every value that has a match (same name and unit; curves onto curves).
@@ -11871,7 +11878,8 @@ Apply these values as the new defaults in the ${hookName} call.`;
     if(!playing) return;
     tNow = Math.min(model.dur, tNow+(now-lastNow)); lastNow = now;
     draw(); updateBar();
-    if(tNow>=model.dur){ playing = false; if(resetsAtEnd(model.kind)) hardReset(); updateBar(); } else raf = requestAnimationFrame(loop);
+    if(tNow>=model.dur && loops(model)){ tNow = 0; raf = requestAnimationFrame(loop); }   // 1.0.9: looping animations keep playing until paused
+    else if(tNow>=model.dur){ playing = false; if(resetsAtEnd(model.kind)) hardReset(); updateBar(); } else raf = requestAnimationFrame(loop);
   }
   function play(){
     if(!model) return;
@@ -11880,6 +11888,8 @@ Apply these values as the new defaults in the ${hookName} call.`;
     playing = true; lastNow = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); updateBar();
   }
   function pause(){ playing = false; cancelAnimationFrame(raf); updateBar(); }
+  const loops = m=>!!m && (m.loops===true || m.kind==='loop');
+  function toggle(){ if(!model) return; if(playing) pause(); else play(); }   // 1.0.9: the button and Space pause / resume where they are
   function playKind(kd,extra,real){             // a trigger on the screen: new seed, start playing
     ks[variant][kd] = Object.assign({seed:newSeed()},extra);
     const kc = kind!==kd; kind = kd; model = modelFor(variant,kd); tNow = 0;
@@ -11894,7 +11904,16 @@ Apply these values as the new defaults in the ${hookName} call.`;
     const m = modelFor(variant,kd); if(!m) return;
     const kc = kind!==kd; kind = kd; model = m; tNow = 0; if(kc) renderPanel(); enterTimeline(); draw(); play();
   }
-  function onTweak(){ const m = modelFor(variant,kind); if(!m) return; model = m; tNow = Math.min(tNow,model.dur); if(tlMode) draw(); updateBar(); }
+  /* 1.0.9 (Hannes 08.12.): Total duration follows the timing dials. Shorten a phase and the later ones move up (the engine
+     schedules them back to back) and the total shrinks with it, so no gaps appear. Only for engines with naturalTotal(values). */
+  let linkNat = null, linkTot = null;
+  const totalKey = ()=>{ try{ const tl = E.timeline && E.timeline(variant,kind); return tl && tl.total && tl.total.k; }catch(e){ return null; } };
+  function linkTotal(){ const tk = totalKey(); if(!tk || !E.naturalTotal) return; const nat = E.naturalTotal(V);
+    if(linkNat && Math.abs(nat - linkNat) > .5 && V[tk] === linkTot){ V[tk] = Math.round(V[tk]*nat/linkNat/10)*10; syncPanel([tk]); }
+    linkNat = nat; linkTot = V[tk]; }
+  function syncPanel(keys){ if(!dkKit) return; const up = {}; Object.keys(LAB).forEach(l=>{ if(keys.includes(LAB[l]) && !SPR[LAB[l]]) up[l] = V[LAB[l]]; });
+    if(Object.keys(up).length){ try{ dkKit.setValues(up); }catch(e){} } }
+  function onTweak(){ linkTotal(); const m = modelFor(variant,kind); if(!m) return; model = m; tNow = Math.min(tNow,model.dur); if(tlMode) draw(); updateBar(); }
 
   /* ================= TIMELINE BAR ================= */
   const tlPlay = $('tlPlay'), tlRange = $('tlRange'), tlTime = $('tlTime'), tlRoll = $('tlRoll'), tlExport = $('tlExport'), tlTicks = $('tlTicks');
@@ -12078,13 +12097,13 @@ Apply these values as the new defaults in the ${hookName} call.`;
   document.addEventListener('keydown', e=>{
     if(e.code!=='Space' || e.metaKey || e.ctrlKey || e.altKey || PROTO) return;
     const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !/^(range|button|checkbox)$/.test(t.type||''));
-    if(typing) return; e.preventDefault(); if(pkg) gotoKind(kind);
+    if(typing) return; e.preventDefault(); if(pkg) toggle();
   });
-  window.__mwb = { model:()=>model, V:()=>V, dk:()=>dkKit, LAB:()=>LAB, pkg:()=>pkg, play, pause, gotoKind, setVariant,
+  window.__mwb = { model:()=>model, V:()=>V, dk:()=>dkKit, LAB:()=>LAB, pkg:()=>pkg, play, pause, toggle, gotoKind, setVariant, syncPanel:k=>syncPanel(k),
     seek:t=>{ if(!model) return; if(!tlMode) enterTimeline(); pause(); tNow = t; draw(); updateBar(); },
     retime:()=>{ save(); onTweak(); clearTimeout(dkTimer); dkTimer = setTimeout(()=>{ if(model){ tNow = 0; play(); } },90); },
     copyMacro, pasteMacro, packageMarkdown, exportJSON:m=>exportJSON(m), engine:()=>E, values:()=>V, setRun:(vr,kd,run)=>{ ks[vr][kd] = run; },
-    show:(vr,kd,run,t)=>{ if(variant!==vr){ variant = vr; buildTabs(); } ks[vr][kd] = run; const kc = kind!==kd; kind = kd; model = modelFor(vr,kd); if(kc) renderPanel(); pause(); enterTimeline(); tNow = t; draw(); updateBar(); return model.dur; }, modelFor:(vr,kd,K)=>E.modelFor(vr,kd,K), state:()=>({variant,kind,tNow,opened,tlMode})};
+    show:(vr,kd,run,t)=>{ if(variant!==vr){ variant = vr; buildTabs(); } ks[vr][kd] = run; const kc = kind!==kd; kind = kd; model = modelFor(vr,kd); if(kc) renderPanel(); pause(); enterTimeline(); tNow = t; draw(); updateBar(); return model.dur; }, modelFor:(vr,kd,K)=>E.modelFor(vr,kd,K), state:()=>({variant,kind,tNow,opened,tlMode,playing})};
   updateBar(); fit(); boot();
 })();
 
@@ -12420,6 +12439,9 @@ body.native #wrap,body.native .wrap{transform:none!important}
 .dialkit-slider-wrapper .dialkit-slider-value::after{content:var(--mk-unit,"");margin-left:.3em;opacity:.6}
 .dialkit-slider-wrapper.mk-changed .dialkit-slider-value,.dialkit-slider-wrapper.mk-changed .dialkit-slider-label,.dialkit-folder-header.mk-changed .dialkit-folder-title-row{color:var(--d-text)!important}
 
+/* 1.0.9 panel section headings */
+.dialkit-root .mk-sec{font:600 11px/1 var(--ui,system-ui);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:14px 2px 6px}
+
 </style>
 <script>
 /* Animation Workbench UI layer (animation@1.0.7). Generic: everything about dials and clips comes from the engine
@@ -12432,13 +12454,13 @@ body.native #wrap,body.native .wrap{transform:none!important}
   const create = MotionEngine.create;
   MotionEngine.create = function(ctx){ const E = create(ctx), panel = E.panel;
     E.panelAll = panel;
-    E.panel = (vr,kd)=>{ const p = panel(vr,kd); return {tweaks:p.tweaks.filter(t=>t.role==='feel' || t.role==='duration'), springs:p.springs}; };   // duration + curve + feel
+    E.panel = (vr,kd)=>{ const p = panel(vr,kd); return {tweaks:p.tweaks.filter(t=>t.role==='feel' || t.role==='duration' || t.role==='timing'), springs:p.springs}; };   // duration + curve + feel + timing (1.0.9: timing sliders in the panel too)
     window.__E = E; return E; };
   const E = ()=>window.__E, st = ()=>__mwb.state(), V = ()=>__mwb.V(), DS = ()=>DialKit.DialStore;
   const pkgValue = k=>{ const man = __mwb.pkg().manifest; return k in man.values ? man.values[k] : E().defaults()[k]; };
   const pressMs = ()=>((__mwb.pkg().manifest.interactionDefaults||{}).pressMs);
   const tweakOf = (vr,kd,k)=>E().panelAll(vr,kd).tweaks.find(t=>t.k===k);
-  const offPanel = (vr,kd)=>E().panelAll(vr,kd).tweaks.filter(t=>t.role==='timing' || t.role==='interaction').map(t=>t.k);
+  const offPanel = (vr,kd)=>E().panelAll(vr,kd).tweaks.filter(t=>t.role==='interaction').map(t=>t.k);   // 1.0.9: timing lives in the panel (and its versions) now
 
   /* ---------- versions hold ALL values: DialKit keeps the panel values, we keep the rest per version ---------- */
   const extra = {}, lastActive = {};          // extra[panelId][presetId] = {key: value}
@@ -12588,7 +12610,7 @@ body.native #wrap,body.native .wrap{transform:none!important}
       el.innerHTML = '<span>'+(c.note||'')+'</span>';
       ['start','end'].forEach(side=>{ const e = c[side]; if(!e) return; const h = document.createElement('b'); h.className = 'h '+(side==='start'?'l':'r'); el.appendChild(h);
         drag(h, side==='start'?c.a:c.b, t=>{ const tw = tweakOf(vr,kd,e.k); V()[e.k] = snapTo(tw, e.raw ? t : (U(t)-e.base)/e.per); }); });
-      dot(el, ch, ()=>{ keys.forEach(k=>{ V()[k] = refOff(vr,kd,k); }); __mwb.retime(); setTimeout(renderTracks,120); });
+      dot(el, ch, ()=>{ keys.forEach(k=>{ V()[k] = refOff(vr,kd,k); }); syncTiming(); __mwb.retime(); setTimeout(renderTracks,120); });
       row.appendChild(el);
     });
     const sc = tracks.querySelector('.mk-scale'), scrub = e=>{ const r = sc.getBoundingClientRect(); __mwb.seek(Math.max(0,Math.min(m.dur,(e.clientX-r.left)/pxPerMs))); };
@@ -12597,6 +12619,7 @@ body.native #wrap,body.native .wrap{transform:none!important}
     const hgt = tl.offsetHeight; if(hgt!==renderTracks._h){ renderTracks._h = hgt; setTimeout(()=>window.dispatchEvent(new Event('resize')),0); }
     decorate();
   }
+  const syncTiming = ()=>{ const s = st(); __mwb.syncPanel(E().panelAll(s.variant,s.kind).tweaks.filter(t=>t.role==='timing').map(t=>t.k)); };   // timeline edges and panel sliders stay in step
   function drag(handle, t0, apply){
     handle.addEventListener('pointerdown', e=>{ if(e.target.classList.contains('mk-dot')) return; e.preventDefault(); e.stopPropagation();
       const x0 = e.clientX; handle.setPointerCapture(e.pointerId); __mwb.pause();
@@ -12604,7 +12627,7 @@ body.native #wrap,body.native .wrap{transform:none!important}
       const mv = ev=>{ const dx = ev.clientX-x0; apply(Math.max(0, t0 + dx/pxPerMs));
         if(clip){ if(left){ clip.style.left = (L0+dx)+'px'; clip.style.width = Math.max(4,W0-dx)+'px'; } else clip.style.width = Math.max(4,W0+dx)+'px'; } else handle.style.left = (L0+dx)+'px';
         cancelAnimationFrame(drag.r); drag.r = requestAnimationFrame(()=>__mwb.seek(st().tNow)); };
-      const up = ()=>{ handle.removeEventListener('pointermove',mv); handle.removeEventListener('pointerup',up); __mwb.retime(); setTimeout(renderTracks,120); };
+      const up = ()=>{ handle.removeEventListener('pointermove',mv); handle.removeEventListener('pointerup',up); syncTiming(); __mwb.retime(); setTimeout(renderTracks,120); };
       handle.addEventListener('pointermove',mv); handle.addEventListener('pointerup',up); });
   }
   window.__mockTick = ()=>{ const h = tracks.querySelector('.mk-head'); if(h && __mwb.model()) h.style.left = (168 + st().tNow*pxPerMs)+'px'; };
@@ -12708,19 +12731,22 @@ body.native #wrap,body.native .wrap{transform:none!important}
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !modal.hidden){ e.preventDefault(); closeQr(); } });
 })();
 
-/* ---------- scrubber in the DialKit style + play always restarts (no pause: scrubbing is the pause) ---------- */
+/* ---------- scrubber in the DialKit style + play / pause toggle (1.0.9) ---------- */
 (function(){
   const $ = id=>document.getElementById(id), tl = $('tl'), r1 = tl.querySelector('.r1');
   const old = $('tlPlay'), play = old.cloneNode(false); play.id = 'mkPlay'; play.disabled = false;
-  play.title = 'Play from the start (Space)'; play.setAttribute('aria-label','Play from the start');
-  play.innerHTML = '<svg width="10" height="12" viewBox="0 0 10 12" fill="#000" aria-hidden="true"><path d="M1 1l8 5-8 5z"/></svg>';
-  old.replaceWith(play); play.addEventListener('click', ()=>__mwb.gotoKind(__mwb.state().kind));
+  /* 1.0.9: play / pause toggle (Hannes 08.12.): looping animations autoplay, the button pauses and resumes where it is */
+  const IP = '<svg width="10" height="12" viewBox="0 0 10 12" fill="#000" aria-hidden="true"><path d="M1 1l8 5-8 5z"/></svg>';
+  const IS = '<svg width="10" height="12" viewBox="0 0 10 12" fill="#000" aria-hidden="true"><rect x="1" y="1" width="3" height="10"/><rect x="6" y="1" width="3" height="10"/></svg>';
+  let shown = null; const icon = ()=>{ const on = !!__mwb.state().playing; if(on===shown) return; shown = on;
+    play.innerHTML = on ? IS : IP; play.title = (on ? 'Pause' : 'Play')+' (Space)'; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+  play.innerHTML = IP; old.replaceWith(play); play.addEventListener('click', ()=>{ __mwb.toggle(); icon(); });
   $('tlTime').style.display = 'none';
   const sc = document.createElement('div'); sc.className = 'mk-scrub'; sc.tabIndex = 0; sc.setAttribute('role','slider'); sc.setAttribute('aria-label','Timeline');
   sc.innerHTML = '<div class="f"></div><div class="t"></div><div class="h"></div><span class="l">Timeline</span><span class="v"></span>';
   const ctr = r1.querySelector('.mk-ctr'), spacer = ctr.nextElementSibling; ctr.after(sc);
   if(spacer && spacer.tagName==='SPAN' && !spacer.className) spacer.remove();
-  function upd(){ const m = __mwb.model(); if(!m) return; const t = __mwb.state().tNow, p = Math.max(0, Math.min(1, t/m.dur));
+  function upd(){ icon(); const m = __mwb.model(); if(!m) return; const t = __mwb.state().tNow, p = Math.max(0, Math.min(1, t/m.dur));
     sc.querySelector('.f').style.width = (p*100)+'%'; sc.querySelector('.h').style.left = (p*100)+'%';
     sc.querySelector('.v').textContent = (t/1000).toFixed(2)+' / '+(m.dur/1000).toFixed(2)+' s';
     const key = m.dur+'|'+m.motionEnd; if(sc._k!==key){ sc._k = key; sc.querySelector('.t').innerHTML = [0,1,2,3].map(k=>'<i style="left:'+(m.motionEnd*k/3/m.dur*100)+'%" title="Export frame '+(k+1)+'"></i>').join(''); }
@@ -12733,6 +12759,25 @@ body.native #wrap,body.native .wrap{transform:none!important}
   sc.addEventListener('keydown', e=>{ const m = __mwb.model(); if(!m) return; const d = e.key==='ArrowRight' ? 1 : e.key==='ArrowLeft' ? -1 : 0; if(!d) return;
     e.preventDefault(); __mwb.seek(Math.max(0, Math.min(m.dur, __mwb.state().tNow + d*(e.shiftKey ? 100 : 1000/60)))); });
   setInterval(()=>{ if(!sc._k) upd(); }, 300);
+})();
+
+/* ---------- 1.0.9 panel sections (Hannes 08.12.): headings Timing / Curves / Size & distance; a curve's own Duration is hidden
+   (each curve is stretched to its phase, so the phase length lives in Timing and the curve keeps Bounce / Easing) ---------- */
+(function(){
+  const norm = s=>String(s||'').trim();
+  function sections(){ const m = window.__mwb, E = m && m.engine && m.engine(); if(!E || !E.panelAll) return; const s = m.state(), pn = E.panelAll(s.variant, s.kind);
+    const root = document.querySelector('.dialkit-root'); if(!root) return;
+    const rows = [...root.querySelectorAll('.dialkit-slider-wrapper')], byLabel = l=>rows.find(w=>norm((w.querySelector('.dialkit-slider-label')||{}).textContent)===l && !w.closest('.dialkit-folder:not(.dialkit-folder-root)'));
+    const folders = [...root.querySelectorAll('.dialkit-folder:not(.dialkit-folder-root)')];
+    const first = {Timing: (pn.tweaks.find(t=>t.role==='timing')||{}).label, 'Size & distance': (pn.tweaks.find(t=>t.role==='feel')||{}).label};
+    const at = {Timing: first.Timing && byLabel(first.Timing), Curves: folders[0], 'Size & distance': first['Size & distance'] && byLabel(first['Size & distance'])};
+    Object.keys(at).forEach(name=>{ const el = at[name]; if(!el) return; const prev = el.previousElementSibling;
+      if(prev && prev.classList.contains('mk-sec') && prev.textContent===name) return;
+      root.querySelectorAll('.mk-sec').forEach(h=>{ if(h.textContent===name) h.remove(); });
+      const h = document.createElement('div'); h.className = 'mk-sec'; h.textContent = name; el.parentNode.insertBefore(h, el); });
+    folders.forEach(f=>f.querySelectorAll('.dialkit-slider-wrapper').forEach(w=>{ const l = norm((w.querySelector('.dialkit-slider-label')||{}).textContent);
+      const hide = l==='Duration'; if(w.style.display !== (hide ? 'none' : '')) w.style.display = hide ? 'none' : ''; })); }
+  let q = 0; new MutationObserver(()=>{ if(!q) q = setTimeout(()=>{ q = 0; try{ sections(); }catch(e){} }, 50); }).observe(document.body, {childList:true, subtree:true});
 })();
 
 </script>
