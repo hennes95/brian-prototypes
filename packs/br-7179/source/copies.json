@@ -5,31 +5,43 @@
     "fr",
     "es"
   ],
-  "note": "Quick fix (08.12.): texts live here until the ticket's Copies page exists; then this file is filled from it. DE is Claude's draft. FR/ES fall back to EN.",
+  "note": "Filled from the ticket's Copies page (Copies BR-7179, 09.12.).",
   "texts": {
     "courseContent.emptyState.title": {
       "en": "Create your first activity",
-      "de": "Erstelle deine erste Aktivität"
+      "de": "Erstelle deine erste Aktivität",
+      "fr": "Crée ta première activité",
+      "es": "Crea tu primera actividad"
     },
     "courseContent.emptyState.body": {
       "en": "Courses are made of activities your students work through step by step. Try the first one in your next lesson.",
-      "de": "Kurse bestehen aus Aktivitäten, die deine Lernenden Schritt für Schritt bearbeiten."
+      "de": "Kurse bestehen aus Aktivitäten, die deine Lernenden Schritt für Schritt bearbeiten.",
+      "fr": "Les cours se composent d'activités que tes apprenant(e)s réalisent étape par étape. Essaie la première lors de ta prochaine leçon.",
+      "es": "Los cursos se componen de actividades que tus estudiantes realizan paso a paso. Prueba la primera en tu próxima lección."
     },
     "courseContent.emptyState.cta": {
       "en": "Create first activity",
-      "de": "Aktivität erstellen"
+      "de": "Aktivität erstellen",
+      "fr": "Créer la première activité",
+      "es": "Crear la primera actividad"
     },
     "courseContent.emptyState.preview.newInfoPage": {
       "en": "New info page",
-      "de": "Neue Infoseite"
+      "de": "Neue Infoseite",
+      "fr": "Nouvelle page d'info",
+      "es": "Nueva página de información"
     },
     "courseContent.emptyState.preview.newQuiz": {
       "en": "New quiz",
-      "de": "Neues Quiz"
+      "de": "Neues Quiz",
+      "fr": "Nouveau quiz",
+      "es": "Nuevo quiz"
     },
     "courseContent.emptyState.preview.newAiDialogue": {
-      "en": "New AI dialogue",
-      "de": "Neuer KI-Dialog"
+      "en": "New AI Dialogue",
+      "de": "Neuer KI-Dialog",
+      "fr": "Nouveau dialogue IA",
+      "es": "Nuevo diálogo con IA"
     },
     "sample.course": {
       "en": "Maths Grade 7",
@@ -37,23 +49,33 @@
     },
     "sample.unit1": {
       "en": "Linear functions",
-      "de": "Lineare Funktionen"
+      "de": "Lineare Funktionen",
+      "fr": "Fonctions linéaires",
+      "es": "Funciones lineales"
     },
     "sample.unit2": {
       "en": "Applying linear functions",
-      "de": "Lineare Funktionen anwenden"
+      "de": "Lineare Funktionen anwenden",
+      "fr": "Appliquer les fonctions linéaires",
+      "es": "Aplicar funciones lineales"
     },
     "sample.card1": {
       "en": "What is a linear function?",
-      "de": "Was ist eine lineare Funktion?"
+      "de": "Was ist eine lineare Funktion?",
+      "fr": "Qu'est-ce qu'une fonction linéaire ?",
+      "es": "¿Qué es una función lineal?"
     },
     "sample.card2": {
       "en": "Check your basics",
-      "de": "Teste deine Grundlagen"
+      "de": "Teste deine Grundlagen",
+      "fr": "Teste tes bases",
+      "es": "Pon a prueba tus bases"
     },
     "sample.card3": {
       "en": "Explain the slope to Brian",
-      "de": "Erkläre Brian die Steigung"
+      "de": "Erkläre Brian die Steigung",
+      "fr": "Explique la pente à Brian",
+      "es": "Explícale la pendiente a Brian"
     }
   }
 }
