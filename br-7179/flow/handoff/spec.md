@@ -1,6 +1,6 @@
 # BR-7179 · Course empty state — spec
 
-> Generated from the Feature Workbench at commit `e41cc61`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
+> Generated from the Feature Workbench at commit `eb6b8cb`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
 
 ## Brief
 
@@ -29,17 +29,6 @@ Research:
 - Content tab of a course without activities (teacher web app)
 - EN and DE copy
 
-#### Assumptions (meeting with Ralph 08.12.)
-
-- No materials at hand
-- Not lesson planning
-- "Next lesson" framing confirmed
-
-#### Validation
-
-- Ralph reviews copy + animation async, then handover
-- Ralph iterates once, then user tests (maybe two variants)
-
 #### Out of scope
 
 - Activity creation itself (existing flow)
@@ -51,15 +40,15 @@ Research:
 
 ### Global rules
 
-- **R1** Empty states: one clear next step (Hannes 08.12.)
+- **R1** Empty states: one clear next step
   - At most one call to action
   - A visual, ideally an animation
   - Short explanation, clear CTA
 - **R2** "Preview Course in App" hidden while the course has no activities and no course material
 
-### Content tab · empty course ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10718-1140))
+### Content tab · empty course ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10718-1146))
 
-#### Empty state (build-up loop) (`es-build`)
+#### Empty state (`es-build`)
 
 - Tabs stay
 - Animation on the right, loops
@@ -75,8 +64,8 @@ Research:
 ## Edge cases & touchpoints
 
 - Course that had activities and all were deleted: shows the empty state again (R1)
-- Smaller screens (Hannes 08.12.)
-  - Tablet landscape: text and preview side by side, preview smaller
+- Smaller screens
+  - Tablet landscape: text and preview side by side, preview smaller (Designs are in Figma)
   - Teaching Assistant open: side by side, shorter text lines
   - Tablet portrait: text and preview in one column, preview below
   - Phone: out of scope (teacher web app isn't supported on phones)
@@ -94,6 +83,7 @@ Research:
 ## Implementation
 
 - Design: [Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10718-1140)
+- Copies: [Copies BR-7179](https://app.notion.com/p/431fca9f403c81b3810cd5a71a5f5cdd)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/EbMvv8fRSxzdR7oukWjPLh)
 - Animation Workbench: [Animation Workbench](https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi)
 - Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7179/flow/)
