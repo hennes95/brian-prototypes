@@ -62,4 +62,6 @@ html = html.replace("</body>", f'<script src="../../_shared/a2hs.js?v={v}" defer
 <script>location.replace("app.html?v="+Date.now()+(location.hash||"#prototype"));</script>
 </head><body></body></html>
 """)
+sys.path.insert(0, str(Path(__file__).parent)); from cachebust import version_refs
+print(f"versioned {version_refs(out, v)} file references")
 print(f"{ticket}: phone build {v} -> {out.relative_to(root)}")

@@ -87,7 +87,7 @@
 .b79 .cta{padding-top:4px!important}.b79 .cta svg{margin-top:-4px}   /* Nunito Sans caps sit ~1.5 px high in a 32 px button: optical centring (Hannes 08.12., measured) */
 #pwrap .phone.dev-desktop{background:#fff;overflow:hidden;position:relative;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.18)}
 .b79 .b79bu{position:relative;z-index:5;transform-origin:50% 50%}
-/* the animation workbench's Default runs here (motion/buildup.js): CSS animation off, the engine draws every frame */
+/* the animation workbench's Default runs here (motion/buildup.js?v=20261209101851): CSS animation off, the engine draws every frame */
 .b79.b79rt .b79bu,.b79.b79rt .b79h2in,.b79.b79rt .b79l,.b79.b79rt .b79l::after,.b79.b79rt .b79ph,.b79.b79rt .b79cr{animation:none!important}
 .b79.b79rt .b79l.cur::after{opacity:1!important}.b79.b79rt .b79cr.on{opacity:1!important}
 .b79 .b79ph{position:absolute;left:2px;top:0;white-space:nowrap;color:#9a9a9a;font-weight:500;opacity:0}

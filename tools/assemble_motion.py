@@ -48,4 +48,6 @@ if cfg.get('phoneDir'):
       '<style>html,body{margin:0;background:#fff}</style>'
       '<!-- Never changes, so a cached copy is harmless: it always opens the newest build (fresh query past the Pages cache) and keeps the hash (#prototype&s=values). -->'
       '<script>location.replace("app.html?v="+Date.now()+location.hash);</script></head><body></body></html>')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from cachebust import version_refs
+    import time as _t; print('versioned', version_refs(_pl.Path(pd), _t.strftime('%Y%m%d%H%M%S')), 'file references')
     print(cfg['phoneDir'], '(phone)')
