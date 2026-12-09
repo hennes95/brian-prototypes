@@ -98,6 +98,13 @@ const stageEl = document.getElementById("stage");
 function phoneHTML(st, live, interactive){
   return `<div class="phone fx dev-desktop" style="width:${DEV.w}px;height:${DEV.h}px">${screen(st.kind)}</div>`;
 }
+/* Text packing (from BR-7144's chat history, Hannes 09.12.): a multi-line text takes the smallest width that keeps its
+   line count, so lines come out balanced and no last line is left with a lone word. Title and body of the empty state. */
+function textLines(d){ const lh = parseFloat(getComputedStyle(d).lineHeight) || 21; return Math.round(d.clientHeight / lh); }
+function shrinkWrap(d){ d.style.width = ""; const lines = textLines(d); if (lines < 2) return;
+  let lo = 0, hi = d.offsetWidth; while (hi - lo > 1){ const mid = (lo + hi) / 2; d.style.width = mid + "px"; if (textLines(d) > lines) lo = mid; else hi = mid; }
+  d.style.width = Math.ceil(hi) + "px"; }
+function packText(ph){ if (!ph) return; ph.querySelectorAll(".b79 h2, .b79 h2 ~ p").forEach(shrinkWrap); }
 function renderStage(){
   const W = document.getElementById("pwrap"); const st = curState(); if (!st){ W.innerHTML = ""; return; }
   if (!ui.live) ui.live = { _m:1 };
@@ -105,6 +112,7 @@ function renderStage(){
   const ph = W.querySelector(".phone"), rt = st.kind === "es-build" && MOTION.has("buildup", "loop");
   if (rt) ph.querySelector(".b79").classList.add("b79rt");
   MOTION.attach(rt ? ph : null, st.id);
+  packText(ph); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => packText(ph));
   langUI(); fit(); placeBadges(); renderMinimap(); setTimeout(() => { try{ placeAgtDots(); updTpBadges(); }catch(e){} }, 30);
 }
 function fit(){
