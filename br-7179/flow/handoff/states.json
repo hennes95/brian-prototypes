@@ -1,0 +1,20 @@
+{
+  "ticket": "BR-7179",
+  "source": "packs/br-7179 @ e41cc61",
+  "states": [
+    {
+      "id": "es-build",
+      "mode": "Content tab \u00b7 empty course",
+      "name": "Empty state (build-up loop)",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10718-1140"
+    },
+    {
+      "id": "ac-create",
+      "mode": "Create first activity",
+      "name": "Activity creation (existing)",
+      "figma": null
+    }
+  ],
+  "transitions": [],
+  "notes": {}
+}

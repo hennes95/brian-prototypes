@@ -43,7 +43,11 @@
     ds.presets.set(id, sv.presets.map(p=>({id:p.id, name:p.name, values:JSON.parse(JSON.stringify(p.values))})));
     ds.activePreset.set(id, sv.active||null); extra[id] = sv.extra||{}; lastActive[id] = sv.active||null; ds.commit(id); }
   function onStore(){ const s = st(), id = pid(s.variant,s.kind), act = DS().getActivePresetId(id) || null;
-    if(!saving && lastActive[id]!==undefined && lastActive[id]!==act){ offPanel(s.variant,s.kind).forEach(k=>{ V()[k] = refOff(s.variant,s.kind,k); }); __mwb.retime(); }
+    if(!saving && lastActive[id]!==undefined && lastActive[id]!==act){ offPanel(s.variant,s.kind).forEach(k=>{ V()[k] = refOff(s.variant,s.kind,k); });
+      /* versions saved before 1.0.9 keep their timing in extra (it wasn't in the panel then): apply it when the version's panel values lack it */
+      const snap = act && extra[id] && extra[id][act]; if(snap){ const pv = ((DS().getPresets(id)||[]).find(p=>p.id===act)||{}).values||{}, lab = __mwb.LAB(), has = new Set(Object.keys(pv).map(l=>lab[l])), off = offPanel(s.variant,s.kind);
+        const legacy = Object.keys(snap).filter(k=>!has.has(k) && !off.includes(k) && k in V()); legacy.forEach(k=>{ V()[k] = JSON.parse(JSON.stringify(snap[k])); }); if(legacy.length) __mwb.syncPanel(legacy); }
+      __mwb.retime(); }
     lastActive[id] = act;
     // versions made from DialKit's own "New version" menu also get the timeline values
     DS().getPresets(id).forEach(p=>{ extra[id] = extra[id] || {}; if(!extra[id][p.id]) extra[id][p.id] = Object.fromEntries(offPanel(s.variant,s.kind).map(k=>[k, JSON.parse(JSON.stringify(V()[k]))])); });
@@ -330,6 +334,6 @@
       root.querySelectorAll('.mk-sec').forEach(h=>{ if(h.textContent===name) h.remove(); });
       const h = document.createElement('div'); h.className = 'mk-sec'; h.textContent = name; el.parentNode.insertBefore(h, el); });
     folders.forEach(f=>f.querySelectorAll('.dialkit-slider-wrapper').forEach(w=>{ const l = norm((w.querySelector('.dialkit-slider-label')||{}).textContent);
-      const hide = l==='Duration'; if(w.style.display !== (hide ? 'none' : '')) w.style.display = hide ? 'none' : ''; })); }
+      const hide = l==='Duration' && !!(E.curvesStretched);   /* only engines that stretch each curve over its phase (their curve Duration does nothing); physical springs keep it */ if(w.style.display !== (hide ? 'none' : '')) w.style.display = hide ? 'none' : ''; })); }
   let q = 0; new MutationObserver(()=>{ if(!q) q = setTimeout(()=>{ q = 0; try{ sections(); }catch(e){} }, 50); }).observe(document.body, {childList:true, subtree:true});
 })();

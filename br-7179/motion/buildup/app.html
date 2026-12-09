@@ -11500,7 +11500,7 @@ Apply these values as the new defaults in the ${hookName} call.`;
 })();
 //# sourceMappingURL=browser.global.js.map</script>
 
-<script src="./motion-engine.js?v=20261209101840"></script>
+<script src="./motion-engine.js?v=20261209103355"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>window.MWB_URL = "https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi"; window.MWB_PHONE_URL = "https://hennes95.github.io/brian-prototypes/br-7179/motion/buildup/";</script>
 <script>window.WB_SWITCH = {"current": "motion", "ticket": "BR-7179", "items": [{"id": "feature", "name": "Feature", "sub": "States & spec", "url": "https://claude.ai/artifact/EbMvv8fRSxzdR7oukWjPLh"}, {"id": "motion", "name": "Animation", "sub": "Motion", "url": "https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi"}]};</script>
@@ -11712,13 +11712,13 @@ Apply these values as the new defaults in the ${hookName} call.`;
       const doc = db.doc('tweaks/current'), snap = await doc.get(); return {doc, data: snap.exists ? snap.data() : null}; }catch(e){ return null; } }
   async function boot(){
     let md = null;
-    try{ const r = await fetch('./motion-package.md?v=20261209101840',{cache:'no-store'}); if(r.ok) md = await r.text(); }catch(e){}
-    if(!md){ fail('No motion package found next to this page (motion-package.md?v=20261209101840).'); return; }
+    try{ const r = await fetch('./motion-package.md?v=20261209103355',{cache:'no-store'}); if(r.ok) md = await r.text(); }catch(e){}
+    if(!md){ fail('No motion package found next to this page (motion-package.md?v=20261209103355).'); return; }
     let p; try{ p = parsePackage(md); }catch(e){ fail(e.message); return; }
-    try{ const r = await fetch('./motion-engine.js?v=20261209101840',{cache:'no-store'}); engineText = r.ok ? await r.text() : ''; }catch(e){ engineText = ''; }
+    try{ const r = await fetch('./motion-engine.js?v=20261209103355',{cache:'no-store'}); engineText = r.ok ? await r.text() : ''; }catch(e){ engineText = ''; }
     if(!window.MotionEngine || engineText.trim()!==p.blocks.engine.trim()){
       try{ await loadEngineText(p.blocks.engine); engineText = p.blocks.engine; }
-      catch(e){ if(!window.MotionEngine){ fail(e.message); return; } note('motion-engine.js?v=20261209101840 differs from the package engine; using motion-engine.js.'); }
+      catch(e){ if(!window.MotionEngine){ fail(e.message); return; } note('motion-engine.js?v=20261209103355 differs from the package engine; using motion-engine.js.'); }
     }
     if(HASHV){ p.remote = {values:Object.assign({}, (STANDALONE&&STANDALONE.values)||{}, HASHV.c||{}), variant:HASHV.v, kind:HASHV.k}; }
     else if(STANDALONE){ p.remote = STANDALONE; }
@@ -12489,7 +12489,11 @@ body.native #wrap,body.native .wrap{transform:none!important}
     ds.presets.set(id, sv.presets.map(p=>({id:p.id, name:p.name, values:JSON.parse(JSON.stringify(p.values))})));
     ds.activePreset.set(id, sv.active||null); extra[id] = sv.extra||{}; lastActive[id] = sv.active||null; ds.commit(id); }
   function onStore(){ const s = st(), id = pid(s.variant,s.kind), act = DS().getActivePresetId(id) || null;
-    if(!saving && lastActive[id]!==undefined && lastActive[id]!==act){ offPanel(s.variant,s.kind).forEach(k=>{ V()[k] = refOff(s.variant,s.kind,k); }); __mwb.retime(); }
+    if(!saving && lastActive[id]!==undefined && lastActive[id]!==act){ offPanel(s.variant,s.kind).forEach(k=>{ V()[k] = refOff(s.variant,s.kind,k); });
+      /* versions saved before 1.0.9 keep their timing in extra (it wasn't in the panel then): apply it when the version's panel values lack it */
+      const snap = act && extra[id] && extra[id][act]; if(snap){ const pv = ((DS().getPresets(id)||[]).find(p=>p.id===act)||{}).values||{}, lab = __mwb.LAB(), has = new Set(Object.keys(pv).map(l=>lab[l])), off = offPanel(s.variant,s.kind);
+        const legacy = Object.keys(snap).filter(k=>!has.has(k) && !off.includes(k) && k in V()); legacy.forEach(k=>{ V()[k] = JSON.parse(JSON.stringify(snap[k])); }); if(legacy.length) __mwb.syncPanel(legacy); }
+      __mwb.retime(); }
     lastActive[id] = act;
     // versions made from DialKit's own "New version" menu also get the timeline values
     DS().getPresets(id).forEach(p=>{ extra[id] = extra[id] || {}; if(!extra[id][p.id]) extra[id][p.id] = Object.fromEntries(offPanel(s.variant,s.kind).map(k=>[k, JSON.parse(JSON.stringify(V()[k]))])); });
@@ -12776,7 +12780,7 @@ body.native #wrap,body.native .wrap{transform:none!important}
       root.querySelectorAll('.mk-sec').forEach(h=>{ if(h.textContent===name) h.remove(); });
       const h = document.createElement('div'); h.className = 'mk-sec'; h.textContent = name; el.parentNode.insertBefore(h, el); });
     folders.forEach(f=>f.querySelectorAll('.dialkit-slider-wrapper').forEach(w=>{ const l = norm((w.querySelector('.dialkit-slider-label')||{}).textContent);
-      const hide = l==='Duration'; if(w.style.display !== (hide ? 'none' : '')) w.style.display = hide ? 'none' : ''; })); }
+      const hide = l==='Duration' && !!(E.curvesStretched);   /* only engines that stretch each curve over its phase (their curve Duration does nothing); physical springs keep it */ if(w.style.display !== (hide ? 'none' : '')) w.style.display = hide ? 'none' : ''; })); }
   let q = 0; new MutationObserver(()=>{ if(!q) q = setTimeout(()=>{ q = 0; try{ sections(); }catch(e){} }, 50); }).observe(document.body, {childList:true, subtree:true});
 })();
 

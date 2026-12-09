@@ -1,3 +1,4 @@
+/* 1.1.17: chrome rules target the workbench's own elements (.wbhead, #left), never bare header / aside, which leaked into screens (BR-7179) */
 /* Layout: collapsible IA sidebar · phone stage with numbered elements · spec doc filling half the screen */
 :root{
   --bg:#f3f3f1; --panel:#ffffff; --ink:#1d1d1b; --muted:#76766f; --muted2:#a9a8a1; --line:#e2e1dc;
@@ -16,7 +17,7 @@ button,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .app{display:grid;grid-template-rows:48px 1fr;height:100%}
-header{display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.wbhead{display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
 .tid{font:500 12px var(--mono);color:var(--muted)}
 .ttl{font-weight:600;font-size:14px;margin-right:8px}
 .ib{border:1px solid transparent;background:none;border-radius:7px;padding:4px 8px;color:var(--muted)}
@@ -58,7 +59,7 @@ body.proto .varpill,body.native .varpill{display:none!important}
 .stage.commenting .phone{cursor:crosshair}
 body.proto .cbtn{position:fixed;right:16px;bottom:24px;padding:12px 14px;font-size:14px}
 /* prototype-only view (#prototype): just the app, for phones */
-body.proto header,body.proto aside,body.proto .doc,body.proto .minimap,body.proto .badge,body.proto .lines,body.proto .badge-tip{display:none!important}
+body.proto .wbhead,body.proto #left,body.proto .doc,body.proto .minimap,body.proto .badge,body.proto .lines,body.proto .badge-tip{display:none!important}
 body.proto .main{grid-template-columns:1fr!important}
 body.proto .app{grid-template-rows:1fr}
 body.proto .stage{background:#111}
@@ -80,8 +81,8 @@ body.native .minimap,body.native .cbtn{display:none!important}
 .resizer{position:absolute;left:-4px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:20}
 .resizer:hover,.main.dragging .resizer{background:linear-gradient(to right,transparent 3px,var(--accent) 3px,var(--accent) 5px,transparent 5px)}
 @media (prefers-reduced-motion:reduce){.main{transition:none}}
-aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;min-height:0;min-width:0}
-.main.nosb aside{overflow:hidden;border:0}
+#left{background:var(--panel);border-right:1px solid var(--line);overflow:auto;min-height:0;min-width:0}
+.main.nosb #left{overflow:hidden;border:0}
 .sec{padding:12px 12px 4px;font:600 11px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .navi{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;text-align:left;padding:6px 12px}
 .navi:hover,.state:hover{background:var(--bg)}

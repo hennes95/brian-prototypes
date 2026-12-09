@@ -1,0 +1,10 @@
+# BR-7179 · decisions (removed or rejected; don't add back)
+
+- Second CTA "Set it up with Brian" removed: empty states get one call to action (R1, Hannes 08.12.)
+- "Preview Course in App" not shown on an empty course (R2, meeting with Ralph 08.12.)
+- Several empty-state rules replaced by one rule R1 (Hannes 08.12.)
+- Reduced-motion rule dropped: not needed for this animation (Hannes 08.12.)
+- Animation does not stop after 2–3 runs: it loops forever (Hannes 08.12.)
+- Preview is not hidden on small screens: it sits beside or below the text (Hannes 08.12.)
+- Student app unchanged: an empty course keeps its existing empty state (out of scope)
+- "Ask for material first" (ticket idea #1) moved to later (out of scope)

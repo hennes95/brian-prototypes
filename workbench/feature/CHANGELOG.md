@@ -1,5 +1,9 @@
 # Feature workbench shell: changelog
 
+
+## 1.1.17 (09.12.26)
+- Workbench chrome styles no longer reach screens: the top bar and sidebar are styled by class/id (`.wbhead`, `#left`) instead of bare `header` / `aside`. Screens can use their own `<header>` / `<aside>` again (BR-7179 had to rename them).
+
 ## Repo workflow · 04.12.26 (no shell code change)
 - Gaps check on every commit: `.githooks/commit-msg` refuses a commit without a line `Gaps: none` or `Gaps: logged "<item>"`. The build tools (`assemble.py`, `assemble_motion.py`, `phone_build.py`, `bake_motion.py`) switch the hook on in every clone. Why: logging gaps was a written rule only and got skipped in long threads (Hannes 04.12.).
 
