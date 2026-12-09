@@ -379,7 +379,7 @@ function renderDoc(force){
       return `<section class="dsec tp-sec${sm.length?" tp-has":""}" data-sec="tp:${t.id}" data-grp="edges"><h3 class="sec-h">${esc(t.name)}${t.figma?` <a class="tp-fig" href="${t.figma}" target="_blank" rel="noopener">Figma ↗</a>`:""}${t.note?` <span class="tp-nb">${esc(t.note)}</span>`:""}</h3>${link}${ed}</section>`; }).join(""):"");
   h+=`<h2 class="grp-h" data-grp-h="side">Side effects</h2>`+blk("data","Effects on existing data",S.docs.data,"How existing data is affected (threads, settings, progress, analytics …) and how it's handled. Write “none” if checked.","side")
     +blk("side","Notifications, emails & tracking",S.docs.side,"New or changed notifications, emails, tracking events. Write “none” if checked.","side");
-  h+=`<h2 class="grp-h" data-grp-h="impl">Implementation</h2>`+`<section class="dsec" data-sec="links" data-grp="impl"><h3 class="sec-h">Links</h3><ul class="impl-links">${(PACK.links||[]).map(l=>`<li><span class="il-k">${esc(l.label)}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name||l.url)} ↗</a>`:`<span class="il-none">${esc(l.name||"added at handover")}</span>`}</li>`).join("")||`<li class="il-none">No links in the pack yet (pack.json → links)</li>`}</ul></section>`
+  h+=`<h2 class="grp-h" data-grp-h="impl">Implementation</h2>`+`<section class="dsec" data-sec="links" data-grp="impl"><h3 class="sec-h">Links</h3><ul class="impl-links">${implLinks().map(l=>`<li><span class="il-k">${esc(l.label)}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name||l.url)} ↗</a>`:`<span class="il-none">${esc(l.name||"added at handover")}</span>`}</li>`).join("")||`<li class="il-none">No links in the pack yet (pack.json → links)</li>`}</ul></section>`
     +blk("ds","Design system changes",S.docs.ds,"One line per component: name · new or changed · what changed · Figma link","impl");
   /* 1.1.5: open questions always last (Hannes 23.11) */
   h+=`<h2 class="grp-h" data-grp-h="questions">Open questions</h2>`+blk("questions","Undecided",S.docs.questions,"What is unclear? Which decisions are still open?","questions");
@@ -602,13 +602,14 @@ function md(html){
   }); return o; };
   return walk(d,0).replace(/\n{3,}/g,"\n\n").trim();
 }
+function implLinks(){const top=["Design","Copies"],L=(PACK.links||[]).slice();return L.sort((a,b)=>{const i=top.indexOf(a.label),j=top.indexOf(b.label);return (i<0?9:i)-(j<0?9:j)})}
 function ticketMd(){   /* same sections and order as the workbench (and the Notion ticket after handover) */
   let o=`# Brief\n${md(S.docs.brief)}\n\n# Solution\n## Global rules\n${md(S.docs.rules)}\n`;
   for(const m of S.modes){ o+=`\n## ${m.name}${m.figma?` ([Figma](${m.figma}))`:""}\n`; for(const s of m.states) o+=`\n### ${s.name}\n${md(s.doc)||"_no spec yet_"}\n`; }
   o+=`\n# Edge cases & touchpoints\n${md(S.docs.edges||"")||"_none yet_"}\n`;
   if(CONTEXTS.length) o+=`\n## Touchpoints\n${CONTEXTS.map(t=>`### ${t.name}${t.note?` (${t.note})`:""}\nFigma: ${t.figma||"–"}\n${md(S.docs["tp:"+t.id]||"")||(tpModes(t).length?`_Specced in Solution: ${tpModes(t).map(m=>m.name).join(", ")}_`:"_not specced yet_")}`).join("\n\n")}\n`;
   o+=`\n# Side effects\n## Effects on existing data\n${md(S.docs.data||"")||"_not checked yet_"}\n\n## Notifications, emails & tracking\n${md(S.docs.side||"")||"_not checked yet_"}\n`;
-  o+=`\n# Implementation\n${(PACK.links||[]).map(l=>`- ${l.label}: ${l.url?`[${l.name||l.url}](${l.url})`:(l.name||"added at handover")}`).join("\n")}\n\n## Design system changes\n${md(S.docs.ds||"")||"_none_"}\n\n# Open questions\n${md((S.docs.questions||"").replace(/<li data-done[^>]*>/g,"<li>[x] ").replace(/<li>(?!\[x\] )/g,"<li>[ ] "))}\n`; return o;
+  o+=`\n# Implementation\n${implLinks().map(l=>`- ${l.label}: ${l.url?`[${l.name||l.url}](${l.url})`:(l.name||"added at handover")}`).join("\n")}\n\n## Design system changes\n${md(S.docs.ds||"")||"_none_"}\n\n# Open questions\n${md((S.docs.questions||"").replace(/<li data-done[^>]*>/g,"<li>[x] ").replace(/<li>(?!\[x\] )/g,"<li>[ ] "))}\n`; return o;
 }
 const modal=document.getElementById("modal"), card=document.getElementById("mcard");
 document.addEventListener("click",e=>{ if(!(e.target.closest&&e.target.closest("#b-ticket"))) return;
