@@ -1,6 +1,9 @@
 # Feature workbench shell: changelog
 
 
+## 1.1.18 (11.12.26)
+- A touchpoint chip scrolls the spec to the first screen of that touchpoint (the mode whose `ctx` matches the chip), not to the touchpoint's notes under Edges; falls back to the notes when the touchpoint has no screens. The offset is measured on screen, so it can't land in the wrong place. (Hannes 11.12., BR-6891; Gaps & Issues "Touchpoint chip scrolls the spec to the wrong place")
+
 ## 1.1.17 (09.12.26)
 - Workbench chrome styles no longer reach screens: the top bar and sidebar are styled by class/id (`.wbhead`, `#left`) instead of bare `header` / `aside`. Screens can use their own `<header>` / `<aside>` again (BR-7179 had to rename them).
 

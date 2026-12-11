@@ -603,3 +603,14 @@ document.getElementById("pwrap").addEventListener("click", e => {
   const run = () => { if (busy) return; busy = true; requestAnimationFrame(() => { document.querySelectorAll(SEL).forEach(d => { if (!d.dataset.packed){ d.dataset.packed = "1"; pack(d); } }); busy = false; }); };
   new MutationObserver(run).observe(document.documentElement, { childList:true, subtree:true });
 })();
+
+/* Touchpoint chips (shell 1.1.10 scrolls to the touchpoint notes under Edges): scroll to the touchpoint's first screen instead.
+   Same fix as shell 1.1.18; this pack stays on 1.1.10 (Hannes 11.12.). Runs after the shell's own handler. */
+document.getElementById("tpchips") && document.getElementById("tpchips").addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("button[data-c]"); if (!b) return;
+  const t = CONTEXTS.find(c => c.id === b.dataset.c); if (!t) return;
+  setTimeout(() => { const m = MODES.find(x => x.ctx === t.ctx); const sm = m && typeof S !== "undefined" && (S.modes || []).find(x => x.id === m.id);
+    const st = sm && sm.states && sm.states[0]; const sec = st && document.querySelector(`.dsec[data-sec="state:${CSS.escape(st.id)}"]`), scr = document.getElementById("edscroll");
+    if (!sec || !scr) return; try { progScroll = Date.now(); } catch(err){}
+    scr.scrollTo({ top: Math.max(0, scr.scrollTop + sec.getBoundingClientRect().top - scr.getBoundingClientRect().top - 40), behavior: "smooth" }); }, 60);
+});
