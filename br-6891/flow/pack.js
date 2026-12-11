@@ -590,7 +590,7 @@ document.getElementById("pwrap").addEventListener("click", e => {
 });
 
 /* ticket versions (V1 frozen in v1/, 27.11.) */
-(function(){ const s=document.createElement("script"); s.src="versions.js?v=20261211112120"; document.head.appendChild(s); })();
+(function(){ const s=document.createElement("script"); s.src="versions.js?v=20261211112321"; document.head.appendChild(s); })();
 
 /* Text packing (from BR-7144 shrinkWrapMsg): multi-line text takes the minimum width that keeps its line count (Hannes 01.12.) */
 (function(){

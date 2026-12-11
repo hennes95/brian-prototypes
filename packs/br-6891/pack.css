@@ -388,3 +388,6 @@
 .fx .htip-bars b+b{width:60%}
 .fx .htip-card .htip-on{color:#3a3a3a;text-decoration:underline;text-underline-offset:1px}
 .fx .htip-card .htip-off{color:#858585}
+/* Hannes 11.12.: the active (clickable) source uses the text colour, like in the tooltip preview; the hidden one stays grey */
+.fx .s-src:not(.s-src-off){color:#3a3a3a}
+.fx .s-src.s-src-off{color:#858585}
