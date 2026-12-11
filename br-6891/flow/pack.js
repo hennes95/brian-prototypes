@@ -6,7 +6,7 @@ const PACK={
   dbDoc:"workbench/br-6891-v5", legacyDbDoc:"workbench/br-6891-v3", lsKey:"wb-br6891-v5",
   ui:{sel:{kind:"state",mode:"cm",state:"cm-rest"},variant:"v5",context:"cms"},
   protoStartKind:"cm-rest",
-  links:[{"label": "Ticket", "name": "BR-6891 · Hidden course material", "url": "https://app.notion.com/p/3f7fca9f403c80d5a296cd7f343bf5c0"}, {"label": "Ticket", "name": "BR-7449 · Cite Hidden material (V5)", "url": "https://app.notion.com/p/431fca9f403c81dca444d03f3ceeafef"}, {"label": "Design", "name": "Figma · BR-6891 V3", "url": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470"}, {"label": "Copies", "name": "Copies BR-6891 V4", "url": "https://app.notion.com/p/430fca9f403c81229238f0134ec678fb"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo"}, {"label": "Prototype", "name": "Prototype (browser / phone)", "url": "https://hennes95.github.io/brian-prototypes/br-6891/flow/"}, {"label": "Handoff", "name": "packs/br-6891/handoff", "url": "https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff"}]   /* link hub (Implementation), from pack.json → links */
+  links:[{"label": "Ticket", "name": "BR-6891 · Hidden course material", "url": "https://app.notion.com/p/3f7fca9f403c80d5a296cd7f343bf5c0"}, {"label": "Ticket", "name": "BR-7449 · Cite Hidden material (V5)", "url": "https://app.notion.com/p/431fca9f403c81f9a9ccdf7d95ddec69"}, {"label": "Design", "name": "Figma · BR-6891 V3", "url": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470"}, {"label": "Copies", "name": "Copies BR-6891 V4", "url": "https://app.notion.com/p/430fca9f403c81229238f0134ec678fb"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo"}, {"label": "Prototype", "name": "Prototype (browser / phone)", "url": "https://hennes95.github.io/brian-prototypes/br-6891/flow/"}, {"label": "Handoff", "name": "packs/br-6891/handoff", "url": "https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff"}]   /* link hub (Implementation), from pack.json → links */
 };
 
 const FIG = id => "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=" + id;
@@ -590,7 +590,7 @@ document.getElementById("pwrap").addEventListener("click", e => {
 });
 
 /* ticket versions (V1 frozen in v1/, 27.11.) */
-(function(){ const s=document.createElement("script"); s.src="versions.js?v=20261211111526"; document.head.appendChild(s); })();
+(function(){ const s=document.createElement("script"); s.src="versions.js?v=20261211112120"; document.head.appendChild(s); })();
 
 /* Text packing (from BR-7144 shrinkWrapMsg): multi-line text takes the minimum width that keeps its line count (Hannes 01.12.) */
 (function(){
