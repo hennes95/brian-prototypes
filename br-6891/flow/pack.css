@@ -278,7 +278,8 @@
 .fx .s-tabbar{position:absolute;left:0;bottom:0;width:402px;height:83px;display:block}
 /* Figma trims text boxes to cap height / baseline (text-box-trim) */
 .fx .s-app p,.fx .s-app .s-src,.fx .s-app .s-hidsrc,.fx .s-fn,.fx .s-day span,.fx .s-field span:first-child,.fx .s-head b,.fx .s-asset span{text-box:trim-both cap alphabetic}
-.fx .s-src{text-decoration:none}
+/* V5 (BR-7449): Visible source underlined (tap opens the PDF); Hidden source plain text, no underline, no tap state */
+.fx .s-src-off{text-decoration:none;cursor:default}
 /* Quiz · Attached Files (Figma 10520:43974) */
 .fx .qz{gap:24px}
 .fx .qz-body{display:flex;flex-direction:column;gap:24px;min-height:0;overflow:hidden}
@@ -407,10 +408,64 @@
 .fx .v5 .am:not(.up){left:-12px}
 .fx .v5 .am-o{border-radius:0;padding:11px 12px;background:var(--light-blue,#c8e9ff);color:var(--dark-blue,#157ec5)}
 .fx .v5 .am-o[data-v="x"]{background:var(--flagged-bg,#ffd7d7);color:var(--dark-red,#d94d4d)}
-.fx .v5 .am-o:hover,.fx .v5 .am-o:focus-visible{filter:brightness(.97)}
+.fx .v5 .am-o:hover,.fx .v5 .am-o:focus-visible{background:#b8dcf5}
+.fx .v5 .am-o[data-v="x"]:hover,.fx .v5 .am-o[data-v="x"]:focus-visible{background:#f5c6c6}
 .fx .v5 .am-o.on{background:var(--light-blue,#c8e9ff)}
 .fx .v5 .am-o.on[data-v="x"]{background:var(--flagged-bg,#ffd7d7)}
 .fx .v5 .am-ic,.fx .v5 .am-ck{color:inherit;margin-top:2px}
 .fx .v5 .am-tx{gap:0}
 .fx .v5 .am-tx b{font-size:14px;line-height:1.4}
 .fx .v5 .am-tx span{font-size:14px;line-height:1.4;color:inherit}
+
+/* Hover darkens only the background, never the text (Hannes 07.12.): button and menu rows use the same darker tint */
+.fx .v5 .sa:hover,.fx .v5 .sa:focus-visible{background:#b8dcf5;color:var(--dark-blue,#157ec5)}
+.fx .v5 .sa.acc-x:hover,.fx .v5 .sa.acc-x:focus-visible{background:#f5c6c6;color:var(--dark-red,#d94d4d)}
+
+/* V3 (Hannes 08.12.): Info page + Chatbot touchpoints, knowledge base field pattern */
+.fx button.ac-edit{border:0;cursor:pointer;font-family:inherit}
+.fx button.ac-edit:hover{background:#3aa9f5}
+.fx .ip-chip{padding:2px 8px;border-radius:4px;background:var(--mono-200,#eee);color:var(--mono-700);font-weight:600}
+.fx .ip-req{color:#d94d4d;margin-left:1px}
+.fx .ip-name{width:420px;font-weight:500}
+.fx .ip-editor{border:1px solid var(--bright-blue);border-radius:4px;background:var(--white)}
+.fx .ip-tools{display:flex;gap:18px;align-items:center;padding:10px 16px;background:#fafafa;border-bottom:1px solid var(--mono-300);font-size:14px;color:var(--dark-grey)}
+.fx .ip-text{padding:16px;min-height:150px;font-size:14px;line-height:1.5;color:var(--dark-grey);display:flex;flex-direction:column;gap:12px}
+.fx .ip-text p{margin:0}.fx .ip-text a{color:#1a5fd1}
+.fx .ip-select{display:flex;align-items:center;justify-content:space-between;width:300px;border:1px solid var(--mono-400);border-radius:4px;padding:10px 16px;font-size:14px;color:var(--dark-grey);background:var(--white)}
+.fx .ip .ac-kb{max-width:420px}
+.fx .cb{display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.fx .cb-main{display:flex;gap:40px;align-items:flex-start}
+.fx .cb-left{width:300px;flex:0 0 300px;display:flex;flex-direction:column;gap:20px}
+.fx .cb-left h2{margin:0;font-size:28px;font-weight:800;color:var(--dark-grey)}
+.fx .cb-left .qz-g .ac-label{padding-bottom:6px}
+.fx .cb-slider{position:relative;height:4px;border-radius:2px;background:var(--mono-300);margin:10px 0}
+.fx .cb-slider i{position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--bright-blue);border-radius:2px}
+.fx .cb-slider b{position:absolute;left:50%;top:-8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bright-blue)}
+.fx .cb-steps{display:flex;justify-content:space-between;font-size:13px;color:var(--mono-700)}.fx .cb-steps .on{color:var(--bright-blue)}
+.fx .cb-sel span{display:flex;flex-direction:column}.fx .cb-sel small{font-size:12px;color:var(--mono-700)}
+.fx .cb-row{display:flex;align-items:center}.fx .cb-row .ac-label{padding:0}
+.fx .cb-right{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.fx .cb-right .ac-seg{align-self:flex-start}
+.fx .cb-tall{min-height:72px}
+.fx .cb-row .sw{margin-left:auto}
+.fx .ip-add{align-self:flex-start;margin-top:12px}
+/* Knowledge base field (Figma 10500:25979, Hannes 08.12.): 44 high, icon 10 px from the left like top/bottom (badge sits outside, absolute); Edit is a ghost button */
+.fx .ac-kb{height:44px;padding:0 8px 0 9.25px}
+
+.fx .ac-edit,.fx button.ac-edit{background:transparent;color:var(--dark-grey);padding:4px 16px;border-radius:4px;font-weight:700}
+.fx button.ac-edit:hover{background:var(--hover,#f0f9ff)}
+/* Hannes 08.12.: compact attached-file rows (quiz + info page, Figma rows 53 high); info page fields match the quiz page's */
+.fx .qz-row{min-height:0}
+.fx .qz-tx{gap:0;padding:8px 0}
+.fx .ip-name{width:283px;font-weight:700;border-radius:4px}
+.fx .ip-editor{border:1px solid var(--mono-400);border-radius:4px;overflow:hidden}
+.fx .ip-tools{background:var(--white);border-bottom:1px solid var(--mono-300)}
+.fx .ip-select{width:283px;border-radius:4px;padding:8px 16px;font-weight:700;line-height:1.4}
+
+/* V5 (BR-7449): Hidden tooltip images = placeholder bars + source line; left clickable (underlined, text colour), right plain grey */
+.fx .htip-card{justify-content:center}
+.fx .htip-bars{display:flex;flex-direction:column;gap:4px;padding:1px 0}
+.fx .htip-bars b{display:block;height:4px;border-radius:2px;background:#ddd}
+.fx .htip-bars b+b{width:60%}
+.fx .htip-card .htip-on{color:#3a3a3a;text-decoration:underline;text-underline-offset:1px}
+.fx .htip-card .htip-off{color:#858585}

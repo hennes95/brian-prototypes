@@ -3,10 +3,10 @@
 const PACK={
   id:"BR-6891", title:"Hidden course material",
   protoUrl:"https://hennes95.github.io/brian-prototypes/br-6891/flow/",
-  dbDoc:"workbench/br-6891-v3", legacyDbDoc:"workbench/br-6891-v2", lsKey:"wb-br6891-v3",
+  dbDoc:"workbench/br-6891-v5", legacyDbDoc:"workbench/br-6891-v3", lsKey:"wb-br6891-v5",
   ui:{sel:{kind:"state",mode:"cm",state:"cm-rest"},variant:"v5",context:"cms"},
   protoStartKind:"cm-rest",
-  links:[{"label": "Ticket", "name": "BR-6891 · Hidden course material", "url": "https://app.notion.com/p/3f7fca9f403c80d5a296cd7f343bf5c0"}, {"label": "Design", "name": "Figma · BR-6891 V3", "url": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470"}, {"label": "Copies", "name": "Copies BR-6891 V4", "url": "https://app.notion.com/p/430fca9f403c81229238f0134ec678fb"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo"}, {"label": "Prototype", "name": "Prototype (browser / phone)", "url": "https://hennes95.github.io/brian-prototypes/br-6891/flow/"}, {"label": "Handoff", "name": "packs/br-6891/handoff", "url": "https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff"}]   /* link hub (Implementation), from pack.json → links */
+  links:[{"label": "Ticket", "name": "BR-6891 · Hidden course material", "url": "https://app.notion.com/p/3f7fca9f403c80d5a296cd7f343bf5c0"}, {"label": "Ticket", "name": "BR-7449 · Cite Hidden material (V5)", "url": "https://app.notion.com/p/431fca9f403c81dca444d03f3ceeafef"}, {"label": "Design", "name": "Figma · BR-6891 V3", "url": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10500-26470"}, {"label": "Copies", "name": "Copies BR-6891 V4", "url": "https://app.notion.com/p/430fca9f403c81229238f0134ec678fb"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/5SGQrfZGKW3Fjw9tUKFWEo"}, {"label": "Prototype", "name": "Prototype (browser / phone)", "url": "https://hennes95.github.io/brian-prototypes/br-6891/flow/"}, {"label": "Handoff", "name": "packs/br-6891/handoff", "url": "https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6891/handoff"}]   /* link hub (Implementation), from pack.json → links */
 };
 
 const FIG = id => "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=" + id;
@@ -81,9 +81,10 @@ const hidTip = (cls, el) => `<div class="htip ${cls||""}" role="tooltip"${el?' d
   <table class="htip-tbl"><thead><tr><th></th><th>Students can see</th><th>Brian can use</th></tr></thead><tbody>
     <tr><th>Visible</th><td>${YES}</td><td>${YES}</td></tr><tr><th>Hidden</th><td>${NO}</td><td>${YES}</td></tr><tr><th>Excluded</th><td>${NO}</td><td>${NO}</td></tr></tbody></table></div>`;
 /* info icon in the dropdown: one image each (Hannes 27.11.) */
-const OPT_TXT = { v:"Students see the source and can open it.", h:"Students get the answer, but no source or direct citation.", x:"Neither students nor Brian can access this material.", qh:"Students can't see this file because you marked it as \u201cHidden\u201d in Course Materials.", qx:"Students can't see this file because you marked it as \u201cExcluded\u201d in Course Materials." };   /* quiz tooltips, Hannes 07.12. */
+const OPT_TXT = { v:"Students see the source and can open it.", h:"No direct citations. Students see the source but can't open it.", x:"Neither students nor Brian can access this material.", qh:"Students can't see this file because you marked it as \u201cHidden\u201d in Course Materials.", qx:"Students can't see this file because you marked it as \u201cExcluded\u201d in Course Materials." };   /* quiz tooltips, Hannes 07.12. */
+const BARS = `<i class="htip-bars"><b></b><b></b></i>`;   /* V5 (BR-7449): placeholder bars instead of real text, so only the source line differs (Hannes 11.12.) */
 const optTip = (k) => k === "x" || k === "qx" || k === "qh" ? `<div class="htip otip" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p></div>` : `<div class="htip otip ${k==="h"?"two":""}" role="tooltip"><p class="htip-t">${OPT_TXT[k]}</p>
-  <div class="htip-prev">${k==="h"?`<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p><span>Workbook Maths 8 Solutions, p. 3</span>${SPK}</div>`:""}<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p>${k!=="h"?"<span>Workbook Maths 8 Solutions, p. 3</span>":""}${SPK}</div></div></div>`;
+  <div class="htip-prev">${k==="h"?`<div class="htip-card">${BARS}<span class="htip-on">Workbook Maths 8 Solutions, p. 3</span>${SPK}</div><div class="htip-card">${BARS}<span class="htip-off">Workbook Maths 8 Solutions, p. 3</span>${SPK}</div>`:`<div class="htip-card"><p>But your solution has to be different. You should solve for X.</p><span>Workbook Maths 8 Solutions, p. 3</span>${SPK}</div>`}</div></div>`;
 /* Hidden: two images, with source (Visible) next to without (Hidden), like the V1 tooltip (Hannes 27.11.) */
 const SPK = `<svg class="htip-spk" aria-hidden="true" width="7" height="7" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M1.5 6h2.5l4-3v10l-4-3H1.5z"/><path d="M10.5 6.2c.6.5.6 3.1 0 3.6M12.5 4.8c1.4 1.3 1.4 5.1 0 6.4"/></svg>`;
 /* eye icon for hidden material: same tooltip on hover (R6) */
@@ -377,7 +378,8 @@ const sP = t => `<p class="s-p">${t}</p>`;
 function student(m){
   const hidden = !!m.stHid;
   /* Figma 10520:40919: hidden material is never cited. Brian says it in his own words, with no source line under it */
-  const src2 = hidden ? "" : `<button class="s-src" data-act="st-vis" data-el="st.chipVisible" data-label="Source link">Workbook Maths 8 Solutions, p. 3</button>`;
+  /* V5 (BR-7449): Hidden material is cited too (document, page), but the source is plain text: no underline, no link, tap does nothing */
+  const src2 = hidden ? `<span class="s-src s-src-off" data-el="st.chipHidden" data-label="Source (Hidden, not clickable)">Workbook Maths 8 Solutions, p. 3</span>` : `<button class="s-src" data-act="st-vis" data-el="st.chipVisible" data-label="Source link">Workbook Maths 8 Solutions, p. 3</button>`;
   const pdf = m.stPdf ? `<div class="pdf"><div class="pdf-sheet"><div class="pdf-h"><span>Workbook Maths 8 Solutions.pdf · p. 3</span><button class="x-ib" data-act="st-pdf-close" aria-label="Close">${IC.close(18)}</button></div>
       <div class="pdf-page"><b style="color:#3a3a3a;font-size:14px">Solutions · Linear functions</b><span>3a) y = 2x + 3</span><mark>3b) Solve for x: x = (y − 3) / 2</mark><span>3c) m = −1, b = 4</span></div></div></div>` : "";
   return `<div class="s-app">
@@ -385,8 +387,7 @@ function student(m){
       ${sMe("I don’t understand. Can you explain it to me again?")}
       ${sTutor(sP("Good sketch, Alex. You found the two key parts of a linear function. Let's check them against your workbook.") +
         `<div class="s-cit"><p class="s-p">On page 42 your workbook explains it like this:</p><div class="s-cit1"><div class="s-quote"><i></i><p>»A linear function has the form y = mx + b. The number m is the slope and b is the y-intercept.«</p></div><button class="s-src" data-act="st-vis">Workbook Maths 8, p. 42</button></div></div>` +
-        (hidden ? `<div class="s-cit" data-el="st.chipHidden" data-label="Answer from hidden material (no citation)"><p class="s-p">But your solution has to be different. You should solve for X.</p></div>`
-                : `<div class="s-cit"><p class="s-p">But your solution has to be different. You should solve for X.</p><div class="s-cit1">${src2}</div></div>`) +
+        `<div class="s-cit"><p class="s-p">But your solution has to be different. You should solve for X.</p><div class="s-cit1">${src2}</div></div>` +
         sP("Can you write the line as an equation of the form y = mx + b?"))}
       ${sMe("I drew it into a coordinate system. The line crosses the y-axis at 3.", `<div class="s-asset"><img src="${IMG_DRAWING}" alt="Drawing: 4 × 4 = 16" width="320" height="185"><span>Canvas</span></div>`)}
       <div class="s-day"><i></i><span>Today</span><i></i></div>
@@ -430,13 +431,13 @@ const STATE_DOCS = {
     "kb-custom": ul("Toggle off: list active, as in \"Update - 18.11.26\" of this ticket (BR-6891)", "Crossed-out eye stays visible so the teacher knows students can't open those files"),
     "qz-files": ul("Attached Files on the quiz's instructions page", ["Hidden files", "Grey row (light grey background), icon and text faded", "Crossed-out eye on the right, no text"], "Visible files look as before", "\"Show attached files\" toggle unchanged: hidden files stay hidden from students even when it is on"),
     "st-vis": ul(["Source under a citation", "Grey text (\"Workbook Maths 8 Solutions, p. 3\")", "Tap opens the PDF at the cited page"]),
-    "st-hid": ul(["Answer draws on hidden material", "Brian says it in his own words, no citation", "No source line, no quote, no marker"], "Attaching material in the chat: hidden material is hidden there as well", "Follow-up ticket (Student + Backend)")
+    "st-hid": ul(["Answer draws on hidden material", "Source line like Visible (document, page), not clickable", "No underline, tap does nothing, no quote"], "Attaching material in the chat: hidden material is hidden there as well", "Follow-up ticket (Student + Backend)")
   };
 const MODES = [
   { id:"cm", name:"Course Materials", ctx:"cms", device:"desktop", figma:FIG("10491-24801"), states:[["cm-rest","Resting"],["cm-hover","Row hover"],["cm-menu","Access menu open"],["cm-tip","Info tooltip"],["cm-bulk","Rows selected"]] },
   { id:"kb", name:"Edit Knowledge Base", ctx:"kb", device:"desktop", figma:FIG("10442-5055"), states:[["kb-sync","Synced (toggle on)"],["kb-custom","Custom selection"]] },
   { id:"qz", name:"Quiz · Attached Files", ctx:"quiz", device:"desktop", figma:FIG("10520-43974"), states:[["qz-files","Attached files"]] },
-  { id:"st", name:"Student · AI Tutor", ctx:"student", device:"phone", figma:FIG("10520-40919"), states:[["st-vis","Default (source visible)"],["st-hid","Hidden (no citation)"]] },
+  { id:"st", name:"Student · AI Tutor", ctx:"student", device:"phone", figma:FIG("10520-40919"), states:[["st-vis","Default (source visible)"],["st-hid","Hidden (cited, not clickable)"]] },
   { id:"ip", name:"Info Page · Attached Files", ctx:"info", device:"desktop", figma:"", states:[["ip-files","Attached files"]] },
   { id:"cb", name:"Chatbot · Knowledge Base", ctx:"chatbot", device:"desktop", figma:"", states:[["cb-kb","Knowledge base"],["cb-edit","Edit Knowledge Base"]] }
 ];
@@ -457,13 +458,17 @@ const META = id => MODES.find(m => m.id === id) || MODES[0];
 
 /* data from the first BR-6891 workbench (its own format, 20.11.26 morning) */
 function migrate(old){
-  /* V3 (07.12.): start from the V2 spec, with the dropdown-always change as blue proposals */
-  if (old && old.v === 2 && Array.isArray(old.modes) && old.docs){ const d = structuredClone(old); d.updated = null;
-    const r5 = '<li><span class="ai" data-p="p-v3a"><b>R5</b> Course Materials shows each file\'s state as a dropdown button in every row (icon, name, caret)</span><ul><li><span class="ai" data-p="p-v3b">Visible and Hidden: blue (Light-Blue / Dark-Blue); Excluded: red (Flagged-BG / Dark-Red)</span></li><li><span class="ai" data-p="p-v3c">Edit Knowledge Base and quiz attached files: icon only, as before</span></li></ul></li>';
-    d.docs.rules = (d.docs.rules || "").replace(/<li><b>R5<\/b>[\s\S]*?(?=<li><b>R6<\/b>)/, r5);
-    const cm = d.modes.find(m => m.id === "cm");
-    if (cm){ const h = cm.states.find(s => s.id === "cm-hover"); if (h) h.doc = '<ul><li><span class="ai" data-p="p-v3d">The button is always shown (R5); row hover only highlights the row</span></li><li>Click: opens the access menu</li></ul>';
-      const mnu = cm.states.find(s => s.id === "cm-menu"); if (mnu){ const i = mnu.doc.lastIndexOf("</ul>"); if (i >= 0) mnu.doc = mnu.doc.slice(0, i) + '<li><span class="ai" data-p="p-v3e">Rows tinted like the button: Visible and Hidden blue, Excluded red (Figma 10705:54589)</span></li>' + mnu.doc.slice(i); } }
+  /* V5 (11.12., BR-7449): start from the V3/V4 spec; Hidden material is now cited but not clickable, as blue proposals */
+  if (old && old.v === 2 && Array.isArray(old.modes) && old.docs){ const d = structuredClone(old); d.updated = null; d.agt = []; d.threads = {}; d.seen = {};
+    const P = (id, t) => `<span class="ai" data-p="${id}">${t}</span>`;
+    const r4 = `<li>${P("p-v5a","<b>R4</b> Students can't open Hidden or Excluded material")}<ul><li>${P("p-v5b","Hidden: cited like Visible (document, page), but the source isn't clickable")}</li><li>${P("p-v5c","Excluded: never cited")}</li><li>Not in attached files</li><li>Not quoted directly by Brian</li></ul></li>`;
+    d.docs.rules = (d.docs.rules || "").replace(/<li><b>R4<\/b>[\s\S]*?(?=<li><b>R5<\/b>)/, r4);
+    d.docs.ds = (d.docs.ds || "").replace("<li>Citation: no new state (R4)</li>", `<li>${P("p-v5d","Citation source line: new state Not clickable (Hidden): same grey, no underline, no tap state (R4)")}</li>`);
+    const kb = d.modes.find(m => m.id === "kb"), sy = kb && kb.states.find(x => x.id === "kb-sync");
+    if (sy) sy.doc = sy.doc.replace("<li>Hidden: text and two images (with source, without source)</li>", `<li>${P("p-v5e","Hidden: text and two images (source clickable, source not clickable)")}</li>`);
+    const st = d.modes.find(m => m.id === "st"), sh = st && st.states.find(x => x.id === "st-hid");
+    if (sh){ sh.name = "Hidden (cited, not clickable)";
+      sh.doc = sh.doc.replace(/<li>Brian answers in his own words \(R4\)<ul>[\s\S]*?<\/ul><\/li>/, `<li>${P("p-v5f","Source line like Visible (document, page), same grey (R4)")}<ul><li>${P("p-v5g","Not clickable: no underline, tap does nothing (web, iOS, Android)")}</li><li>${P("p-v5h","Plain text, not a link or button (screen readers)")}</li><li>No quote</li><li>${P("p-v5i","Same in AI Tutor, AI Dialogue and chatbot")}</li></ul></li>`); }
     return d; }
   const d = structuredClone(DEFAULT); if (!old || !old.docs) return d;
   Object.assign(d.docs, old.docs);

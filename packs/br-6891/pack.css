@@ -197,7 +197,8 @@
 .fx .s-tabbar{position:absolute;left:0;bottom:0;width:402px;height:83px;display:block}
 /* Figma trims text boxes to cap height / baseline (text-box-trim) */
 .fx .s-app p,.fx .s-app .s-src,.fx .s-app .s-hidsrc,.fx .s-fn,.fx .s-day span,.fx .s-field span:first-child,.fx .s-head b,.fx .s-asset span{text-box:trim-both cap alphabetic}
-.fx .s-src{text-decoration:none}
+/* V5 (BR-7449): Visible source underlined (tap opens the PDF); Hidden source plain text, no underline, no tap state */
+.fx .s-src-off{text-decoration:none;cursor:default}
 /* Quiz · Attached Files (Figma 10520:43974) */
 .fx .qz{gap:24px}
 .fx .qz-body{display:flex;flex-direction:column;gap:24px;min-height:0;overflow:hidden}
@@ -379,3 +380,11 @@
 .fx .ip-editor{border:1px solid var(--mono-400);border-radius:4px;overflow:hidden}
 .fx .ip-tools{background:var(--white);border-bottom:1px solid var(--mono-300)}
 .fx .ip-select{width:283px;border-radius:4px;padding:8px 16px;font-weight:700;line-height:1.4}
+
+/* V5 (BR-7449): Hidden tooltip images = placeholder bars + source line; left clickable (underlined, text colour), right plain grey */
+.fx .htip-card{justify-content:center}
+.fx .htip-bars{display:flex;flex-direction:column;gap:4px;padding:1px 0}
+.fx .htip-bars b{display:block;height:4px;border-radius:2px;background:#ddd}
+.fx .htip-bars b+b{width:60%}
+.fx .htip-card .htip-on{color:#3a3a3a;text-decoration:underline;text-underline-offset:1px}
+.fx .htip-card .htip-off{color:#858585}

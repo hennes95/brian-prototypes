@@ -1,0 +1,86 @@
+{
+  "ticket": "BR-6891",
+  "source": "packs/br-6891 @ 21f3a0a",
+  "states": [
+    {
+      "id": "cm-rest",
+      "mode": "Course Materials",
+      "name": "Default",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29229"
+    },
+    {
+      "id": "cm-hover",
+      "mode": "Course Materials",
+      "name": "Row hover",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29229"
+    },
+    {
+      "id": "cm-menu",
+      "mode": "Course Materials",
+      "name": "Access menu open",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29229"
+    },
+    {
+      "id": "cm-tip",
+      "mode": "Course Materials",
+      "name": "Info tooltip",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29229"
+    },
+    {
+      "id": "cm-bulk",
+      "mode": "Course Materials",
+      "name": "Rows selected",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29229"
+    },
+    {
+      "id": "kb-sync",
+      "mode": "Edit Knowledge Base",
+      "name": "Synced (toggle on)",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10564-27223"
+    },
+    {
+      "id": "kb-custom",
+      "mode": "Edit Knowledge Base",
+      "name": "Not synced (toggle off)",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10564-27223"
+    },
+    {
+      "id": "qz-files",
+      "mode": "Quiz \u00b7 Attached Files",
+      "name": "Attached files",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10625-29521"
+    },
+    {
+      "id": "st-vis",
+      "mode": "Student \u00b7 AI Tutor",
+      "name": "Default (source visible)",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10520-40919"
+    },
+    {
+      "id": "st-hid",
+      "mode": "Student \u00b7 AI Tutor",
+      "name": "Hidden (no citation)",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10520-40919"
+    },
+    {
+      "id": "ip-files",
+      "mode": "Info Page \u00b7 Attached Files",
+      "name": "Attached files",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10791-35476"
+    },
+    {
+      "id": "cb-kb",
+      "mode": "Chatbot \u00b7 Knowledge Base",
+      "name": "Knowledge base",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10795-35275"
+    },
+    {
+      "id": "cb-edit",
+      "mode": "Chatbot \u00b7 Knowledge Base",
+      "name": "Edit Knowledge Base",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10795-35275"
+    }
+  ],
+  "transitions": [],
+  "notes": {}
+}

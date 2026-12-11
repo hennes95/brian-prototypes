@@ -3,11 +3,12 @@
    A frozen page sets window.WB_VERSION before this file loads. */
 (function(){
   const VERSIONS = [
-    { id:"v3", label:"V3", name:"Dropdown always", meta:"Current · started 07.12.", path:"index.html" },
+    { id:"v5", label:"V5", name:"Hidden cited, not clickable (BR-7449)", meta:"Current · started 11.12.", path:"index.html" },
+    { id:"v4", label:"V4", name:"Dropdown always + Info page, Chatbot", meta:"Frozen 11.12. · V3 started 07.12., V4 handed over 08.12.", path:"v4/index.html", frozen:true },
     { id:"v2", label:"V2", name:"Student access: 3 states", meta:"Frozen 07.12. · handed over 01.12.", path:"v2/index.html", frozen:true },
     { id:"v1", label:"V1", name:"Hidden toggle", meta:"Frozen 27.11. · handed over 24.11.", path:"v1/index.html", frozen:true }
   ];
-  const curId = window.WB_VERSION || "v3";
+  const curId = window.WB_VERSION || "v5";
   const cur = VERSIONS.find(v => v.id === curId) || VERSIONS[0];
   const root = cur.path.includes("/") ? "../" : "";
   const css = `
