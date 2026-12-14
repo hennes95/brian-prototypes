@@ -1,6 +1,6 @@
 # BR-6891 · Hidden course material — spec
 
-> Generated from the Feature Workbench at commit `21f3a0a`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
+> Generated from the Feature Workbench at commit `964b238`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.
 
 ## Brief
 
@@ -36,18 +36,19 @@
 
 - **R1** Every course material has one student access state
   - Visible
-    - Students: can view and download it
+    - Students: can open and download it
     - Brian: uses it in student chats
   - Hidden
-    - Students: can't view or download it
+    - Students: can't open or download it
     - Brian: uses it in student chats
   - Excluded
-    - Students: can't view or download it
+    - Students: can't open or download it
     - Brian: never uses it in student chats (AI Tutor, AI Dialogue, chatbot)
 - **R2** The Teaching Assistant can use all course material of the course, whatever its state
 - **R3** New material is Visible by default
-- **R4** Students never see Hidden or Excluded material
-  - Not as a source under a citation
+- **R4** Students can't open Hidden or Excluded material
+  - Hidden: cited like Visible (document, page), but the source isn't clickable
+  - Excluded: never cited
   - Not in attached files
   - Not quoted directly by Brian
 - **R5** Course Materials shows each file's state as a dropdown button in every row (icon, name, caret)
@@ -64,8 +65,7 @@
 
 #### Default (`cm-rest`)
 
-- Columns: Filename, Uploaded, Tags, Student access, Download
-  - "Used in" removed (Slack #product, 01.12.)
+- Remove "used in" column
 - Column "Student access" with info icon (see Info tooltip)
 - Icons per R5
 
@@ -91,7 +91,9 @@
 - Short intro
 - Table (R1)
   - Rows: Visible, Hidden, Excluded
-  - Columns: "Students can see", "Brian can use"
+  - Columns
+    - "Students can open"
+    - "Brian can use"
 - No images
 
 #### Rows selected (`cm-bulk`)
@@ -114,7 +116,7 @@
 - Hidden: icon (R6)
 - Excluded: inactive row, never ticked (R7)
 - Icon hover: tooltip for that state
-  - Hidden: text and two images (with source, without source)
+  - Hidden: text and two images (source clickable, source not clickable)
   - Excluded: text only, about students and Brian
 
 #### Not synced (toggle off) (`kb-custom`)
@@ -137,21 +139,24 @@
 #### Default (source visible) (`st-vis`)
 
 - Source line under a citation
+  - Underlined, in the text colour
 - Tap: opens the PDF at the cited page
 
-#### Hidden (no citation) (`st-hid`)
+#### Hidden (cited, not clickable) (`st-hid`)
 
-- Brian answers in his own words (R4)
-  - No source line
+- Source line like Visible (R4)
+  - Not clickable
+    - Grey instead of the text colour
+    - No underline
   - No quote
-  - No label
+  - Same in every student chat
 - Can't be attached in the chat
 - Excluded: never reaches student chats, no state here
 - Tool calls:
   - since Brian cannot access the blocked files those would automatically not be shown in the tool calls
   - For hidden files: they are shown in tool calls
 
-### Info Page · Attached Files ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10791-35476))
+### Info Page · Attached Files
 
 #### Attached files (`ip-files`)
 
@@ -160,7 +165,7 @@
 - "Add Document" button stays below the list, unchanged
 - Students see only the Visible attached files (R4)
 
-### Chatbot · Knowledge Base ([Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10795-35275))
+### Chatbot · Knowledge Base
 
 #### Knowledge base (`cb-kb`)
 
@@ -213,7 +218,7 @@ _not checked_
   - Student access menu = Option List Style=Colored
 - Tooltip / Image Slot
   - Column tooltip (tables can now be shown in tooltips)
-- Citation: no new state (R4)
+- Citation source line: new state Not clickable (Hidden)
 
 ## Open questions
 

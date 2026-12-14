@@ -18,3 +18,6 @@
 - V3: hover on the access button and menu rows darkens only the background, never the text.
 - V4 (08.12.): info page attached files are not a knowledge base field and have no own picker dialog; they look like quiz attached files (without the toggle) and keep "Add Document".
 - V4: the chatbot gets no spec of its own; its knowledge base is the AI Dialogue's (same field, same Edit Knowledge Base dialog and rules).
+- V5 (BR-7449, 14.12.): Hidden material **is cited** (source line, not clickable, grey, no underline). The V4 rule "not as a source under a citation" is replaced; don't bring it back.
+- V5: no lock icon or other marker on Hidden citations; grey + no underline is the only difference.
+- V5: "see" / "view" became "open" in the access menu and the column tooltip (students see Hidden files as a source). Quiz and info page tooltips keep "see".
