@@ -25,7 +25,7 @@ const FILES = [
 /* V2 (27.11.): three states. m.hidden[id] = "h" (Hidden) | "x" (Excluded) | nothing (Visible); true from older models = Hidden */
 const ACC = (m, id) => { const v = m.hidden && m.hidden[id]; return v === "x" ? "x" : v ? "h" : "v"; };
 const ACC_NAME = { v:"Visible", h:"Hidden", x:"Excluded" };
-const ACC_SUB = { v:"Students can open and download the document.", h:"Brian uses it in student chats, but students can't open or download the document.", x:"Brian never uses it in any student chat. Only for creating activities." };
+const ACC_SUB = { v:"Students can open and download the document.", h:"Students can't open or download the document, but Brian uses it in their chats.", x:"Brian never uses it in any student chat. Only for creating activities." };
 const NEW_FILE = { id:"n", name:"Access 3 – Unit 7 Solutions.pdf", usedIn:"–" };
 
 /* esc() comes from the shell */
@@ -590,7 +590,7 @@ document.getElementById("pwrap").addEventListener("click", e => {
 });
 
 /* ticket versions (V1 frozen in v1/, 27.11.) */
-(function(){ const s=document.createElement("script"); s.src="versions.js?v=20261214100318"; document.head.appendChild(s); })();
+(function(){ const s=document.createElement("script"); s.src="versions.js?v=20261214101255"; document.head.appendChild(s); })();
 
 /* Text packing (from BR-7144 shrinkWrapMsg): multi-line text takes the minimum width that keeps its line count (Hannes 01.12.) */
 (function(){
