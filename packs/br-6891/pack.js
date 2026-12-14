@@ -25,7 +25,7 @@ const FILES = [
 /* V2 (27.11.): three states. m.hidden[id] = "h" (Hidden) | "x" (Excluded) | nothing (Visible); true from older models = Hidden */
 const ACC = (m, id) => { const v = m.hidden && m.hidden[id]; return v === "x" ? "x" : v ? "h" : "v"; };
 const ACC_NAME = { v:"Visible", h:"Hidden", x:"Excluded" };
-const ACC_SUB = { v:"Students can view and download the document.", h:"Brian uses it in student chats, but students can't view or download the document.", x:"Brian never uses it in any student chat. Only for creating activities." };
+const ACC_SUB = { v:"Students can open and download the document.", h:"Brian uses it in student chats, but students can't open or download the document.", x:"Brian never uses it in any student chat. Only for creating activities." };
 const NEW_FILE = { id:"n", name:"Access 3 – Unit 7 Solutions.pdf", usedIn:"–" };
 
 /* esc() comes from the shell */
@@ -77,8 +77,8 @@ const TI = {
 const YES = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>`;
 const NO = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#858585" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>`;
 const hidTip = (cls, el) => `<div class="htip ${cls||""}" role="tooltip"${el?' data-el="cm.tip" data-label="Tooltip"':""}>
-  <p class="htip-t">Choose what students can see.<br>The Teaching Assistant can use all files to create activities.</p>
-  <table class="htip-tbl"><thead><tr><th></th><th>Students can see</th><th>Brian can use</th></tr></thead><tbody>
+  <p class="htip-t">Choose what students can open.<br>The Teaching Assistant can use all files to create activities.</p>
+  <table class="htip-tbl"><thead><tr><th></th><th>Students can open</th><th>Brian can use</th></tr></thead><tbody>
     <tr><th>Visible</th><td>${YES}</td><td>${YES}</td></tr><tr><th>Hidden</th><td>${NO}</td><td>${YES}</td></tr><tr><th>Excluded</th><td>${NO}</td><td>${NO}</td></tr></tbody></table></div>`;
 /* info icon in the dropdown: one image each (Hannes 27.11.) */
 const OPT_TXT = { v:"Students see the source and can open it.", h:"No direct citations. Students see the source but can't open it.", x:"Neither students nor Brian can access this material.", qh:"Students can't see this file because you marked it as \u201cHidden\u201d in Course Materials.", qx:"Students can't see this file because you marked it as \u201cExcluded\u201d in Course Materials." };   /* quiz tooltips, Hannes 07.12. */
