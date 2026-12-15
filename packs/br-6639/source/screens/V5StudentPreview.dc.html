@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Document preview without download</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/brian/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:"Nunito Sans",ui-sans-serif,system-ui,sans-serif;color:#3a3a3a}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; color: #3a3a3a;">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 56px 8px 6px 16px; border-bottom: 1px solid #b1b1b1;">
+    <span style="flex: 1; font-size: 18px; font-weight: 800;">Photosynthese.pdf</span>
+    <sc-if value="{{ showDownload }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Download" style="width: 44px; height: 44px; border: none; background: transparent; color: #3a3a3a;"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 2h2v6h3l-4 4-4-4h3z"/><rect x="3" y="13" width="10" height="1.6"/></svg></button></sc-if>
+    <a href="V5StudentQuiz.dc.html" aria-label="Schliessen" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #3a3a3a; font-size: 24px; text-decoration: none;">×</a>
+  </header>
+  <div style="flex: 1; background: #e5e5e5; display: flex; flex-direction: column; align-items: center; padding-top: 16px; gap: 10px; overflow: hidden;">
+    <article aria-label="Seite 1 von 2" style="flex: none; width: 374px; height: 529px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.14); padding: 30px 32px 22px; box-sizing: border-box; display: flex; flex-direction: column; color: #1f1f1f; font-size: 8px; line-height: 1.45;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #2c7a3f; padding-bottom: 5px; font-size: 6.5px; color: #2c7a3f; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;"><span>Biologie · Kapitel 4</span><span>Compendio</span></div>
+      <div style="margin-top: 14px; font-size: 6.5px; color: #2c7a3f; font-weight: 700;">4.2</div>
+      <div style="font-size: 17px; font-weight: 800; line-height: 1.15; color: #111;">Photosynthese</div>
+      <p style="margin: 6px 0 0; font-size: 8.5px; color: #333;">Wie Pflanzen aus Licht, Wasser und Luft ihre eigene Nahrung herstellen.</p>
+      <div style="display: flex; gap: 12px; margin-top: 12px;">
+        <div style="flex: 1;">
+          <p style="margin: 0;">Pflanzen brauchen <b>Sonnenlicht</b>, <b>Wasser</b> und <b>Kohlenstoffdioxid</b> (CO₂). Mit dem grünen Farbstoff <b>Chlorophyll</b> in den Blättern fangen sie das Licht ein.</p>
+          <p style="margin: 5px 0 0;">Damit stellen sie <b>Zucker</b> als Nahrung her. Dabei entsteht <b>Sauerstoff</b>, den die Pflanzen über kleine Öffnungen an die Luft abgeben.</p>
+        </div>
+        <figure style="margin: 0; width: 118px; flex: none;">
+          <svg viewBox="0 0 118 96" width="118" height="96" aria-hidden="true" style="display: block; background: #f3f8f1; border-radius: 3px;">
+            <circle cx="16" cy="16" r="8" fill="#f6c343"/>
+            <path d="M26 22l14 10" stroke="#e0a400" stroke-width="1.4" stroke-dasharray="2 2"/>
+            <path d="M58 82c-14-6-20-22-14-38 10 4 18 16 14 38z" fill="#5aa469"/>
+            <path d="M58 82c10-8 22-12 34-10-6 10-18 14-34 10z" fill="#4b9159"/>
+            <path d="M58 82V92" stroke="#6b4f2a" stroke-width="2"/>
+            <text x="74" y="22" font-size="7" fill="#333">CO₂ →</text>
+            <text x="78" y="44" font-size="7" fill="#2c7a3f">← O₂</text>
+            <text x="6" y="92" font-size="7" fill="#2a6fb0">H₂O ↑</text>
+          </svg>
+          <figcaption style="margin-top: 3px; font-size: 6px; color: #666;">Abb. 4.3 · Was ein Blatt aufnimmt und abgibt</figcaption>
+        </figure>
+      </div>
+      <div style="margin-top: 12px; padding: 7px 9px; background: #eef6ec; border-left: 2px solid #2c7a3f; font-size: 8px;"><b>Merke:</b> Kohlenstoffdioxid + Wasser <span style="color:#2c7a3f">—Licht→</span> Zucker + Sauerstoff</div>
+      <div style="margin-top: 12px; font-size: 10px; font-weight: 800; color: #111;">Aufgaben</div>
+      <ol style="margin: 4px 0 0; padding-left: 12px;">
+        <li>Nenne die drei Stoffe, die eine Pflanze für die Photosynthese braucht.</li>
+        <li style="margin-top: 2px;">Erkläre, warum Pflanzen im Dunkeln keinen Zucker herstellen.</li>
+        <li style="margin-top: 2px;">Beschrifte in Abb. 4.3, was das Blatt aufnimmt und was es abgibt.</li>
+      </ol>
+      <div style="flex: 1;"></div>
+      <div style="display: flex; justify-content: space-between; font-size: 6px; color: #888; border-top: 1px solid #e3e3e3; padding-top: 5px;"><span>© Compendio Bildungsmedien</span><span>1</span></div>
+    </article>
+    <div aria-hidden="true" style="flex: none; width: 374px; height: 80px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.14);"></div>
+  </div>
+  <div style="height: 44px; background: #ffffff;"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showDownload":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { showDownload: this.props.showDownload ?? false }; }
+}
+</script>
+</body>
+</html>

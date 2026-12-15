@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Quiz intro with protected document</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/brian/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:"Nunito Sans",ui-sans-serif,system-ui,sans-serif;color:#3a3a3a}
+button{font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; color: #3a3a3a; padding: 0 24px;">
+  <header style="display: flex; align-items: center; gap: 12px; padding-top: 56px;">
+    <a href="#" aria-label="Zurück" style="display: inline-flex; width: 32px; height: 44px; align-items: center; color: #3a3a3a;"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 3l-7 7 7 7"></path></svg></a>
+    <div style="display: flex; flex-direction: column;"><span style="font-size: 18px; font-weight: 800;">Photosynthese: Licht, Wasser, CO₂</span><span style="font-size: 12px; color: #585858;">6 Fragen</span></div>
+  </header>
+  <div style="display: flex; align-items: flex-start; gap: 14px; margin-top: 28px;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;"><span style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 15px;">6</span><span style="display: flex; gap: 3px;"><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span></span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 8px;"><span style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 15px;">0</span><span style="display: flex; gap: 3px;"><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #e5484d;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span></span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 8px;"><span style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 15px;">0</span><span style="display: flex; gap: 3px;"><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #c8e9ff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span></span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 8px;"><span style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 15px;">0</span><span style="display: flex; gap: 3px;"><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #c8e9ff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #c8e9ff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #fff;"></span></span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 8px;"><span style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 15px;">0</span><span style="display: flex; gap: 3px;"><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #63c0ff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #63c0ff;"></span><span style="width: 9px; height: 9px; border-radius: 5px; box-sizing: border-box; border: 1px solid #3a3a3a; background: #63c0ff;"></span></span></div>
+    <span style="margin-left: auto; width: 68px; height: 68px; border-radius: 34px; border: 1px solid #3a3a3a; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800;">0%</span>
+  </div>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#3a3a3a" stroke-width="1.5" style="margin-top: 22px;" aria-label="Vorlesen" role="img"><path d="M3 8h3l4-3v10l-4-3H3z"></path><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6 6 0 0 1 0 9"></path></svg>
+  <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5;">In diesem Quiz geht es um die Photosynthese. Du zeigst, welche Stoffe und welche Energie Pflanzen dafür brauchen, was sie als Nahrung herstellen und was sie an die Luft abgeben.</p>
+  <h2 style="margin: 32px 0 8px; font-size: 16px; font-weight: 700;">Dokumente</h2>
+  <a href="V5StudentPreview.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 8px 0; color: #3a3a3a; text-decoration: none;">
+          <sc-if value="{{ iconChat }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; color: #3a3a3a;"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4.75 1.75H14L19.25 7V22.25H4.75V1.75Z" fill="#ffffff"/><path d="M14 1.08203L14.1309 1.0957C14.2589 1.12135 14.378 1.18364 14.4717 1.27734L19.7217 6.52734C19.8467 6.65237 19.917 6.82221 19.917 6.99902V22.249C19.917 22.6172 19.6182 22.916 19.25 22.916H4.75C4.38181 22.916 4.08301 22.6172 4.08301 22.249V1.74902C4.08301 1.38083 4.38181 1.08203 4.75 1.08203H14ZM5.41699 21.582H18.583V7.27539L13.7236 2.41602H5.41699V21.582Z" fill="currentColor"/><path d="M14 1.75V7H19.25L14 1.75Z" fill="currentColor"/><path d="M13.7451 1.13465C13.9942 1.03164 14.2811 1.0886 14.4717 1.27918L19.7217 6.52918C19.9123 6.71977 19.9692 7.0067 19.8662 7.25575C19.763 7.50486 19.5196 7.66786 19.25 7.66786H14C13.6318 7.66786 13.333 7.36905 13.333 7.00086V1.75086C13.333 1.48122 13.496 1.23784 13.7451 1.13465ZM14.667 6.33387H17.6396L14.667 3.36121V6.33387Z" fill="currentColor"/><path d="M13.25 17.332C13.6182 17.332 13.917 17.6308 13.917 17.999C13.917 18.3672 13.6182 18.666 13.25 18.666H7.75C7.38181 18.666 7.08301 18.3672 7.08301 17.999C7.08301 17.6308 7.38181 17.332 7.75 17.332H13.25ZM16.25 14.082C16.6182 14.082 16.917 14.3808 16.917 14.749C16.917 15.1172 16.6182 15.416 16.25 15.416H7.75C7.38181 15.416 7.08301 15.1172 7.08301 14.749C7.08301 14.3808 7.38181 14.082 7.75 14.082H16.25ZM16.25 10.832C16.6182 10.832 16.917 11.1308 16.917 11.499C16.917 11.8672 16.6182 12.166 16.25 12.166H7.75C7.38181 12.166 7.08301 11.8672 7.08301 11.499C7.08301 11.1308 7.38181 10.832 7.75 10.832H16.25Z" fill="currentColor"/></svg></span></sc-if>
+          <sc-if value="{{ iconTile }}" hint-placeholder-val="{{ false }}"><img src="/_blob/ad2d8ae83701d8c01368b55d49e3dc66" width="32" height="32" alt="" style="display: block; width: 32px; height: 32px; flex: none;"></sc-if>
+          <sc-if value="{{ iconOutline }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none;"><img src="/_blob/4ba9a6ff21ff3112532bf535658069dc" width="24" height="24" alt="" style="display: block;"></span></sc-if>
+          <sc-if value="{{ iconOld }}" hint-placeholder-val="{{ false }}"><svg width="28" height="34" viewBox="0 0 28 34" fill="none" stroke="#3a3a3a" stroke-width="1.5" aria-hidden="true"><path d="M2 1.5h19l5 5v26H2z"></path><path d="M6 8h14M6 12h14M6 16h14M6 20h14M6 24h10"></path></svg></sc-if>
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column;"><span style="font-size: 16px; font-weight: 500;">Photosynthese.pdf</span><span style="font-size: 11px; color: #858585;">{{ fileMeta }}</span></span>
+          <sc-if value="{{ showDownload }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Download" style="width: 44px; height: 44px; border: none; background: transparent; color: #3a3a3a;"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 2h2v6h3l-4 4-4-4h3z"></path><rect x="3" y="13" width="10" height="1.6"></rect></svg></button></sc-if>
+        </a>
+  <div style="flex: 1 1 auto;"></div>
+  <span aria-label="Hilfe" role="img" style="align-self: flex-end; width: 20px; height: 20px; border-radius: 10px; background: #3a3a3a; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center;">?</span>
+  <div style="display: flex; height: 44px; margin: 16px 0 56px; background: #3a3a3a; color: #fff;"><button type="button" style="flex: 1; border: none; background: transparent; color: #fff; font-size: 15px;">Quiz starten</button><span style="width: 1px; margin: 10px 0; background: #fff;"></span><button type="button" aria-label="Mehr Optionen" style="width: 44px; border: none; background: transparent; color: #fff;">⌄</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fileIcon": {"editor": "enum", "options": ["chat", "tile", "outline", "old"], "default": "chat"}, "showDownload": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dl = this.props.showDownload ?? false;
+    const ic = this.props.fileIcon || 'chat';
+    return { showDownload: dl, fileMeta: dl ? '294 B' : 'Nur ansehen', iconChat: ic === 'chat', iconTile: ic === 'tile', iconOutline: ic === 'outline', iconOld: ic === 'old' };
+  }
+}
+</script>
+</body>
+</html>

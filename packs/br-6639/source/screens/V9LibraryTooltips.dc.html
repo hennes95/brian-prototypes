@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library tooltips</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/brian/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:"Nunito Sans",ui-sans-serif,system-ui,sans-serif;color:#3a3a3a;-webkit-font-smoothing:antialiased;background:#ffffff}
+</style>
+</helmet>
+<div style="padding:40px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <h2 style="margin:0;padding:0;font-size:20px;line-height:1.2;font-weight:700">Info tooltips</h2>
+    <p style="margin:0;max-width:600px;font-size:15px;font-weight:500;line-height:1.4;color:#858585">They open on hover or focus of the Access tag ("Protected" or "Editable") in the Library. Same copy as when publishing, with "You" instead of "They".</p>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-size:15px;font-weight:700">Protected</p><div role="tooltip" style="width:max-content;white-space:nowrap;padding:12px;border-radius:8px;background:#3a3a3a;color:#ffffff;font-size:12px;font-weight:500;line-height:1.4;box-sizing:border-box"><span style="display:block;color:#ffffff">You get a protected copy to teach as it is. Its content can’t be changed.</span><span style="display:flex;flex-direction:column;gap:4px;margin-top:8px"><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#63c0ff;font-weight:800">✓</span><span>You can enroll students and see Analytics</span></span><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#63c0ff;font-weight:800">✓</span><span>You can schedule and hide activities</span></span><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#b1b1b1;font-weight:800">✕</span><span>You can’t edit activities or materials</span></span><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#b1b1b1;font-weight:800">✕</span><span>You can’t duplicate or download it</span></span></span></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-size:15px;font-weight:700">Editable</p><div role="tooltip" style="width:max-content;white-space:nowrap;padding:12px;border-radius:8px;background:#3a3a3a;color:#ffffff;font-size:12px;font-weight:500;line-height:1.4;box-sizing:border-box"><span style="display:block;color:#ffffff">You get your own copy to adapt to your class.</span><span style="display:flex;flex-direction:column;gap:4px;margin-top:8px"><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#63c0ff;font-weight:800">✓</span><span>You can enroll students and see Analytics</span></span><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#63c0ff;font-weight:800">✓</span><span>You can schedule and hide activities</span></span><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#63c0ff;font-weight:800">✓</span><span>You can edit activities and materials</span></span><span style="display:flex;gap:6px"><span style="flex:0 0 14px;color:#63c0ff;font-weight:800">✓</span><span>You can duplicate and download it</span></span></span></div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

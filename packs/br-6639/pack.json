@@ -1,0 +1,16 @@
+{
+ "ticket": "BR-6639",
+ "title": "Publisher Courses",
+ "shell": "feature@1.1.18",
+ "notes": "Desktop pack (like BR-7179 / BR-7272): the final canvas artboards (Claude Design, page \"V9 · Ralph 15.12.\", student screens from V5) loaded as is, each in its own shadow root with the canvas's Teacher Design System bundle. Built by build.py from source/.",
+ "links": {
+  "Ticket": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0",
+  "Design": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9",
+  "Copies": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211",
+  "Feature Workbench": "",
+  "Prototype": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"
+ },
+ "designSystems": [
+  "brian-teacher"
+ ]
+}
