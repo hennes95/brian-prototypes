@@ -11,7 +11,7 @@ const PACK={
   dbDoc:"workbench/br-7272", lsKey:"wb-br7272",
   ui:{sel:{kind:"state",mode:"ov",state:"ov-week"},variant:"ralph",context:"directory"},
   protoStartKind:"ov-week",
-  links:[{"label": "Ticket", "name": "BR-7272 · Analytics across Courses", "url": "https://app.notion.com/p/310fca9f403c80559a63f672d1aa0020"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-7272/flow/"}]    /* from pack.json → links (build.py) */
+  links:[{"label": "Ticket", "name": "BR-7272 · Analytics across Courses", "url": "https://app.notion.com/p/310fca9f403c80559a63f672d1aa0020"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/U6X2sDYNtEyvpD9oa5onsH"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-7272/flow/"}]    /* from pack.json → links (build.py) */
 };
 
 /* ---------- spec ---------- */
