@@ -12,7 +12,7 @@ const PACK={
   dbDoc:"workbench/br-6639", lsKey:"wb-br6639",
   ui:{sel:{kind:"state",mode:"pub",state:"pub-protected"},variant:"v9",context:"teacher"},
   protoStartKind:"set-dl",
-  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261215183910) */
+  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261215184810) */
 };
 
 /* ---------- spec ---------- */
@@ -28,18 +28,16 @@ const DOCS = {
     "<h4>Mentions</h4>" + ul("Only Compendio for now", "Likely interesting for other publishers too") +
     "<h4>Out of scope</h4>" + ul("Screenshot protection", "Paid content, marketplace, self-serve sharing between organisations")),
   rules: imp(ul(
-      ["<b>One noun: course</b>", "Everything in the Library is a course", "When publishing, the author picks whether teachers can edit their copy",
-        ["<b>Editable</b>: teachers get their own copy to adapt"],
-        ["<b>Protected</b>: teachers teach it as it is", "Can: enroll students, see Analytics, schedule and hide activities", "Can't: edit activities or materials, duplicate or download it"]],
-      "<b>No sync:</b> a protected copy doesn't update when the author changes the original",
-      ["<b>Downloads</b>", "New course setting „Students can download files“, for every teacher", "Compendio switches it off in its source course", "Students can still open and view the files (e.g. quiz intro, document preview)"],
-      ["<b>Distribution (V1)</b>", "One organisation per book (Compendio)", "Brian connects the schools' organisations to it by hand"],
-      ["<b>Library</b>", "Column „Editing“: Protected (lock) or Editable", "The Editable tag only shows in the Library, not in your own courses",
-        ["Author line", "Other institutions: organisation (bold) · author", "Your own school: only the author"],
-        ["Filters: educational context, subject, level, search", "Subject and level are inactive until a context is picked", "Only the organisation's own contexts are listed; no country filter", "Organisation with one context: no context filter and no context column"]],
-      ["<b>Preview from the Library</b>", "Bar on top: back to the Library, what you're previewing, „Add to my courses“", "Protected: activities show a lock", "Editable: activities open read-only"],
-      ["<b>Protected course in use</b>", "Tabs: Content · Students · Analytics (no Settings)", "Each activity keeps today's status dropdown", "The lock and „Compendio“ carry through from the Library to the course list"],
-      "<b>Your own shared courses</b> stay as today: author, admins and template administrators edit them in the Library"), "canvas · V9 · 15.12"),
+      ["<b>R1</b> One noun: course", "Everything in the Library is a course", "When publishing, the author picks whether teachers can edit their copy", "<b>Editable</b>: teachers get their own copy to adapt", "<b>Protected</b>: teachers teach it as it is"],
+      ["<b>R2</b> What teachers can do with a protected course", "Can: enroll students, see Analytics, schedule and hide activities", "Can't: edit activities or materials, duplicate or download it"],
+      "<b>R3</b> No sync: a protected copy doesn't update when the author changes the original",
+      ["<b>R4</b> Downloads are a course setting", "„Students can download files“, for every teacher", "Compendio switches it off in its source course", "Students can still open and view the files (e.g. quiz intro, document preview)"],
+      ["<b>R5</b> Distribution (V1)", "One organisation per book (Compendio)", "Brian connects the schools' organisations to it by hand"],
+      ["<b>R6</b> Library table", "Column „Editing“: Protected (lock) or Editable", "The Editable tag only shows in the Library, not in your own courses", ["Author line", "Other institutions: organisation (bold) · author", "Your own school: only the author"]],
+      ["<b>R7</b> Library filters", "Educational context, subject, level, search", "Subject and level are inactive until a context is picked", "Only the organisation's own contexts are listed; no country filter", "Organisation with one context: no context filter and no context column"],
+      ["<b>R8</b> Preview from the Library", "Bar on top: back to the Library, what you're previewing, „Add to my courses“", "Protected: activities show a lock", "Editable: activities open read-only"],
+      ["<b>R9</b> Protected course in use", "Tabs: Content · Students · Analytics (no Settings)", "Each activity keeps today's status dropdown", "The lock and „Compendio“ carry through from the Library to the course list"],
+      "<b>R10</b> Your own shared courses stay as today: author, admins and template administrators edit them in the Library"), "canvas · V9 · 15.12"),
   edges: ul(
     ai("Licence ends: what happens to running protected courses and student data?"),
     ai("Compendio changes the original: copies don't update (no sync), so fixes don't reach schools"),
