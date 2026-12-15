@@ -1,0 +1,13 @@
+{
+  "ticket": "BR-7272",
+  "title": "Analytics across Courses",
+  "shell": "feature@1.1.18",
+  "notes": "Desktop-only pack (like BR-7179): one Teacher web app window (1440×900), the page scrolls inside it. Step 1 (Hannes 14.12.): Ralph's clickable prototype (Claude Design board) loaded as is; restyle to the Teacher Design System later. Built by build.py from source/.",
+  "links": {
+    "Ticket": "https://app.notion.com/p/310fca9f403c80559a63f672d1aa0020",
+    "Prototype": "https://hennes95.github.io/brian-prototypes/br-7272/flow/"
+  },
+  "designSystems": [
+    "brian-teacher"
+  ]
+}

@@ -1,0 +1,74 @@
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:44px 56px 40px;background:#ffffff;font-family:Nunito, Arial, sans-serif;color:#3a3a3a;display:flex;flex-direction:column;gap:18px">
+
+  <div role="banner" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:14px;border-bottom:2px solid #63c0ff">
+    <div style="display:flex;align-items:center;gap:16px">
+      <img src="assets/logo.png" alt="Brian" style="width:44px;height:auto">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <h1 style="margin:0;font-size:30px;font-weight:900;line-height:1.1">Lernstand</h1>
+        <div style="font-size:16px;font-weight:800">Alexandra Brunner · Klasse 2b</div>
+        <div style="font-size:14px;color:#5a5a5a">Zeitraum: 2.–8.11.2026 (KW 45)</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;color:#5a5a5a;text-align:right">
+      <div style="font-weight:800;color:#3a3a3a">Gymnasium am Seefeld</div>
+      <div>Erstellt am 12.11.2026</div>
+      <div>von Martina Huber</div>
+    </div>
+  </div>
+
+  <section style="display:flex;flex-direction:column;gap:6px">
+    <h2 style="margin:0;font-size:16px;font-weight:900">Zusammenfassung</h2>
+    <p style="margin:0;font-size:15px;line-height:1.5">Alexandra hat letzte Woche 6 h 35 min an 6 Tagen gelernt. Mehr als die Hälfte der Zeit ging in Biologie und Mathematik. In Biologie, Geschichte und Deutsch hat Alexandra die Wochenziele erreicht. In Mathematik ist der Einsatz hoch, der Fortschritt aber gering: Der Status steht seit zwei Wochen auf «Tut sich trotz Einsatz schwer». In Französisch waren es nur 5 Minuten; das Wochenziel wurde zum zweiten Mal in Folge verfehlt.</p>
+    <div style="font-size:12px;color:#5a5a5a">Von Brian aus den Lerndaten erstellt und von der Lehrperson geprüft.</div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px">
+    <div style="border:1px solid #d9d9d9;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:12px;font-weight:800;color:#5a5a5a">Lernzeit</div>
+      <div style="font-size:20px;font-weight:900">6 h 35 min</div>
+      <div style="font-size:12px;font-weight:800;color:#1a6fc4">↑ +10 min ggü. vorherige 7 Tage</div>
+    </div>
+    <div style="border:1px solid #d9d9d9;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:12px;font-weight:800;color:#5a5a5a">Aktive Kurse</div>
+      <div style="font-size:20px;font-weight:900">6 von 6</div>
+      <div style="font-size:12px;color:#5a5a5a">mit Lernzeit im Zeitraum</div>
+    </div>
+    <div style="border:1px solid #d9d9d9;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:12px;font-weight:800;color:#5a5a5a">Wochenziele</div>
+      <div style="font-size:20px;font-weight:900">3 von 5</div>
+      <div style="font-size:12px;color:#5a5a5a">Kurse mit erreichtem Wochenziel</div>
+    </div>
+    <div style="border:1px solid #d9d9d9;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:12px;font-weight:800;color:#5a5a5a">Aktive Tage</div>
+      <div style="font-size:20px;font-weight:900">6 von 7</div>
+      <div style="font-size:12px;color:#5a5a5a">Tage mit Lernzeit</div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:6px">
+    <h2 style="margin:0;font-size:16px;font-weight:900">Kurse</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead>
+        <tr style="text-align:left;color:#5a5a5a;font-size:12px">
+          <th style="padding:6px 6px 6px 0;border-bottom:1px solid #9a9a9a;font-weight:800">Kurs</th>
+          <th style="padding:6px;border-bottom:1px solid #9a9a9a;font-weight:800">Status</th>
+          <th style="padding:6px;border-bottom:1px solid #9a9a9a;font-weight:800">Fortschritt</th>
+          <th style="padding:6px;border-bottom:1px solid #9a9a9a;font-weight:800;text-align:right">Lernzeit</th>
+          <th style="padding:6px 0 6px 6px;border-bottom:1px solid #9a9a9a;font-weight:800">Wochenziel</th>
+        </tr>
+      </thead>
+      <tbody>{{pdfRows}}</tbody>
+    </table>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <h2 style="margin:0;font-size:16px;font-weight:900">Lernzeit der letzten 8 Wochen</h2>
+    <div style="display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));gap:14px;align-items:end">{{pdfBars}}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px">{{pdfLegend}}</div>
+  </section>
+
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid #d9d9d9;font-size:12px;color:#5a5a5a;line-height:1.45">
+    <div>Der Status vergleicht das Lernen mit den anderen Lernenden im selben Kurs. Er ist Feedback, keine Bewertung. Der Zuwachs (+ %) gilt jeweils für einen Kurs; Kurse sind unterschiedlich gross, deshalb wird der Fortschritt nicht über Kurse zusammengezählt. Stufen: Einsteiger*in, Aufsteiger*in, Könner*in, Meister*in.</div>
+    <div style="font-weight:800;color:#3a3a3a">Brian – KI-Tutor · brian.study</div>
+  </div>
+</div>
