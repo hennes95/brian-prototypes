@@ -147,10 +147,48 @@
               <sc-if value="{{isCustom}}">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
                   <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#3a3a3a">Von
-                    <input type="date" class="ls-focus" value="{{customFrom}}" min="2026-08-17" max="2026-11-12" onChange="{{setFrom}}" style="min-height:44px;box-sizing:border-box;padding:6px 10px;border:1px solid #cfcfcf;border-radius:8px;font-family:inherit;font-size:15px;color:#3a3a3a">
+                    <span class="ls-cal-wrap" style="position:relative;display:inline-flex">
+                      <button type="button" class="ls-focus" aria-haspopup="dialog" aria-expanded="{{dateFrom.expanded}}" onClick="{{dateFrom.toggle}}" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:6px 12px;border:1px solid {{dateFrom.border}};border-radius:8px;background:#ffffff;font-family:inherit;font-size:15px;font-weight:700;color:#3a3a3a;cursor:pointer">{{dateFrom.text}}
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" style="stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+                      </button>
+                      <sc-if value="{{dateFrom.open}}">
+                        <span role="dialog" aria-label="{{dateFrom.aria}}" style="position:absolute;top:calc(100% + 6px);left:0;z-index:15;width:300px;box-sizing:border-box;padding:12px;border-radius:10px;background:#ffffff;border:1px solid #e0e0e0;box-shadow:0 8px 24px rgba(0,0,0,0.14);display:flex;flex-direction:column;gap:8px;font-weight:400">
+                          <span style="display:flex;align-items:center;justify-content:space-between">
+                            <button type="button" class="ls-focus" aria-label="Vorheriger Monat" onClick="{{dateFrom.prev}}" style="width:32px;height:32px;border:0;border-radius:6px;background:#f4f4f4;cursor:pointer;color:#3a3a3a;opacity:{{dateFrom.prevOp}}">‹</button>
+                            <span style="font-size:15px;font-weight:800">{{dateFrom.month}}</span>
+                            <button type="button" class="ls-focus" aria-label="Nächster Monat" onClick="{{dateFrom.next}}" style="width:32px;height:32px;border:0;border-radius:6px;background:#f4f4f4;cursor:pointer;color:#3a3a3a;opacity:{{dateFrom.nextOp}}">›</button>
+                          </span>
+                          <span style="display:grid;grid-template-columns:repeat(7, 1fr);gap:2px;font-size:12px;font-weight:800;color:#5a5a5a;text-align:center"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></span>
+                          <span style="display:grid;grid-template-columns:repeat(7, 1fr);gap:2px">
+                            <sc-for list="{{dateFrom.days}}" as="dd">
+                              <button type="button" class="ls-focus" aria-label="{{dd.aria}}" onClick="{{dd.pick}}" style="height:34px;border:0;border-radius:6px;font-family:inherit;font-size:14px;font-weight:{{dd.weight}};cursor:{{dd.cursor}};background:{{dd.bg}};color:{{dd.fg}};visibility:{{dd.vis}}">{{dd.label}}</button>
+                            </sc-for>
+                          </span>
+                        </span>
+                      </sc-if>
+                    </span>
                   </label>
                   <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#3a3a3a">Bis
-                    <input type="date" class="ls-focus" value="{{customTo}}" min="2026-08-17" max="2026-11-12" onChange="{{setTo}}" style="min-height:44px;box-sizing:border-box;padding:6px 10px;border:1px solid #cfcfcf;border-radius:8px;font-family:inherit;font-size:15px;color:#3a3a3a">
+                    <span class="ls-cal-wrap" style="position:relative;display:inline-flex">
+                      <button type="button" class="ls-focus" aria-haspopup="dialog" aria-expanded="{{dateTo.expanded}}" onClick="{{dateTo.toggle}}" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:6px 12px;border:1px solid {{dateTo.border}};border-radius:8px;background:#ffffff;font-family:inherit;font-size:15px;font-weight:700;color:#3a3a3a;cursor:pointer">{{dateTo.text}}
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" style="stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+                      </button>
+                      <sc-if value="{{dateTo.open}}">
+                        <span role="dialog" aria-label="{{dateTo.aria}}" style="position:absolute;top:calc(100% + 6px);left:0;z-index:15;width:300px;box-sizing:border-box;padding:12px;border-radius:10px;background:#ffffff;border:1px solid #e0e0e0;box-shadow:0 8px 24px rgba(0,0,0,0.14);display:flex;flex-direction:column;gap:8px;font-weight:400">
+                          <span style="display:flex;align-items:center;justify-content:space-between">
+                            <button type="button" class="ls-focus" aria-label="Vorheriger Monat" onClick="{{dateTo.prev}}" style="width:32px;height:32px;border:0;border-radius:6px;background:#f4f4f4;cursor:pointer;color:#3a3a3a;opacity:{{dateTo.prevOp}}">‹</button>
+                            <span style="font-size:15px;font-weight:800">{{dateTo.month}}</span>
+                            <button type="button" class="ls-focus" aria-label="Nächster Monat" onClick="{{dateTo.next}}" style="width:32px;height:32px;border:0;border-radius:6px;background:#f4f4f4;cursor:pointer;color:#3a3a3a;opacity:{{dateTo.nextOp}}">›</button>
+                          </span>
+                          <span style="display:grid;grid-template-columns:repeat(7, 1fr);gap:2px;font-size:12px;font-weight:800;color:#5a5a5a;text-align:center"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></span>
+                          <span style="display:grid;grid-template-columns:repeat(7, 1fr);gap:2px">
+                            <sc-for list="{{dateTo.days}}" as="dd">
+                              <button type="button" class="ls-focus" aria-label="{{dd.aria}}" onClick="{{dd.pick}}" style="height:34px;border:0;border-radius:6px;font-family:inherit;font-size:14px;font-weight:{{dd.weight}};cursor:{{dd.cursor}};background:{{dd.bg}};color:{{dd.fg}};visibility:{{dd.vis}}">{{dd.label}}</button>
+                            </sc-for>
+                          </span>
+                        </span>
+                      </sc-if>
+                    </span>
                   </label>
                 </div>
               </sc-if>

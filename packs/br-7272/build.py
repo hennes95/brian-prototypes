@@ -4,7 +4,8 @@
     python3 packs/br-7272/build.py
 
 Reads  source/lernstand.tpl.html  (Main.dc.html template; changes: logo asset, PDF link -> data-go, data-sec scroll targets,
-                                   tooltip .open, assistant panel absolute instead of fixed)
+                                   tooltip .open, assistant panel absolute instead of fixed,
+                                   date fields = German date picker instead of native date inputs, Hannes 15.12.)
        source/lernstand.logic.js  (Main.dc.html logic class, as is; unused chart-metric code dropped)
        source/pdf.tpl.html        (Lernstand-PDF.dc.html; rows and bars filled by pack.js from the same values)
        source/pack.src.js         (workbench config, spec, renderer, stage)
@@ -27,7 +28,7 @@ mark = "links:[]    /* filled from pack.json → links below */"
 assert mark in src
 src = src.replace(mark, "links:" + links + "    /* from pack.json → links (build.py) */")
 # the logic class extends DCLogic, which pack.src.js defines: put the class after it
-anchor = "/* ---------- PDF board"
+anchor = "/* ---------- pack: date picker"
 assert anchor in src
 src = src.replace(anchor, logic + "\n" + anchor, 1)
 (here / "pack.js").write_text(
