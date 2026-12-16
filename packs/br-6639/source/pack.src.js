@@ -39,11 +39,7 @@ const DOCS = {
         ["Marker", "Protected tag with a lock", "Publisher name above the course title, e.g. Compendio"],
         "Student side → no marker",
         "Editable tag → Library only"]),
-  edges: ul(
-    ai("Licence ends: what happens to running protected courses and student data?"),
-    ai("Compendio changes the original: copies don't update (no sync), so fixes don't reach schools"),
-    ai("A teacher of a protected course invites a co-teacher: same rights (no edit, no download)"),
-    ai("Course materials of a protected course: hidden from teachers?")),
+  edges: "<ul><li>Compendio changes the original → copies don't update (no sync, R2), fixes don't reach schools (intended)</li><li>Empty Library or no filter results → existing empty states</li></ul><h4>Touchpoints</h4><ul><li>Course list → new Editing column with the Protected tag, organisation · author under the title (R4), screen: Touchpoint · course list</li><li>Duplicate course → not available for protected courses</li><li>Publish to Library from a protected copy → not available</li><li>Teacher Assistant → can't change a protected course</li><li>AI Tutor → uses the files as today</li><li>Preview Course in App → teacher sees the student view, downloads as for students (R3)</li></ul>",
   data: ul(ai("Existing courses: no change (Editable by default)"), ai("New per published course: Editable / Protected")),
   side: ul(ai("None: no notifications, emails or tracking")),
   ds: ul(ai("Tags: Protected (lock) · Editable"), ai("Library table with filters (new layout)")),
@@ -96,6 +92,11 @@ const STATE_DOCS = {
     "Shows: file as today, marked as view only",
     "No download button → R3",
     "Copy: view-only label"),
+  "tp-courselist": ul("Trigger: teacher opens Your Courses",
+    "Shows: course list as today, plus an Editing column",
+    "Protected course → Protected tag in Editing, organisation · author under the title → R4",
+    "Own courses → Editing empty, author as today",
+    "Copy: Editing column header"),
   "stu-doc": ul("Trigger: student opens the file",
     "Shows: document preview as today, no download button → R3")
 };
@@ -112,18 +113,20 @@ const STATES = {
   "pre-protected": { file:"V9PreviewCourse.dc.html" },
   "pre-editable":  { file:"V9PreviewTemplate.dc.html" },
   "use-content":   { file:"V9CourseInUse.dc.html", props:{ showMenu:false } },
+  "tp-courselist": { file:"V9CourseList.dc.html" },
   "stu-quiz":      { file:"V5StudentQuiz.dc.html" },
   "stu-doc":       { file:"V5StudentPreview.dc.html" }
 };
 /* a link to another artboard opens this state */
 const FILE_STATE = { "V9Settings.dc.html":"set-dl", "V9PublishJ.dc.html":"pub-protected", "V9Library.dc.html":"lib-none", "V9LibraryOneContext.dc.html":"lib-one",
-  "V9PreviewCourse.dc.html":"pre-protected", "V9PreviewTemplate.dc.html":"pre-editable", "V9CourseInUse.dc.html":"use-content",
+  "V9PreviewCourse.dc.html":"pre-protected", "V9PreviewTemplate.dc.html":"pre-editable", "V9CourseInUse.dc.html":"use-content", "V9CourseList.dc.html":"tp-courselist",
   "V5StudentQuiz.dc.html":"stu-quiz", "V5StudentPreview.dc.html":"stu-doc" };
 const MODES = [
   { id:"pub", name:"Publisher · settings and publishing", ctx:"teacher", states:[["set-dl","Course settings · downloads"],["pub-protected","Publish · Protected"],["pub-editable","Publish · Editable"],["pub-tips","Publish · tooltips"]] },
   { id:"lib", name:"Teacher · Library", ctx:"teacher", states:[["lib-none","No context picked"],["lib-context","Context picked"],["lib-one","One educational context"],["lib-tips","Editing tags · tooltips"]] },
   { id:"pre", name:"Teacher · preview from the Library", ctx:"teacher", states:[["pre-protected","Protected course"],["pre-editable","Editable course"]] },
   { id:"use", name:"Teacher · protected course in use", ctx:"teacher", states:[["use-content","Content"]] },
+  { id:"tpcl", name:"Touchpoint · course list", ctx:"teacher", states:[["tp-courselist","Course list"]] },
   { id:"stu", name:"Student · files without download", ctx:"student", states:[["stu-quiz","Quiz intro"],["stu-doc","Document preview"]] }
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
