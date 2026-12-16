@@ -20,24 +20,29 @@ const ul = (...items) => `<ul>${items.map(i => Array.isArray(i) ? `<li>${i[0]}<u
 let _p = 0; const ai = t => `<span class="ai" data-p="p${++_p}">${t}</span>`;
 const imp = (h, src) => `<div class="imp" data-src="${src || "ticket · 15.12"}">${h}</div>`;
 const DOCS = {
-  brief: imp("<h4>Problem</h4>" + ul(
-      "Compendio sells learning material and builds a matching course on Brian",
-      "To protect the material, teachers shouldn't be able to access, change or download it",
-      "Today you can always download files in Brian") +
-    "<h4>Goal</h4>" + ul("Publishers can distribute copyrighted material through Brian", "Teachers can use it, but not change anything") +
-    "<h4>Mentions</h4>" + ul("Only Compendio for now", "Likely interesting for other publishers too") +
-    "<h4>Out of scope</h4>" + ul("Screenshot protection", "Paid content, marketplace, self-serve sharing between organisations")),
-  rules: imp(ul(
-      ["<b>R1</b> One noun: course", "Everything in the Library is a course", "When publishing, the author picks whether teachers can edit their copy", "<b>Editable</b>: teachers get their own copy to adapt", "<b>Protected</b>: teachers teach it as it is"],
-      ["<b>R2</b> What teachers can do with a protected course", "Can: enroll students, see Analytics, schedule and hide activities", "Can't: edit activities or materials, duplicate or download it"],
-      "<b>R3</b> No sync: a protected copy doesn't update when the author changes the original",
-      ["<b>R4</b> Downloads are a course setting", "„Students can download files“, for every teacher", "Compendio switches it off in its source course", "Students can still open and view the files (e.g. quiz intro, document preview)"],
-      ["<b>R5</b> Distribution (V1)", "One organisation per book (Compendio)", "Brian connects the schools' organisations to it by hand"],
-      ["<b>R6</b> Library table", "Column „Editing“: Protected (lock) or Editable", "The Editable tag only shows in the Library, not in your own courses", ["Author line", "Other institutions: organisation (bold) · author", "Your own school: only the author"]],
-      ["<b>R7</b> Library filters", "Educational context, subject, level, search", "Subject and level are inactive until a context is picked", "Only the organisation's own contexts are listed; no country filter", "Organisation with one context: no context filter and no context column"],
-      ["<b>R8</b> Preview from the Library", "Bar on top: back to the Library, what you're previewing, „Add to my courses“", "Protected: activities show a lock", "Editable: activities open read-only"],
-      ["<b>R9</b> Protected course in use", "Tabs: Content · Students · Analytics (no Settings)", "Each activity keeps today's status dropdown", "The lock and „Compendio“ carry through from the Library to the course list"],
-      "<b>R10</b> Your own shared courses stay as today: author, admins and template administrators edit them in the Library"), "canvas · V9 · 15.12"),
+  brief: "<h4>Problem</h4>" + ul(
+      "Publishers (first: Compendio) sell learning material and build a matching course on Brian",
+      "Today every teacher who gets a course can see, change and download its material",
+      "The material is paid and copyrighted → Compendio won't distribute it without protection",
+      'Evidence: <a href="https://app.notion.com/p/3e6fca9f403c807cbd71c78de000eb09" target="_blank">Workshop with Compendio</a>') +
+    "<h4>Goal</h4>" + ul("Publishers distribute copyrighted courses through Brian", "Teachers teach with them without seeing, changing or downloading the material") +
+    "<h4>Scope</h4>" + ul("Teacher web app: settings, publishing, Library, preview, protected course in use", "Student app: files without download", "First publisher: Compendio", "Distribution V1: one organisation per book, connected to schools by Brian by hand") +
+    "<h4>Out of scope</h4>" + ul("Screenshot protection", "Paid content and marketplace", "Self-serve sharing between organisations", "Sync between original and copies"),
+  rules: ul(
+      ["<b>R1</b> One noun: course. Everything in the Library is a course, and the author decides whether teachers can edit their copy",
+        ["Editable", "Teachers: get their own copy to adapt", "Material: can be seen, edited, duplicated and downloaded"],
+        ["Protected", "Teachers: teach it as it is", "Material: can't be seen, edited, duplicated or downloaded"],
+        ["Both", "Enroll students", "See Analytics", "Schedule and hide activities"]],
+      "<b>R2</b> No sync. A protected copy stays as it was added, even when the author changes the original",
+      ["<b>R3</b> Downloads are a course setting. Every teacher decides whether students can download the course's files",
+        "Downloads off → the download button is hidden on the student side, e.g. quiz intro, document preview",
+        "Downloads off → students can still open and view the files",
+        "Protected copy → keeps the original's setting, teachers can't change it"],
+      ["<b>R4</b> Protected marker. On the teacher side, a protected course shows it's protected wherever it appears",
+        ["Places", "Publish dialog", "Library", "Library preview", "Course list", "Course header"],
+        ["Marker", "Protected tag with a lock", "Publisher name above the course title, e.g. Compendio"],
+        "Student side → no marker",
+        "Editable tag → Library only"]),
   edges: ul(
     ai("Licence ends: what happens to running protected courses and student data?"),
     ai("Compendio changes the original: copies don't update (no sync), so fixes don't reach schools"),
