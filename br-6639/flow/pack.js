@@ -12,7 +12,7 @@ const PACK={
   dbDoc:"workbench/br-6639", lsKey:"wb-br6639",
   ui:{sel:{kind:"state",mode:"pub",state:"pub-protected"},variant:"v9",context:"teacher"},
   protoStartKind:"set-dl",
-  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261216173605) */
+  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261216174324) */
 };
 
 /* ---------- spec ---------- */

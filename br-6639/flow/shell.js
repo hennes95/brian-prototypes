@@ -47,7 +47,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.20"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.21"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 /* 1.1.19: edits to the pack's spec text reach the database (Hannes 16.12., BR-6639). Claude working inside the page edits the
    spec in pack.js (DEFAULT), but the stored spec always wins on load, so such an edit showed and then jumped back.
@@ -805,6 +805,9 @@ function openThread(sp){
   ui._draft=thDrafts(); if(ui._draft[id]){ inp.value=ui._draft[id]; setTimeout(grow,0); }
   inp.addEventListener("input",()=>{ ui._draft[id]=inp.value; thDraftsSave(); });
   inp.addEventListener("input",()=>{ if(inp.value.trim()) thSeen(sp); });
+  /* 1.1.21: Send is only active once something is typed (Hannes 16.12.) */
+  const sendBtn=pop.querySelector("[data-send]"), sendSync=()=>{ sendBtn.disabled=!inp.value.trim(); };
+  inp.addEventListener("input",sendSync); setTimeout(sendSync,0);
   const send=()=>{ const v=inp.value.trim(); if(!v) return; const T=thAll(); T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; T[id].text=prText(sp); delete ui._draft[id]; thDraftsSave(); thSeen(sp); save(); placeAiCtl(); updateCounters(); openThread(sp); };
   inp.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); e.stopPropagation(); send(); } });
   const step=d=>{ const a=prHeads(sc); if(!a.length){ thClose(); return; } const j=(a.indexOf(sp)+d+a.length)%a.length; a[j].scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>openThread(a[j]),250); };
