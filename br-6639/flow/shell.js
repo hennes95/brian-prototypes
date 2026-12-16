@@ -5,6 +5,10 @@ document.title=PACK.id+" Feature Workbench"; /* 1.1.11: "Open prototype" always 
   document.getElementById("b-proto").href = self ? location.href.split("#")[0]+"#prototype" : u;
   if(self) console.warn("PACK.protoUrl is not a hosted prototype: run tools/phone_build.py and set protoUrl to the GitHub Pages URL"); })();
 let S=structuredClone(DEFAULT);
+/* 1.1.20: no own comment layer any more (Hannes 16.12.). Comments go through Claude's artifact comments; Agentation, the
+   💬 Comment button and screen / spec pins are off. Stored notes stay in the database untouched, they're just not shown or counted.
+   Claude's proposal threads (✓ ✕ ↩) stay. */
+const COMMENTS_OFF=true;
 const ui=Object.assign({sb:true,live:{}},structuredClone(PACK.ui));
 
 /* ================= persistence ================= */
@@ -43,7 +47,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.19"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.20"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 /* 1.1.19: edits to the pack's spec text reach the database (Hannes 16.12., BR-6639). Claude working inside the page edits the
    spec in pack.js (DEFAULT), but the stored spec always wins on load, so such an edit showed and then jumped back.
@@ -172,7 +176,7 @@ stageEl.addEventListener("click",e=>{
     const d=popAt(e.clientX,e.clientY,`<div>${esc(p.text)}</div><div class="row"><span>for Claude · ${esc(curState().name)}${p.target&&(p.target.label||p.target.text)?" · "+esc((p.target.label||p.target.text).slice(0,40)):""}</span><button data-del="${p.id}">Delete</button></div>`);
     d.querySelector("[data-del]").addEventListener("click",()=>{ S.pins=S.pins.filter(x=>x.id!==p.id); save(); d.remove(); renderStage(); }); return; }
   const ph=e.target.closest(".phone");
-  if(!ph||!(ui.commenting||(e.altKey&&!window.USE_AGT))){ if(!e.target.closest(".cpop")) document.querySelector(".cpop")?.remove(); return; }
+  if(!ph||!(!COMMENTS_OFF&&(ui.commenting||(e.altKey&&!window.USE_AGT)))){ if(!e.target.closest(".cpop")) document.querySelector(".cpop")?.remove(); return; }
   e.stopPropagation(); e.preventDefault();
   const r=ph.getBoundingClientRect(); const x=Math.round((e.clientX-r.left)/ui.scale), y=Math.round((e.clientY-r.top)/ui.scale);
   const hit=document.elementsFromPoint(e.clientX,e.clientY).find(n=>ph.contains(n)&&n!==ph&&!n.closest(".cpop"));
@@ -196,14 +200,14 @@ function renderDocPins(){ document.querySelectorAll(".dpin").forEach(n=>n.remove
   const btn=document.createElement("button"); btn.className="cpin dpin"; btn.dataset.dpin=p.id; btn.style.left=p.dx+"px"; btn.style.top=top+"px"; btn.title=p.text; btn.textContent=i+1; sec.appendChild(btn); }); }
 { const _rd=renderDoc; renderDoc=function(...a){ const r=_rd.apply(this,a); requestAnimationFrame(renderDocPins); return r; }; }
 let dpinT=null; document.addEventListener("input",e=>{ if(e.target.closest&&e.target.closest(".ed")){ clearTimeout(dpinT); dpinT=setTimeout(renderDocPins,300); } });
-document.addEventListener("mousedown",e=>{ if((ui.commenting||(e.altKey&&!window.USE_AGT))&&e.target.closest&&e.target.closest("#edscroll .dsec")&&!e.target.closest(".dpin")) e.preventDefault(); },true);
+document.addEventListener("mousedown",e=>{ if((!COMMENTS_OFF&&(ui.commenting||(e.altKey&&!window.USE_AGT)))&&e.target.closest&&e.target.closest("#edscroll .dsec")&&!e.target.closest(".dpin")) e.preventDefault(); },true);
 document.addEventListener("click",e=>{
   const dp=e.target.closest&&e.target.closest(".dpin");
   if(dp){ e.preventDefault(); e.stopPropagation(); const p=(S.docpins||[]).find(x=>x.id===dp.dataset.dpin); if(!p) return;
     const d=docPop(e.clientX,e.clientY,`<div>${esc(p.text)}</div><div class="row"><span>for Claude · spec</span><button data-del>Delete</button></div>`);
     d.querySelector("[data-del]").addEventListener("click",()=>{ S.docpins=S.docpins.filter(x=>x.id!==p.id); save(); d.remove(); renderDocPins(); }); return; }
   const sec=e.target.closest&&e.target.closest("#edscroll .dsec");
-  if(!sec||!(ui.commenting||(e.altKey&&!window.USE_AGT))){ if(!(e.target.closest&&e.target.closest(".cpop"))&&!(e.target.closest&&e.target.closest(".phone"))) document.querySelector(".cpop.fixed")?.remove(); return; }
+  if(!sec||!(!COMMENTS_OFF&&(ui.commenting||(e.altKey&&!window.USE_AGT)))){ if(!(e.target.closest&&e.target.closest(".cpop"))&&!(e.target.closest&&e.target.closest(".phone"))) document.querySelector(".cpop.fixed")?.remove(); return; }
   e.preventDefault(); e.stopPropagation();
   const sr=sec.getBoundingClientRect(), b=blockAt(e.target,sec); const dx=Math.round(e.clientX-sr.left), y=Math.round(e.clientY-sr.top);
   const anchor=b?b.textContent.trim().slice(0,40):""; const dy=b?Math.round(e.clientY-b.getBoundingClientRect().top):0;
@@ -221,12 +225,12 @@ document.addEventListener("animationend",e=>{ if(e.target.classList&&e.target.cl
 function agtActive(){ const g=document.querySelector('[data-feedback-toolbar] [class*="toggleGlyph"]'); return !!g&&g.getAttribute("data-active")==="true"; }
 function agtShow(){ if(!window.USE_AGT||agtActive()) return; document.dispatchEvent(new KeyboardEvent("keydown",{key:"F",code:"KeyF",ctrlKey:true,shiftKey:true,bubbles:true,cancelable:true})); }
 let cntCi=-1, cntAi=-1;
-function allComments(){ const scr=(S.pins||[]).map(p=>({kind:"screen",p})), doc=(S.docpins||[]).map(p=>({kind:"doc",p})), agt=(S.agt||[]).filter(a=>a.status!=="resolved").map(p=>({kind:"agt",p})); return [...doc,...scr,...agt]; }
+function allComments(){ if(COMMENTS_OFF) return []; const scr=(S.pins||[]).map(p=>({kind:"screen",p})), doc=(S.docpins||[]).map(p=>({kind:"doc",p})), agt=(S.agt||[]).filter(a=>a.status!=="resolved").map(p=>({kind:"agt",p})); return [...doc,...scr,...agt]; }
 function updateCounters(){ const c=$("#cntC"), a=$("#cntA"); if(!c||!a) return; const nc=allComments().length+document.querySelectorAll("#edscroll mark.ask").length+thWaiting(), na=prHeads().length;
   c.textContent=nc; c.hidden=!nc; const nu=thUnread().length; a.textContent=nu||na; a.hidden=!na; a.classList.toggle("out",!nu); a.classList.toggle("unread",!!nu); a.title=nu?`${nu} unread proposal${nu>1?"s":""}: click for the next one`:`${na} open proposal${na>1?"s":""} (all read): click to step through`; try{ updTpBadges(); placeAgtDots(); }catch(e){} }
 /* comments per touchpoint: yellow number on each chip + yellow dots on the phone, anchored to the commented element */
 function tpModes(t){ if(!t||!t.ctx) return []; return S.modes.filter(m=>{ const pm=(typeof MODES!=="undefined"?MODES:[]).find(x=>x.id===m.id); return (m.ctx||(pm&&pm.ctx))===t.ctx; }); }
-function tpComments(ctx){ return [...(S.agt||[]).filter(a=>a.status!=="resolved"&&a.where==="phone"&&(a.ctx||"tutor")===ctx).map(p=>({kind:"agt",p})),...(S.pins||[]).filter(p=>(p.ctx||"tutor")===ctx).map(p=>({kind:"screen",p}))]; }
+function tpComments(ctx){ if(COMMENTS_OFF) return []; return [...(S.agt||[]).filter(a=>a.status!=="resolved"&&a.where==="phone"&&(a.ctx||"tutor")===ctx).map(p=>({kind:"agt",p})),...(S.pins||[]).filter(p=>(p.ctx||"tutor")===ctx).map(p=>({kind:"screen",p}))]; }
 function updTpBadges(){ const box=document.getElementById("tpchips"); if(!box) return; box.querySelectorAll("button[data-c]").forEach(b=>{ const t=CONTEXTS.find(c=>c.id===b.dataset.c); const n=t&&t.ctx?tpComments(t.ctx).length:0; let i=b.querySelector(".cb"); if(!n){ if(i) i.remove(); return; } if(!i){ i=document.createElement("i"); i.className="cb"; b.appendChild(i); } i.textContent=n; i.title=n+" open comment"+(n>1?"s":"")+" on this touchpoint"; }); }
 /* 1.0.3: Agentation draws its own (yellow) markers, so the shell no longer draws dots on the screen */
 function placeAgtDots(){ const L0=document.getElementById("agtdots"); if(L0) L0.remove(); }

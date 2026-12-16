@@ -1,6 +1,9 @@
 # Feature workbench shell: changelog
 
 
+## 1.1.20 (16.12.26)
+- No own comment layer any more: Agentation (toolbar, markers), the 💬 Comment button, Option+click and the screen / spec pins are off. Comments go through Claude's artifact comments, which reach Claude right away (and Claude's new comment icon covered the Agentation button anyway). Stored notes stay in the database untouched; they're no longer shown or counted. Claude's proposal threads (✓ ✕ ↩) stay. (Hannes 16.12., BR-6639; Gaps & Issues "Agentation removed: review after first uses")
+
 ## 1.1.19 (16.12.26)
 - Edits to the pack's spec text reach the database. Claude working inside the page edits the spec in `pack.js`, but the stored spec always won on load, so the edit showed and then jumped back. The database now keeps the pack text it last took over (`packBase`); on load, every field whose pack text changed since then is taken over if nobody edited it in the workbench meanwhile. If both changed, the workbench text stays and the console names the field. Fields: Brief, Solution and the other sections, mode names, state names and specs. (Hannes 16.12., BR-6639; Gaps & Issues "In-page edits jump back")
 
