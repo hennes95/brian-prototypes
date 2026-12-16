@@ -12,7 +12,7 @@ const PACK={
   dbDoc:"workbench/br-6639", lsKey:"wb-br6639",
   ui:{sel:{kind:"state",mode:"pub",state:"pub-protected"},variant:"v9",context:"teacher"},
   protoStartKind:"set-dl",
-  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261216125102) */
+  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261216130126) */
 };
 
 /* ---------- spec ---------- */
@@ -29,7 +29,7 @@ const DOCS = {
     "<h4>Scope</h4>" + ul("Teacher web app: settings, publishing, Library, preview, protected course in use", "Student app: files without download", "First publisher: Compendio", "Distribution V1: one organisation per book, connected to schools by Brian by hand") +
     "<h4>Out of scope</h4>" + ul("Screenshot protection", "Paid content and marketplace", "Self-serve sharing between organisations", "Sync between original and copies"),
   rules: ul(
-      ["<b>R1</b> One noun: course. Everything in the Library is a course, and the author decides whether teachers can edit their copy",
+      ["<b>R1</b> Everything in the Library is a course, and the author decides whether teachers can edit their copy",
         ["Editable", "Teachers: get their own copy to adapt", "Material: can be seen, edited, duplicated and downloaded"],
         ["Protected", "Teachers: teach it as it is", "Material: can't be seen, edited, duplicated or downloaded"],
         ["Both", "Enroll students", "See Analytics", "Schedule and hide activities"]],
@@ -56,19 +56,52 @@ const DOCS = {
     ai("Should the Library show more clearly which courses are yours?"))
 };
 const STATE_DOCS = {
-  "set-dl": ul("Course settings with the new toggle „Students can download files“", "Highlighted: what this ticket changes"),
-  "pub-protected": ul("Publish to Library: Protected picked", "Mini preview: course header with the Protected tag, activities locked"),
-  "pub-editable": ul("Publish to Library: Editable picked"),
-  "pub-tips": ul("Info tooltips next to Protected / Editable"),
-  "lib-none": ul("No context picked: subject and level inactive"),
-  "lib-context": ul("Context picked: subject and level active"),
-  "lib-one": ul("Organisation with one educational context"),
-  "lib-tips": ul("Tooltips on the Editing tags"),
-  "pre-protected": ul("Activities locked", "„Add to my courses“ → the protected course in use"),
-  "pre-editable": ul("Activities open read-only"),
-  "use-content": ul("Content tab with today's status dropdown per activity"),
-  "stu-quiz": ul("File shows „Nur ansehen“, no download button"),
-  "stu-doc": ul("Preview without download button")
+  "set-dl": ul("Trigger: author opens the course's Settings",
+    "Shows: new switch for student downloads under „For students“",
+    "Behaviour → R3, default on",
+    "Copy: switch label and help text"),
+  "pub-protected": ul("Trigger: Publish to Library in Settings",
+    "Shows: two options, each with a mini preview of the course and an info icon",
+    ["Mini preview", "Protected → Protected tag, activities locked (R4)", "Editable → activities open"],
+    "Pick an option, then Publish → course appears in the Library → R4",
+    "Copy: dialog title, option titles and descriptions, Publish button"),
+  "pub-editable": ul("Like Publish · Protected, with Editable picked"),
+  "pub-tips": ul("Trigger: hover or focus on an option's info icon",
+    "Shows: what teachers can and can't do with that option → R1",
+    "Copy: lead line and ✓ / ✕ rows per option"),
+  "lib-none": ul("Trigger: teacher opens the Library",
+    ["Shows: table per course", "Name with source line", "Educational context", "Subject", "Level", "Editing tag"],
+    ["Source line", "Other organisation → organisation · author", "Same organisation → author only"],
+    ["Filters", "Educational context", "Subject", "Level", "Search"],
+    "No context picked → subject and level inactive",
+    "Row → Library preview",
+    "Copy: Editing column, filter placeholders"),
+  "lib-context": ul("Context picked → subject and level active"),
+  "lib-one": ul("Organisation with one educational context → no context filter, no context column",
+    "Only the organisation's own contexts are listed, no country"),
+  "lib-tips": ul("Trigger: hover or focus on an Editing tag",
+    "Shows: what you can and can't do with that course → R1",
+    "Copy: Protected and Editable tags, lead line and ✓ / ✕ rows (same as publishing, with „you“)"),
+  "pre-protected": ul("Trigger: teacher opens a row in the Library",
+    ["Shows", "Bar on top: back to the Library, what's being previewed, add to my courses", "Course header → R4", "Units and activities"],
+    "Protected → activities locked, no tabs",
+    "Add to my courses → copy in the course list, opens the protected course in use",
+    "Copy: bar sentence, Back to Library, Add to my courses"),
+  "pre-editable": ul("Like Library preview · Protected, with",
+    "Activities open read-only",
+    "Tabs: Content, Course materials",
+    "Copy: bar sentence for editable courses"),
+  "use-content": ul("Trigger: teacher opens the added protected course",
+    ["Shows: tabs", "Content", "Students", "Analytics"],
+    "No Settings and no Course materials tab → R1",
+    "Activities: status dropdown as today, only schedule and hide → R1",
+    "Header → R4"),
+  "stu-quiz": ul("Trigger: student opens a quiz intro with an attached file in a course with downloads off",
+    "Shows: file as today, marked as view only",
+    "No download button → R3",
+    "Copy: view-only label"),
+  "stu-doc": ul("Trigger: student opens the file",
+    "Shows: document preview as today, no download button → R3")
 };
 /* each workbench state = one artboard + its tweak values */
 const STATES = {
