@@ -12,7 +12,7 @@ const PACK={
   dbDoc:"workbench/br-6639", lsKey:"wb-br6639",
   ui:{sel:{kind:"state",mode:"pub",state:"pub-protected"},variant:"v9",context:"teacher"},
   protoStartKind:"set-dl",
-  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261216130126) */
+  links:[{"label": "Ticket", "name": "BR-6639 · Publisher Courses", "url": "https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0"}, {"label": "Design", "name": "Design canvas · V9", "url": "https://claude.ai/code/artifact/06b316d8-c2a4-4f08-9ecb-80e8a14de39f#page-v9"}, {"label": "Copies", "name": "Copies BR-6639", "url": "https://app.notion.com/p/3ecfca9f403c806485d9c50da6011211"}, {"label": "Feature Workbench", "name": "Feature Workbench", "url": "https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x"}, {"label": "Prototype", "name": "Prototype (browser)", "url": "https://hennes95.github.io/brian-prototypes/br-6639/flow/"}]    /* from pack.json → links (build.py?v=20261216131257) */
 };
 
 /* ---------- spec ---------- */
@@ -63,15 +63,15 @@ const STATE_DOCS = {
   "pub-protected": ul("Trigger: Publish to Library in Settings",
     "Shows: two options, each with a mini preview of the course and an info icon",
     ["Mini preview", "Protected → Protected tag, activities locked (R4)", "Editable → activities open"],
-    "Pick an option, then Publish → course appears in the Library → R4",
+    "Publish → as today (the course appears in the Library), with the picked option → R1, R4",
     "Copy: dialog title, option titles and descriptions, Publish button"),
   "pub-editable": ul("Like Publish · Protected, with Editable picked"),
   "pub-tips": ul("Trigger: hover or focus on an option's info icon",
     "Shows: what teachers can and can't do with that option → R1",
     "Copy: lead line and ✓ / ✕ rows per option"),
   "lib-none": ul("Trigger: teacher opens the Library",
-    ["Shows: table per course", "Name with source line", "Educational context", "Subject", "Level", "Editing tag"],
-    ["Source line", "Other organisation → organisation · author", "Same organisation → author only"],
+    ["Shows: table per course", "Name with organisation and author name", "Educational context", "Subject", "Level", "Editing tag"],
+    ["Organisation and author", "Other organisation → organisation · author", "Same organisation → author only"],
     ["Filters", "Educational context", "Subject", "Level", "Search"],
     "No context picked → subject and level inactive",
     "Row → Library preview",
@@ -124,7 +124,7 @@ const FILE_STATE = { "V9Settings.dc.html":"set-dl", "V9PublishJ.dc.html":"pub-pr
   "V9PreviewCourse.dc.html":"pre-protected", "V9PreviewTemplate.dc.html":"pre-editable", "V9CourseInUse.dc.html":"use-content",
   "V5StudentQuiz.dc.html":"stu-quiz", "V5StudentPreview.dc.html":"stu-doc" };
 const MODES = [
-  { id:"pub", name:"Compendio · settings and publishing", ctx:"teacher", states:[["set-dl","Course settings · downloads"],["pub-protected","Publish · Protected"],["pub-editable","Publish · Editable"],["pub-tips","Publish · tooltips"]] },
+  { id:"pub", name:"Publisher · settings and publishing", ctx:"teacher", states:[["set-dl","Course settings · downloads"],["pub-protected","Publish · Protected"],["pub-editable","Publish · Editable"],["pub-tips","Publish · tooltips"]] },
   { id:"lib", name:"Teacher · Library", ctx:"teacher", states:[["lib-none","No context picked"],["lib-context","Context picked"],["lib-one","One educational context"],["lib-tips","Editing tags · tooltips"]] },
   { id:"pre", name:"Teacher · preview from the Library", ctx:"teacher", states:[["pre-protected","Protected course"],["pre-editable","Editable course"]] },
   { id:"use", name:"Teacher · protected course in use", ctx:"teacher", states:[["use-content","Content"]] },

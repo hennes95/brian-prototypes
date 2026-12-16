@@ -43,8 +43,25 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.18"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.19"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
+/* 1.1.19: edits to the pack's spec text reach the database (Hannes 16.12., BR-6639). Claude working inside the page edits the
+   spec in pack.js (DEFAULT), but the stored spec always wins on load, so such an edit showed and then jumped back.
+   The database keeps the pack text it last absorbed (packBase). On load, a field whose pack text changed since packBase is taken
+   over when the stored text still equals packBase (nobody edited it since); if both changed, the stored text stays and the sync
+   status names the field. Fields: docs.*, mode name, state name and doc. */
+function adoptPackEdits(d){
+  const P=structuredClone(DEFAULT), pb=d.packBase, out={changed:false,conflicts:[]};
+  if(!pb){ d.packBase=P; out.changed=true; return out; }
+  const take=(nv,ov,cv,apply,label)=>{ if(nv===undefined||jeq(nv,ov)) return; if(cv===undefined||jeq(cv,ov)){ apply(structuredClone(nv)); out.changed=true; } else if(!jeq(cv,nv)) out.conflicts.push(label); };
+  d.docs=d.docs||{};
+  for(const k of Object.keys(P.docs||{})) take(P.docs[k],(pb.docs||{})[k],d.docs[k],v=>{ d.docs[k]=v; },k);
+  for(const pm of P.modes||[]){ const dm=(d.modes||[]).find(m=>m.id===pm.id), bm=(pb.modes||[]).find(m=>m.id===pm.id); if(!dm||!bm) continue;
+    take(pm.name,bm.name,dm.name,v=>{ dm.name=v; },pm.id);
+    for(const ps of pm.states||[]){ const ds=(dm.states||[]).find(x=>x.id===ps.id), bs=(bm.states||[]).find(x=>x.id===ps.id); if(!ds||!bs) continue;
+      for(const f of ["name","doc"]) take(ps[f],bs[f],ds[f],v=>{ ds[f]=v; },ps.id+"."+f); } }
+  if(!jeq(pb,P)){ d.packBase=P; out.changed=true; }
+  return out; }
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
 async function initDb(){
@@ -57,9 +74,12 @@ async function initDb(){
     const doc=db.doc(PACK.dbDoc);
     const guard=setTimeout(()=>setSync("offline · local"),10000);
     let d=unwrap(await doc.get());
-    if(!valid(d)){ const old=PACK.legacyDbDoc?unwrap(await db.doc(PACK.legacyDbDoc).get()):null; d=typeof migrate==="function"?migrate(old):structuredClone(DEFAULT); S=d; DOC=doc; flush(); }
+    if(!valid(d)){ const old=PACK.legacyDbDoc?unwrap(await db.doc(PACK.legacyDbDoc).get()):null; d=typeof migrate==="function"?migrate(old):structuredClone(DEFAULT); d.packBase=structuredClone(DEFAULT); S=d; DOC=doc; flush(); }
     else { S=structuredClone(d); DOC=doc; }
     base=structuredClone(S);
+    const pk=adoptPackEdits(S); /* 1.1.19: base stays the stored version, so the save writes only what was taken over */
+    if(pk.changed) flush();
+    if(pk.conflicts.length) console.warn("pack edits not taken over (edited in the workbench too):",pk.conflicts);
     try{ await db.doc("history/pre-unified-doc").get().then(async x=>{ if(!unwrap(x)) await db.doc("history/pre-unified-doc").set({at:new Date().toISOString(),data:JSON.parse(JSON.stringify(d))}); }); }catch(e){}
     clearTimeout(guard); render(true); setSync("saved"); if(typeof loadPreviews==="function"){ try{ loadPreviews(); }catch(e){ console.warn("loadPreviews",e); } }
     try{ DOC.onSnapshot(snap=>{ const r=unwrap(snap); if(!valid(r)||r.updated===lastSaved) return;

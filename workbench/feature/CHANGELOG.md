@@ -1,6 +1,9 @@
 # Feature workbench shell: changelog
 
 
+## 1.1.19 (16.12.26)
+- Edits to the pack's spec text reach the database. Claude working inside the page edits the spec in `pack.js`, but the stored spec always won on load, so the edit showed and then jumped back. The database now keeps the pack text it last took over (`packBase`); on load, every field whose pack text changed since then is taken over if nobody edited it in the workbench meanwhile. If both changed, the workbench text stays and the console names the field. Fields: Brief, Solution and the other sections, mode names, state names and specs. (Hannes 16.12., BR-6639; Gaps & Issues "In-page edits jump back")
+
 ## 1.1.18 (11.12.26)
 - A touchpoint chip scrolls the spec to the first screen of that touchpoint (the mode whose `ctx` matches the chip), not to the touchpoint's notes under Edges; falls back to the notes when the touchpoint has no screens. The offset is measured on screen, so it can't land in the wrong place. (Hannes 11.12., BR-6891; Gaps & Issues "Touchpoint chip scrolls the spec to the wrong place")
 
