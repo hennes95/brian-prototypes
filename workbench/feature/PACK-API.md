@@ -49,7 +49,7 @@ UI updates: `renderLeft()`, `renderHeader()`, `renderMinimap()`, `markActive()`,
 - `<div class="imp" data-src="ticket · 19.11">…</div>`: text imported from a source Hannes wrote (Notion ticket, backup). One block per section, kept or dropped as a whole (same ✓ ✕ ↩ as suggestions from 1.0.10, always visible). Never blue.
 
 ## Spec structure (shell 1.1.5+) = the Notion ticket
-Brief (Problem · Goal · Scope · Out of scope) → Solution (global rules, modes → states) → Edge cases & touchpoints → Side effects (effects on existing data; notifications, emails & tracking) → Implementation (links, design system changes) → Open questions.
+Sections, their order and how they're written (incl. rule vs. state): Notion "Ticket writing guidelines" → Structure, https://app.notion.com/p/425fca9f403c815dbce5ccc7fb039138. Single source; don't copy it here.
 The ticket preview, `tools/export_handoff.py` and the Notion ticket after handover use exactly these sections in this order.
 
 ## Animations per section (1.1.12)
