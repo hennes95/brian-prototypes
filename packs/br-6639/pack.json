@@ -12,5 +12,6 @@
  },
  "designSystems": [
   "brian-teacher"
- ]
+ ],
+ "handover": "Tag Ralph in the handover comment: effects on existing data (existing Library courses become Editable, existing courses keep downloads on) need his OK (Hannes 16.12.)"
 }
