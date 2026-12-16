@@ -63,7 +63,7 @@ const STATE_DOCS = {
   "pub-protected": ul("Trigger: Publish to Library in Settings",
     "Shows: two options, each with a mini preview of the course and an info icon",
     ["Mini preview", "Protected → Protected tag, activities locked (R4)", "Editable → activities open"],
-    "Pick an option, then Publish → course appears in the Library → R4",
+    "Publish → as today (the course appears in the Library), with the picked option → R1, R4",
     "Copy: dialog title, option titles and descriptions, Publish button"),
   "pub-editable": ul("Like Publish · Protected, with Editable picked"),
   "pub-tips": ul("Trigger: hover or focus on an option's info icon",
@@ -124,7 +124,7 @@ const FILE_STATE = { "V9Settings.dc.html":"set-dl", "V9PublishJ.dc.html":"pub-pr
   "V9PreviewCourse.dc.html":"pre-protected", "V9PreviewTemplate.dc.html":"pre-editable", "V9CourseInUse.dc.html":"use-content",
   "V5StudentQuiz.dc.html":"stu-quiz", "V5StudentPreview.dc.html":"stu-doc" };
 const MODES = [
-  { id:"pub", name:"Compendio · settings and publishing", ctx:"teacher", states:[["set-dl","Course settings · downloads"],["pub-protected","Publish · Protected"],["pub-editable","Publish · Editable"],["pub-tips","Publish · tooltips"]] },
+  { id:"pub", name:"Publisher · settings and publishing", ctx:"teacher", states:[["set-dl","Course settings · downloads"],["pub-protected","Publish · Protected"],["pub-editable","Publish · Editable"],["pub-tips","Publish · tooltips"]] },
   { id:"lib", name:"Teacher · Library", ctx:"teacher", states:[["lib-none","No context picked"],["lib-context","Context picked"],["lib-one","One educational context"],["lib-tips","Editing tags · tooltips"]] },
   { id:"pre", name:"Teacher · preview from the Library", ctx:"teacher", states:[["pre-protected","Protected course"],["pre-editable","Editable course"]] },
   { id:"use", name:"Teacher · protected course in use", ctx:"teacher", states:[["use-content","Content"]] },
