@@ -257,6 +257,18 @@ function mountLernstand(ph, st){
   const sc = root.querySelector(".dcscroll");
   DC.mount(L.comp, SCREEN.tpl, root.querySelector(".dcbody"));
   sc.addEventListener("scroll", () => { L.scroll = sc.scrollTop; }, { passive:true });
+  /* tooltips a state shows open (.tipw.open) lift out of the table like hovered ones, so the course table never clips them; near the bottom they open upwards */
+  const pinOpen = () => { const pw = document.getElementById("pwrap"), phn = pw && pw.querySelector(".phone"); if (!phn) return;
+    const P = pw.getBoundingClientRect(), F = phn.getBoundingClientRect(), k = ui.scale || 1;
+    root.querySelectorAll(".tipw.open").forEach(w => { const tt = w.querySelector("[role=tooltip]"); if (!tt) return;
+      const r = w.getBoundingClientRect(); tt.style.position = "fixed"; tt.style.right = "auto"; tt.style.bottom = "auto"; tt.style.zIndex = "1000";
+      const tw = tt.offsetWidth * k, th = tt.offsetHeight * k;
+      let top = r.bottom + 8 * k; if (top + th > F.bottom - 8 * k) top = r.top - 8 * k - th;
+      let left = w.classList.contains("lkw") ? r.right + 8 * k - tw : r.left; left = Math.max(F.left + 8 * k, Math.min(left, F.right - 8 * k - tw));
+      tt.style.top = ((top - P.top) / k) + "px"; tt.style.left = ((left - P.left) / k) + "px"; }); };
+  let pinQ = 0; const pinSoon = () => { cancelAnimationFrame(pinQ); pinQ = requestAnimationFrame(pinOpen); };
+  new MutationObserver(pinSoon).observe(root, { childList:true, subtree:true, attributes:true, attributeFilter:["class"] });
+  sc.addEventListener("scroll", pinSoon, { passive:true }); window.addEventListener("resize", pinSoon); setTimeout(pinOpen, 60);
   root.addEventListener("click", e => {
     if (ui.commenting || e.altKey) return;
     const path = e.composedPath(), a = path.find(n => n.tagName === "A");

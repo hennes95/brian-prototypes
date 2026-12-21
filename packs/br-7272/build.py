@@ -13,6 +13,8 @@ Pack changes to the artboard (done here, the file stays as is):
   - summary card on/off by variant (the canvas has both boards: OVFinalLernstand / OVFinalSummary)
   - Wochenziel tooltip can be shown open by a state (goalCls), like the status tag and lock
   - the assistant panel is as tall as the app window, not the browser
+The screen copy in source/screens/ also carries Hannes' in-workbench edits of 21.12. (lock tooltip text, relative weeks in the status
+history, no "Semesterbeginn"): not yet on the canvas board.
 Writes pack.js, pack.css. Then: python3 tools/assemble.py br-7272 (or tools/ship.py br-7272 ...)
 """
 import json, re
