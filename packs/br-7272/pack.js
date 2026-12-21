@@ -921,12 +921,20 @@ class LernstandWB extends Lernstand {
     v.sumCols = sum ? "minmax(0,1fr) 340px" : "minmax(0,1fr)"; v.sumOff = sum ? "" : "1";
     (v.rows || []).forEach(r => { r.goalCls = s.goalOpen && s.goalOpen === r.id ? "open" : ""; });
     /* tooltips leave the table as position:fixed; the stage is scaled, so fixed is measured from #pwrap */
-    const fix = v.tipFix;
-    if (fix) v.tipFix = e => { fix(e); const w = e && e.currentTarget, tt = w && w.querySelector("[role=tooltip]"), pw = document.getElementById("pwrap");
-      if (!tt || !pw) return; const r = pw.getBoundingClientRect(), k = ui.scale || 1;
-      ["left","top"].forEach(p => { const x = parseFloat(tt.style[p]); if (!isNaN(x)) tt.style[p] = ((x - (p === "left" ? r.left : r.top)) / k) + "px"; }); };
+    /* hover tooltips open right below the hovered element, left-aligned; when they would cross the screen's right edge they open to the left, at the bottom upwards (Hannes 21.12.) */
+    if (v.tipFix) v.tipFix = e => { const w = e && e.currentTarget, tt = w && w.querySelector("[role=tooltip]"); if (tt) placeTip(w, tt); };
     return v;
   }
+}
+function placeTip(w, tt){
+  const pw = document.getElementById("pwrap"), phn = pw && pw.querySelector(".phone"); if (!phn) return;
+  const P = pw.getBoundingClientRect(), F = phn.getBoundingClientRect(), k = ui.scale || 1, g = 8 * k;
+  tt.style.position = "fixed"; tt.style.right = "auto"; tt.style.bottom = "auto"; tt.style.zIndex = "1000";
+  const r = w.getBoundingClientRect(), tw = tt.offsetWidth * k, th = tt.offsetHeight * k;
+  let top = r.bottom + g; if (top + th > F.bottom - g && r.top - g - th >= F.top + g) top = r.top - g - th;
+  let left = r.left; if (left + tw > F.right - g) left = r.right - tw;
+  left = Math.max(F.left + g, Math.min(left, F.right - g - tw));
+  tt.style.top = ((top - P.top) / k) + "px"; tt.style.left = ((left - P.left) / k) + "px";
 }
 
 /* ---------- PDF board (static, Ralph's values) ---------- */
@@ -985,12 +993,7 @@ function mountLernstand(ph, st){
   /* tooltips a state shows open (.tipw.open) lift out of the table like hovered ones, so the course table never clips them; near the bottom they open upwards */
   const pinOpen = () => { const pw = document.getElementById("pwrap"), phn = pw && pw.querySelector(".phone"); if (!phn) return;
     const P = pw.getBoundingClientRect(), F = phn.getBoundingClientRect(), k = ui.scale || 1;
-    root.querySelectorAll(".tipw.open").forEach(w => { const tt = w.querySelector("[role=tooltip]"); if (!tt) return;
-      const r = w.getBoundingClientRect(); tt.style.position = "fixed"; tt.style.right = "auto"; tt.style.bottom = "auto"; tt.style.zIndex = "1000";
-      const tw = tt.offsetWidth * k, th = tt.offsetHeight * k;
-      let top = r.bottom + 8 * k; if (top + th > F.bottom - 8 * k) top = r.top - 8 * k - th;
-      let left = w.classList.contains("lkw") ? r.right + 8 * k - tw : r.left; left = Math.max(F.left + 8 * k, Math.min(left, F.right - 8 * k - tw));
-      tt.style.top = ((top - P.top) / k) + "px"; tt.style.left = ((left - P.left) / k) + "px"; }); };
+    root.querySelectorAll(".tipw.open").forEach(w => { const tt = w.querySelector("[role=tooltip]"); if (tt) placeTip(w, tt); }); };
   let pinQ = 0; const pinSoon = () => { cancelAnimationFrame(pinQ); pinQ = requestAnimationFrame(pinOpen); };
   new MutationObserver(pinSoon).observe(root, { childList:true, subtree:true, attributes:true, attributeFilter:["class"] });
   sc.addEventListener("scroll", pinSoon, { passive:true }); window.addEventListener("resize", pinSoon); setTimeout(pinOpen, 60);
