@@ -240,7 +240,8 @@ function mountLernstand(ph, st){
   const L = ui.live;
   if (!L.comp || L.compFor !== st.id){
     L.comp = new LernstandWB({ preset: JSON.parse(JSON.stringify(PRESET[st.kind].s)) });
-    Object.assign(L.comp.state, JSON.parse(JSON.stringify(PRESET[st.kind].s)));
+    /* flatArch: Abgeschlossene Kurse as one list, as on the canvas boards OVFinalArchiv / OVFinalArchivDialog (Hannes 21.12.) */
+    Object.assign(L.comp.state, { flatArch:true }, JSON.parse(JSON.stringify(PRESET[st.kind].s)));
     L.compFor = st.id; L.scroll = null;
     if (PRESET[st.kind].run) PRESET[st.kind].run(L.comp);
   }
