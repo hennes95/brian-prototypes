@@ -1,0 +1,92 @@
+{
+  "ticket": "BR-6639",
+  "source": "packs/br-6639 @ ee23724",
+  "states": [
+    {
+      "id": "set-dl",
+      "mode": "Publisher \u00b7 settings and publishing",
+      "name": "Course settings \u00b7 downloads",
+      "figma": null
+    },
+    {
+      "id": "pub-protected",
+      "mode": "Publisher \u00b7 settings and publishing",
+      "name": "Publish \u00b7 Protected",
+      "figma": null
+    },
+    {
+      "id": "pub-editable",
+      "mode": "Publisher \u00b7 settings and publishing",
+      "name": "Publish \u00b7 Editable",
+      "figma": null
+    },
+    {
+      "id": "pub-tips",
+      "mode": "Publisher \u00b7 settings and publishing",
+      "name": "Publish \u00b7 tooltips",
+      "figma": null
+    },
+    {
+      "id": "lib-none",
+      "mode": "Teacher \u00b7 Library",
+      "name": "No context picked",
+      "figma": null
+    },
+    {
+      "id": "lib-context",
+      "mode": "Teacher \u00b7 Library",
+      "name": "Context picked",
+      "figma": null
+    },
+    {
+      "id": "lib-one",
+      "mode": "Teacher \u00b7 Library",
+      "name": "One educational context",
+      "figma": null
+    },
+    {
+      "id": "lib-tips",
+      "mode": "Teacher \u00b7 Library",
+      "name": "Editing tags \u00b7 tooltips",
+      "figma": null
+    },
+    {
+      "id": "pre-protected",
+      "mode": "Teacher \u00b7 preview from the Library",
+      "name": "Protected course",
+      "figma": null
+    },
+    {
+      "id": "pre-editable",
+      "mode": "Teacher \u00b7 preview from the Library",
+      "name": "Editable course",
+      "figma": null
+    },
+    {
+      "id": "use-content",
+      "mode": "Teacher \u00b7 protected course in use",
+      "name": "Content",
+      "figma": null
+    },
+    {
+      "id": "tp-courselist",
+      "mode": "Touchpoint \u00b7 course list",
+      "name": "Course list",
+      "figma": null
+    },
+    {
+      "id": "stu-quiz",
+      "mode": "Student \u00b7 files without download",
+      "name": "Quiz intro",
+      "figma": null
+    },
+    {
+      "id": "stu-doc",
+      "mode": "Student \u00b7 files without download",
+      "name": "Document preview",
+      "figma": null
+    }
+  ],
+  "transitions": [],
+  "notes": {}
+}
