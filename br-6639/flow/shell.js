@@ -509,11 +509,17 @@ docEl.addEventListener("keydown",e=>{
   if(e.key===" "){
     const s=getSelection(); if(!s.isCollapsed) return; const n=s.anchorNode; if(n.nodeType!==3) return;
     const before=n.textContent.slice(0,s.anchorOffset); const block=n.parentElement.closest("p,div,h1,h2,h3,li");
-    if(block&&block.tagName==="LI") return;
-    const map={"1.":"ol","-":"ul","*":"ul","#":"h2","##":"h3"};
-    if(map[before]&&(!n.previousSibling)){ e.preventDefault();
+    /* 1.1.22: already in a list item: "[]" / "[x]" + space just turns that item into a checkbox (ticked for [x]) */
+    if(block&&block.tagName==="LI"){ if(/^\[( |x|X)?\]$/.test(before)&&!n.previousSibling){ e.preventDefault();
+        const r=document.createRange(); r.setStart(n,0); r.setEnd(n,s.anchorOffset); s.removeAllRanges(); s.addRange(r); document.execCommand("delete");
+        if(/[xX]/.test(before)) block.setAttribute("data-done","1"); else block.removeAttribute("data-done"); edSave(ed); }
+      return; }
+    /* 1.1.22: "[]", "[ ]" or "[x]" + space starts a checkbox list (in Open questions every list item is a checkbox; "[x]" = ticked) (Hannes 21.12.) */
+    const map={"1.":"ol","-":"ul","*":"ul","#":"h2","##":"h3","[]":"ul","[ ]":"ul","[x]":"ul","[X]":"ul"};
+    if(map[before]&&(!n.previousSibling)){ e.preventDefault(); const tick=/^\[[xX]\]$/.test(before);
       const r=document.createRange(); r.setStart(n,0); r.setEnd(n,s.anchorOffset); s.removeAllRanges(); s.addRange(r); document.execCommand("delete");
       const c=map[before]; if(c==="ol") document.execCommand("insertOrderedList"); else if(c==="ul") document.execCommand("insertUnorderedList"); else document.execCommand("formatBlock",false,c);
+      if(tick){ const a=getSelection().anchorNode; const li=a&&(a.nodeType===1?a:a.parentElement).closest("li"); if(li) li.setAttribute("data-done","1"); }
       edSave(ed); }
   }
 });
