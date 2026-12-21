@@ -1,12 +1,13 @@
-/* BR-7272 · Analytics across Courses (Lernstand): ticket pack for feature shell 1.1.18 (see workbench/feature/PACK-API.md).
-   Desktop-only pack (like BR-7179): one Teacher web app window (1440×900), the page scrolls inside it; scaled by fit().
-   Step 1 (Hannes 14.12.): Ralph's clickable prototype loaded as is (his look, German copy, dummy data). Restyle to the Teacher Design System comes later.
-   Ralph's page is a Claude Design board (Main.dc.html); a small renderer below runs its template (sc-for / sc-if / {{…}}) and logic class unchanged. */
+/* BR-7272 · Analytics across Courses (Lernstand): ticket pack for feature shell 1.1.22 (see workbench/feature/PACK-API.md).
+   Desktop-only pack (like BR-6639): one Teacher web app window (1720×1080, the canvas size), the page scrolls inside it; scaled by fit().
+   Step 2 (Hannes 21.12.): the final canvas design (Claude Design, page "Lernstand · final", board OVFinalLernstand) replaces Ralph's
+   unstyled prototype. A small renderer below runs the board's template (sc-for / sc-if / {{…}}) and logic class unchanged, in a shadow root.
+   The PDF state is still Ralph's PDF board (not redesigned on the canvas). */
 const PACK={
   id:"BR-7272", title:"Analytics across Courses",
   protoUrl:"https://hennes95.github.io/brian-prototypes/br-7272/flow/",
   dbDoc:"workbench/br-7272", lsKey:"wb-br7272",
-  ui:{sel:{kind:"state",mode:"ov",state:"ov-week"},variant:"ralph",context:"directory"},
+  ui:{sel:{kind:"state",mode:"ov",state:"ov-week"},variant:"nosum",context:"directory"},
   protoStartKind:"ov-week",
   links:[]    /* filled from pack.json → links below */
 };
@@ -54,82 +55,75 @@ const STATE_DOCS = {
   "ov-all": ul("Since the student's first course"),
   "ov-custom": ul("From / to date"),
   "ov-date": ul("Date picker: days outside the data are disabled"),
-  "co-chip": ul("Hover lists the group's statuses"),
-  "co-row": ul("Status, history, learning goal", "No „Kurs öffnen“: not an admin of this course"),
-  "co-admin": ul("„Kurs öffnen“ for the course's administrators"),
+  "co-status": ul("Hover shows the status history"),
+  "co-goal": ul("Hover shows target and current progress"),
+  "co-admin": ul("Arrow opens the course"),
+  "co-lock": ul("Not an admin of this course: lock on row hover"),
   "ti-chart": ul("Learning time per week, by course"),
-  "ti-week": ul("Click on a week sets the period to that week"),
-  "jo-grid": ul("Default view", "Click on a day shows it below, with a comment field"),
-  "jo-week": ul("Longer periods: one cell per week", "„Tage dieser Woche anzeigen“ switches to days"),
-  "jo-timeline": ul("All courses by day"),
-  "jo-reply": ul("Reply to a note"),
-  "as-open": ul("Panel on the right, context = this student and period", "Suggested questions"),
+  "jo-grid": ul("Default view"),
+  "jo-day": ul("Click on a day opens it, with a comment field"),
+  "jo-week": ul("Longer periods: one cell per week"),
+  "as-open": ul("Panel beside the page, context = this student and period", "Suggested questions"),
   "as-chat": ul("Answer from the page's data"),
   "ar-list": ul("Courses whose Kurszeitraum has ended"),
-  "ar-row": ul("Lerntagebuch read-only"),
+  "ar-dialog": ul("Lerntagebuch read-only"),
   "pr-info": ul("Existing student details (out of scope)"),
   "pdf-a4": ul("Period, summary, KPIs, course table, learning time chart")
 };
 const MODES = [
   { id:"ov", name:"Lernstand · period, summary, KPIs", ctx:"directory", states:[["ov-week","Diese Woche"],["ov-30","Letzte 30 Tage"],["ov-90","Letzte 90 Tage"],["ov-all","Gesamter Zeitraum"],["ov-custom","Benutzerdefiniert"],["ov-date","Benutzerdefiniert · date picker"]] },
-  { id:"co", name:"Course table", ctx:"directory", states:[["co-chip","Group chip · hover"],["co-row","Course expanded"],["co-admin","Course expanded · course admin"]] },
-  { id:"ti", name:"Wo die Zeit hingeht", ctx:"directory", states:[["ti-chart","Chart"],["ti-week","Week clicked"]] },
-  { id:"jo", name:"Lerntagebuch", ctx:"directory", states:[["jo-grid","Wochenraster · day selected"],["jo-week","Wochenraster · week selected"],["jo-timeline","Zeitleiste"],["jo-reply","Zeitleiste · reply to a note"]] },
+  { id:"co", name:"Course table", ctx:"directory", states:[["co-status","Status tag · hover"],["co-goal","Wochenziel · hover"],["co-admin","Course admin · click"],["co-lock","Not a course admin · hover"]] },
+  { id:"ti", name:"Wo die Zeit hingeht", ctx:"directory", states:[["ti-chart","Chart"]] },
+  { id:"jo", name:"Lerntagebuch", ctx:"directory", states:[["jo-grid","Wochenraster"],["jo-day","Day clicked"],["jo-week","Longer period · week clicked"]] },
   { id:"as", name:"Lehrassistent fragen", ctx:"directory", states:[["as-open","Panel open"],["as-chat","Question answered"]] },
-  { id:"ar", name:"Abgeschlossene Kurse", ctx:"directory", states:[["ar-list","List"],["ar-row","Course expanded"]] },
+  { id:"ar", name:"Abgeschlossene Kurse", ctx:"directory", states:[["ar-list","List"],["ar-dialog","Course clicked"]] },
   { id:"pr", name:"Angaben", ctx:"directory", states:[["pr-info","Angaben"]] },
   { id:"pdf", name:"PDF export", ctx:"directory", states:[["pdf-a4","Lernstand als PDF (A4)"]] }
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
   modes: MODES.map(m => ({ id:m.id, name:m.name, status:"open", figma:"", states:m.states.map(([id,name]) => ({ id, name, kind:id, doc:STATE_DOCS[id]||"", links:{} })) })) };
-const VARIANTS = [ { id:"ralph", name:"Ralph's prototype" } ];
+/* the canvas has the page with and without Brian's summary (Hannes 21.12.: both cases, not a decision) */
+const VARIANTS = [ { id:"nosum", name:"Without summary" }, { id:"sum", name:"With Brian's summary" } ];
 const CONTEXTS = [ { id:"directory", name:"Directory → Users → student", ctx:"directory" } ];
 const EL_ORDER = [];
-const DEV = { w:1440, h:900 };
+const DEV = { w:1720, h:1080 };
 
-/* state presets: where each workbench state starts (Ralph's component state) and where the page scrolls */
+/* state presets: where each workbench state starts (the board's component state) and where the page scrolls */
 const PRESET = {
   "ov-week":   { s:{}, at:null },
-  "ov-30":     { s:{ period:"last30" }, at:"period" },
-  "ov-90":     { s:{ period:"last90" }, at:"period" },
-  "ov-all":    { s:{ period:"all" }, at:"period" },
-  "ov-custom": { s:{ period:"custom" }, at:"period" },
-  "ov-date":   { s:{ period:"custom", cal:"from" }, at:"period" },
-  "co-chip":   { s:{ tip:"watch" }, at:"courses" },
-  "co-row":    { s:{ open:"ma" }, at:"courses" },
-  "co-admin":  { s:{ open:"bio" }, at:"courses" },
-  "ti-chart":  { s:{}, at:"chart" },
-  "ti-week":   { s:{ period:"custom", customFrom:"2026-10-26", customTo:"2026-11-01" }, at:"chart" },
-  "jo-grid":   { s:{ cell:{ cid:"ma", w:12, d:3 } }, at:"journal" },
-  "jo-week":   { s:{ period:"last30", cell:{ cid:"fr", w:11, d:null } }, at:"journal" },
-  "jo-timeline": { s:{ journal:"timeline" }, at:"journal" },
-  "jo-reply":  { s:{ journal:"timeline", composer:"ma|87" }, at:"journal" },
+  "ov-30":     { s:{ period:"last30" }, at:null },
+  "ov-90":     { s:{ period:"last90" }, at:null },
+  "ov-all":    { s:{ period:"all" }, at:null },
+  "ov-custom": { s:{ period:"custom" }, at:null },
+  "ov-date":   { s:{ period:"custom", cal:"from" }, at:null },
+  "co-status": { s:{ tipOpen:"ma" }, at:"Kurse" },
+  "co-goal":   { s:{ goalOpen:"ma" }, at:"Kurse" },
+  "co-admin":  { s:{ toast:"Öffnet den Kurs Biologie …" }, at:"Kurse" },
+  "co-lock":   { s:{ lockOpen:"fr" }, at:"Kurse" },
+  "ti-chart":  { s:{}, at:"Wo die Zeit hingeht" },
+  "jo-grid":   { s:{}, at:"Lerntagebuch" },
+  "jo-day":    { s:{ cell:{ cid:"ma", w:12, d:3 } }, at:"Lerntagebuch" },
+  "jo-week":   { s:{ period:"last30", cell:{ cid:"fr", w:11, d:null } }, at:"Lerntagebuch" },
   "as-open":   { s:{ assistantOpen:true }, at:null },
   "as-chat":   { s:{ assistantOpen:true }, at:null, run:c => c.ask("Bereite mir das Lerngespräch vor") },
   "ar-list":   { s:{ tab:"ar" }, at:null },
-  "ar-row":    { s:{ tab:"ar", archOpen:"a-fr" }, at:null },
+  "ar-dialog": { s:{ tab:"ar", archOpen:"a-fr" }, at:null },
   "pr-info":   { s:{ tab:"pr" }, at:null }
 };
-/* which spec state the prototype is in, after a click in it: decided by what changed last (Hannes 15.12.: every state in the prototype is a state in the spec) */
+/* which spec state the prototype is in, after a click in it: decided by what changed last (every state in the prototype is a state in the spec) */
 function stateOf(st, keys){
   const has = k => keys.includes(k);
-  const period = () => st.period === "custom" ? (st.cal ? "ov-date" : weekPick(st) ? "ti-week" : "ov-custom")
+  const period = () => st.period === "custom" ? (st.cal ? "ov-date" : "ov-custom")
     : ({ thisWeek:"ov-week", last30:"ov-30", last90:"ov-90", all:"ov-all" })[st.period];
-  if (st.tab === "ar") return st.archOpen ? "ar-row" : "ar-list";
+  if (st.tab === "ar") return st.archOpen ? "ar-dialog" : "ar-list";
   if (st.tab === "pr") return "pr-info";
   if (st.assistantOpen && (has("assistantOpen") || has("chat") || has("draft"))) return st.chat && st.chat.length ? "as-chat" : "as-open";
-  if (has("composer") || has("cdraft") || has("tcomments")) return st.journal === "timeline" ? (st.composer ? "jo-reply" : "jo-timeline") : st.cell ? (st.cell.d === null ? "jo-week" : "jo-grid") : period();
-  if (has("cell")) return st.cell ? (st.cell.d === null ? "jo-week" : "jo-grid") : period();
-  if (has("journal") || has("allDays") && st.journal === "timeline") return st.journal === "timeline" ? "jo-timeline" : period();
-  if (has("open")) return st.open ? (st.open === "bio" ? "co-admin" : "co-row") : period();
+  if (has("toast")) return st.toast ? "co-admin" : null;
+  if (has("cell") || has("composer") || has("cdraft")) return st.cell ? (st.cell.d === null ? "jo-week" : "jo-day") : "jo-grid";
   return period();
 }
-function weekPick(st){   /* a whole Mon–Sun week, as the chart sets it */
-  const a = Date.parse(st.customFrom), b = Date.parse(st.customTo);
-  return b - a === 6 * 864e5 && new Date(a).getUTCDay() === 1;
-}
 
-/* ================= Claude Design template renderer (sc-for, sc-if, {{path}}, onClick/onChange/onSubmit) ================= */
+/* ================= Claude Design template renderer (sc-for, sc-if, {{path}}, onClick/onChange/onSubmit/onMouseEnter/onFocus) ================= */
 class DCLogic {
   constructor(props){ this.props = props || {}; this.state = {}; this._render = null; }
   setState(p){ Object.assign(this.state, p); if (this._render) this._render(); }
@@ -145,12 +139,12 @@ const DC = (() => {
     if (node.nodeType === 3){ out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
     if (node.nodeType !== 1) return;
     const tag = node.tagName.toLowerCase();
-    if (tag === "sc-for"){
+    if (tag === "template" && node.hasAttribute("data-sc-for")){
       const list = get(scope, (node.getAttribute("list").match(ONE) || [])[1] || "") || [], as = node.getAttribute("as");
-      list.forEach((item, i) => { const sc = Object.create(scope); sc[as] = item; sc[as + "$i"] = i; node.childNodes.forEach(ch => build(ch, sc, out, ctx)); });
+      list.forEach((item, i) => { const sc = Object.create(scope); sc[as] = item; sc[as + "$i"] = i; node.content.childNodes.forEach(ch => build(ch, sc, out, ctx)); });
       return;
     }
-    if (tag === "sc-if"){ const m = (node.getAttribute("value") || "").match(ONE); if (m && get(scope, m[1])) node.childNodes.forEach(ch => build(ch, scope, out, ctx)); return; }
+    if (tag === "template" && node.hasAttribute("data-sc-if")){ const m = (node.getAttribute("value") || "").match(ONE); if (m && get(scope, m[1])) node.content.childNodes.forEach(ch => build(ch, scope, out, ctx)); return; }
     const el = node.namespaceURI === "http://www.w3.org/2000/svg" ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag);
     let value = null;
     for (const a of Array.from(node.attributes)){
@@ -159,36 +153,37 @@ const DC = (() => {
         const fn = m && get(scope, m[1]); if (typeof fn !== "function") continue;
         let ev = n.slice(2);
         if (ev === "change" && (tag === "textarea" || (tag === "input" && (node.getAttribute("type") || "text") === "text"))) ev = "input";
-        el.addEventListener(ev, e => { if (ev === "click" && tag === "a") e.preventDefault(); fn(e); });
+        el.addEventListener(ev, e => { if ((ev === "click" && tag === "a") || ev === "submit") e.preventDefault(); fn(e); });
         continue;
       }
+      if (/^hint-/.test(n)) continue;
       if (n === "value" && /^(input|textarea|select)$/.test(tag)){ value = m ? str(get(scope, m[1])) : a.value; continue; }
       el.setAttribute(n, interp(a.value, scope));
     }
     if (/^(input|textarea|select)$/.test(tag)) el.setAttribute("data-fk", String(ctx.fk++));
-    const kids = node.content || node;   /* (template children) */
-    kids.childNodes.forEach(ch => build(ch, scope, el, ctx));
+    (node.content || node).childNodes.forEach(ch => build(ch, scope, el, ctx));
     if (value !== null) el.value = value;
     out.appendChild(el);
   }
-  /* mount a logic component into host; re-renders on setState, keeps focus, caret and scroll */
-  function mount(comp, src, host, after){
+  /* mount a logic component into host (inside a shadow root); re-renders on setState, keeps focus and caret */
+  function mount(comp, src, host){
     comp._render = () => {
-      const a = document.activeElement, ph = host.closest(".phone") || host;
-      const fk = a && a !== document.body && ph.contains(a) ? a.getAttribute("data-fk") : null;
+      const root = host.getRootNode(), a = root.activeElement;
+      const fk = a && host.contains(a) ? a.getAttribute("data-fk") : null;
       const sel = fk != null && "selectionStart" in a ? [a.selectionStart, a.selectionEnd] : null;
       const vals = comp.renderVals(), frag = document.createDocumentFragment(), ctx = { fk:0 };
       tplOf(src).childNodes.forEach(ch => build(ch, vals, frag, ctx));
       host.replaceChildren(frag);
-      if (after) after(host);
-      if (fk != null){ const n = ph.querySelector(`[data-fk="${fk}"]`); if (n){ n.focus({ preventScroll:true }); if (sel) try{ n.setSelectionRange(sel[0], sel[1]); }catch(e){} } }
+      if (fk != null){ const n = host.querySelector(`[data-fk="${fk}"]`); if (n){ n.focus({ preventScroll:true }); if (sel) try{ n.setSelectionRange(sel[0], sel[1]); }catch(e){} } }
     };
     comp._render();
   }
-  return { mount, interp };
+  return { mount };
 })();
 
-/* ---------- pack: date picker (German dates, no native input) + spec sync; Ralph's class stays as is ---------- */
+/* ---------- screen logic (from the artboard) ---------- */
+
+/* ---------- pack: spec sync, Wochenziel tooltip state, summary variant, tooltips in the scaled stage; the board's class stays as is ---------- */
 class LernstandWB extends Lernstand {
   setState(p){
     const keys = Object.keys(p);
@@ -196,28 +191,17 @@ class LernstandWB extends Lernstand {
     super.setState(p);
     if (this.onChange) this.onChange(this.state, keys);
   }
-  dp(which){
-    const self = this, s = this.state, key = which === "from" ? "customFrom" : "customTo", val = s[key];
-    const MIN = "2026-08-17", MAX = "2026-11-12";
-    const d = new Date(val + "T00:00:00Z"), M = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-    const pad = n => n < 10 ? "0" + n : String(n), iso = t => { const x = new Date(t); return x.getUTCFullYear() + "-" + pad(x.getUTCMonth() + 1) + "-" + pad(x.getUTCDate()); };
-    const open = s.cal === which, cm = open && s.calMonth ? s.calMonth : val.slice(0, 7);
-    const y = +cm.slice(0, 4), mo = +cm.slice(5, 7) - 1, first = Date.UTC(y, mo, 1), lead = (new Date(first).getUTCDay() + 6) % 7;
-    const days = [];
-    for (let i = 0; i < 42; i++){
-      const t = first + (i - lead) * 864e5, id = iso(t), inM = new Date(t).getUTCMonth() === mo, ok = id >= MIN && id <= MAX;
-      const sel = id === val, inR = id >= s.customFrom && id <= s.customTo;
-      days.push({ label: new Date(t).getUTCDate(), aria: new Date(t).getUTCDate() + ". " + M[new Date(t).getUTCMonth()], vis: inM ? "visible" : "hidden",
-        bg: sel ? "#63c0ff" : inR ? "#e3f3ff" : "transparent", fg: ok ? (sel ? "#0c0c0c" : "#3a3a3a") : "#bdbdbd", weight: sel ? 800 : 600, cursor: ok ? "pointer" : "default",
-        pick: () => { if (!ok) return; const p = { cal:null, calMonth:null, cell:null, allDays:false }; p[key] = id; self.setState(p); } });
-    }
-    const shift = n => () => { const m = new Date(Date.UTC(y, mo + n, 1)); const k = m.getUTCFullYear() + "-" + pad(m.getUTCMonth() + 1); if (k >= MIN.slice(0, 7) && k <= MAX.slice(0, 7)) self.setState({ calMonth: k }); };
-    return { text: pad(d.getUTCDate()) + "." + pad(d.getUTCMonth() + 1) + "." + d.getUTCFullYear(), open, expanded: open ? "true" : "false", border: open ? "#1a6fc4" : "#cfcfcf",
-      aria: which === "from" ? "Startdatum wählen" : "Enddatum wählen", month: M[mo] + " " + y, days,
-      prev: shift(-1), next: shift(1), prevOp: cm > MIN.slice(0, 7) ? 1 : 0.35, nextOp: cm < MAX.slice(0, 7) ? 1 : 0.35,
-      toggle: () => self.setState({ cal: open ? null : which, calMonth: null }) };
+  renderVals(){
+    const v = super.renderVals(), s = this.state, sum = ui.variant === "sum";
+    v.sumCols = sum ? "minmax(0,1fr) 340px" : "minmax(0,1fr)"; v.sumOff = sum ? "" : "1";
+    (v.rows || []).forEach(r => { r.goalCls = s.goalOpen && s.goalOpen === r.id ? "open" : ""; });
+    /* tooltips leave the table as position:fixed; the stage is scaled, so fixed is measured from #pwrap */
+    const fix = v.tipFix;
+    if (fix) v.tipFix = e => { fix(e); const w = e && e.currentTarget, tt = w && w.querySelector("[role=tooltip]"), pw = document.getElementById("pwrap");
+      if (!tt || !pw) return; const r = pw.getBoundingClientRect(), k = ui.scale || 1;
+      ["left","top"].forEach(p => { const x = parseFloat(tt.style[p]); if (!isNaN(x)) tt.style[p] = ((x - (p === "left" ? r.left : r.top)) / k) + "px"; }); };
+    return v;
   }
-  renderVals(){ const v = super.renderVals(); v.dateFrom = this.dp("from"); v.dateTo = this.dp("to"); return v; }
 }
 
 /* ---------- PDF board (static, Ralph's values) ---------- */
@@ -250,13 +234,14 @@ const stageEl = document.getElementById("stage");
 function phoneHTML(st, live, interactive){
   if (st.kind === "pdf-a4") return `<div class="phone fx dev-desktop b72 b72-paper" style="width:794px;height:1123px">${pdfHTML()}</div>`;
   if (!PRESET[st.kind]) return `<div class="phone fx dev-desktop b72" style="width:${DEV.w}px;height:${DEV.h}px;display:flex;align-items:center;justify-content:center;font:600 16px sans-serif;color:#858585">New screen · spec it on the right</div>`;
-  return `<div class="phone fx dev-desktop b72" style="width:${DEV.w}px;height:${DEV.h}px"><div class="b72-scroll"></div><div class="b72-over"></div></div>`;
+  return `<div class="phone fx dev-desktop b72" style="width:${DEV.w}px;height:${DEV.h}px"><div class="b72-host"></div></div>`;
 }
 function mountLernstand(ph, st){
-  const sc = ph.querySelector(".b72-scroll"), over = ph.querySelector(".b72-over");
   const L = ui.live;
   if (!L.comp || L.compFor !== st.id){
-    L.comp = new LernstandWB({ preset: JSON.parse(JSON.stringify(PRESET[st.kind].s)) }); L.compFor = st.id; L.scroll = null;
+    L.comp = new LernstandWB({ preset: JSON.parse(JSON.stringify(PRESET[st.kind].s)) });
+    Object.assign(L.comp.state, JSON.parse(JSON.stringify(PRESET[st.kind].s)));
+    L.compFor = st.id; L.scroll = null;
     if (PRESET[st.kind].run) PRESET[st.kind].run(L.comp);
   }
   /* a click in the prototype that leads to another state selects that state in the spec and scrolls to it */
@@ -266,22 +251,33 @@ function mountLernstand(ph, st){
     ui.sel = { kind:"state", mode:f.m.id, state:f.s.id }; L.compFor = f.s.id;
     try{ renderHeader(); renderLeft(); markActive(); scrollToSel(); }catch(e){}
   };
-  /* the assistant panel sits over the window, not in the scrolling page */
-  DC.mount(L.comp, LS_TPL, sc, host => { over.replaceChildren(); const a = host.querySelector('aside[aria-label="Lehrassistent"]'); if (a) over.appendChild(a); });
+  const host = ph.querySelector(".b72-host"), root = host.attachShadow({ mode:"open" });
+  root.innerHTML = `<style>:host{display:block;position:absolute;inset:0;--wh:${DEV.h}px}.dcscroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}.dcbody{margin:0;min-height:100%;font-family:"Nunito Sans",ui-sans-serif,system-ui,sans-serif;color:#3a3a3a}${SCREEN.css}</style><div class="dcscroll"><div class="dcbody"></div></div>`;
+  const sc = root.querySelector(".dcscroll");
+  DC.mount(L.comp, SCREEN.tpl, root.querySelector(".dcbody"));
   sc.addEventListener("scroll", () => { L.scroll = sc.scrollTop; }, { passive:true });
-  sc.addEventListener("click", e => { if (L.comp.state.cal && !e.target.closest(".ls-cal-wrap")) L.comp.setState({ cal:null }); });
+  root.addEventListener("click", e => {
+    if (ui.commenting || e.altKey) return;
+    const path = e.composedPath(), a = path.find(n => n.tagName === "A");
+    if (L.comp.state.cal && !path.some(n => n.classList && n.classList.contains("ls-cal-wrap"))) L.comp.setState({ cal:null });
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    e.preventDefault();
+    if (/Lernstand-PDF/.test(href)) go("pdf-a4");
+  });
   if (L.scroll != null) sc.scrollTop = L.scroll;
-  else { const at = PRESET[st.kind].at, t = at && sc.querySelector(`[data-sec="${at}"]`);
-    sc.scrollTop = t ? Math.max(0, t.getBoundingClientRect().top - sc.getBoundingClientRect().top) / (ui.scale || 1) - 24 : 0; L.scroll = sc.scrollTop; }
+  else { const at = PRESET[st.kind].at, t = at && root.querySelector(`section[aria-label="${at}"]`);
+    sc.scrollTop = t ? Math.max(0, t.getBoundingClientRect().top - sc.getBoundingClientRect().top) / (ui.scale || 1) - 96 : 0; L.scroll = sc.scrollTop; }
 }
 function renderStage(){
   const W = document.getElementById("pwrap"); const st = curState(); if (!st){ W.innerHTML = ""; return; }
   if (!ui.live) ui.live = { _m:1 };
+  if (!VARIANTS.some(v => v.id === ui.variant)) ui.variant = "nosum";
   W.innerHTML = `<svg class="lines" id="lines"></svg>${phoneHTML(st, ui.live, true)}`;
   fit();
   const ph = W.querySelector(".phone");
   if (PRESET[st.kind]) mountLernstand(ph, st);
-  placeBadges(); renderMinimap(); setTimeout(() => { try{ placeAgtDots(); updTpBadges(); }catch(e){} }, 30);
+  placeBadges(); renderMinimap(); setTimeout(() => { try{ updTpBadges(); }catch(e){} }, 30);
 }
 function fit(){
   const st = document.getElementById("stage"), w = document.getElementById("pwrap"), ph = w && w.querySelector(".phone"); if (!ph) return;
@@ -290,17 +286,16 @@ function fit(){
   w.style.transform = `translate(-50%,-50%) scale(${sc})`; ui.scale = sc;
 }
 window.addEventListener("resize", () => { fit(); try{ placeAiCtl(); }catch(e){} });
-function placeBadges(){ ui.elCount = document.querySelectorAll("#pwrap .phone [data-el]").length; }
+function placeBadges(){ ui.elCount = 0; }
 function refreshCoverage(){
   document.querySelectorAll(".sec-cov[data-state]").forEach(c => { const f = find(c.dataset.state); if (f){ const v = covOf(f.s); c.textContent = v.n ? `${v.c}/${v.n}` : ""; } });
   renderLeft();
 }
-function go(stateId){ const x = find(stateId); if (!x) return; ui.sel = { kind:"state", mode:x.m.id, state:x.s.id }; ui.live = { _m:1 }; render(); scrollToSel(); }
+function go(stateId){ const x = find(stateId); if (!x) return; ui.sel = { kind:"state", mode:x.m.id, state:x.s.id }; ui.live = { _m:1 }; render(); try{ scrollToSel(); }catch(e){} }
 async function loadPreviews(){}
 
-/* "Lernstand als PDF" opens the PDF state; the PDF page goes back on click */
+/* the PDF page goes back to the Lernstand on click */
 document.getElementById("pwrap").addEventListener("click", e => {
   if (ui.commenting || e.altKey) return;
-  const t = e.target.closest("[data-go]"); if (t){ e.preventDefault(); go("pdf-a4"); return; }
   if (curState() && curState().kind === "pdf-a4" && e.target.closest(".b72-paper")) go("ov-week");
 });

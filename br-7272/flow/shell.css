@@ -338,3 +338,9 @@ span.ai.thcur{background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 3
 /* 1.1.14 animation link next to a screen name */
 .sec-h .sanim{font:500 12px var(--ui);color:var(--accent);text-decoration:none;white-space:nowrap}
 .sec-h .sanim:hover{text-decoration:underline}
+
+/* 1.1.20: own comment layer off */
+.cbtn{display:none!important}
+
+/* 1.1.21: disabled Send in proposal threads */
+.thpop [data-send]:disabled{opacity:.4;cursor:default;pointer-events:none}

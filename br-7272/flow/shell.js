@@ -5,6 +5,10 @@ document.title=PACK.id+" Feature Workbench"; /* 1.1.11: "Open prototype" always 
   document.getElementById("b-proto").href = self ? location.href.split("#")[0]+"#prototype" : u;
   if(self) console.warn("PACK.protoUrl is not a hosted prototype: run tools/phone_build.py and set protoUrl to the GitHub Pages URL"); })();
 let S=structuredClone(DEFAULT);
+/* 1.1.20: no own comment layer any more (Hannes 16.12.). Comments go through Claude's artifact comments; Agentation, the
+   💬 Comment button and screen / spec pins are off. Stored notes stay in the database untouched, they're just not shown or counted.
+   Claude's proposal threads (✓ ✕ ↩) stay. */
+const COMMENTS_OFF=true;
 const ui=Object.assign({sb:true,live:{}},structuredClone(PACK.ui));
 
 /* ================= persistence ================= */
@@ -43,8 +47,25 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.18"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.22"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
+/* 1.1.19: edits to the pack's spec text reach the database (Hannes 16.12., BR-6639). Claude working inside the page edits the
+   spec in pack.js (DEFAULT), but the stored spec always wins on load, so such an edit showed and then jumped back.
+   The database keeps the pack text it last absorbed (packBase). On load, a field whose pack text changed since packBase is taken
+   over when the stored text still equals packBase (nobody edited it since); if both changed, the stored text stays and the sync
+   status names the field. Fields: docs.*, mode name, state name and doc. */
+function adoptPackEdits(d){
+  const P=structuredClone(DEFAULT), pb=d.packBase, out={changed:false,conflicts:[]};
+  if(!pb){ d.packBase=P; out.changed=true; return out; }
+  const take=(nv,ov,cv,apply,label)=>{ if(nv===undefined||jeq(nv,ov)) return; if(cv===undefined||jeq(cv,ov)){ apply(structuredClone(nv)); out.changed=true; } else if(!jeq(cv,nv)) out.conflicts.push(label); };
+  d.docs=d.docs||{};
+  for(const k of Object.keys(P.docs||{})) take(P.docs[k],(pb.docs||{})[k],d.docs[k],v=>{ d.docs[k]=v; },k);
+  for(const pm of P.modes||[]){ const dm=(d.modes||[]).find(m=>m.id===pm.id), bm=(pb.modes||[]).find(m=>m.id===pm.id); if(!dm||!bm) continue;
+    take(pm.name,bm.name,dm.name,v=>{ dm.name=v; },pm.id);
+    for(const ps of pm.states||[]){ const ds=(dm.states||[]).find(x=>x.id===ps.id), bs=(bm.states||[]).find(x=>x.id===ps.id); if(!ds||!bs) continue;
+      for(const f of ["name","doc"]) take(ps[f],bs[f],ds[f],v=>{ ds[f]=v; },ps.id+"."+f); } }
+  if(!jeq(pb,P)){ d.packBase=P; out.changed=true; }
+  return out; }
 function unwrap(s){ if(!s) return null; if(typeof s.data==="function") return s.data(); if(s.exists===false) return null; return s.data!==undefined?s.data:s; }
 const valid=d=>d&&d.v===2&&Array.isArray(d.modes)&&d.docs;
 async function initDb(){
@@ -57,9 +78,12 @@ async function initDb(){
     const doc=db.doc(PACK.dbDoc);
     const guard=setTimeout(()=>setSync("offline · local"),10000);
     let d=unwrap(await doc.get());
-    if(!valid(d)){ const old=PACK.legacyDbDoc?unwrap(await db.doc(PACK.legacyDbDoc).get()):null; d=typeof migrate==="function"?migrate(old):structuredClone(DEFAULT); S=d; DOC=doc; flush(); }
+    if(!valid(d)){ const old=PACK.legacyDbDoc?unwrap(await db.doc(PACK.legacyDbDoc).get()):null; d=typeof migrate==="function"?migrate(old):structuredClone(DEFAULT); d.packBase=structuredClone(DEFAULT); S=d; DOC=doc; flush(); }
     else { S=structuredClone(d); DOC=doc; }
     base=structuredClone(S);
+    const pk=adoptPackEdits(S); /* 1.1.19: base stays the stored version, so the save writes only what was taken over */
+    if(pk.changed) flush();
+    if(pk.conflicts.length) console.warn("pack edits not taken over (edited in the workbench too):",pk.conflicts);
     try{ await db.doc("history/pre-unified-doc").get().then(async x=>{ if(!unwrap(x)) await db.doc("history/pre-unified-doc").set({at:new Date().toISOString(),data:JSON.parse(JSON.stringify(d))}); }); }catch(e){}
     clearTimeout(guard); render(true); setSync("saved"); if(typeof loadPreviews==="function"){ try{ loadPreviews(); }catch(e){ console.warn("loadPreviews",e); } }
     try{ DOC.onSnapshot(snap=>{ const r=unwrap(snap); if(!valid(r)||r.updated===lastSaved) return;
@@ -152,7 +176,7 @@ stageEl.addEventListener("click",e=>{
     const d=popAt(e.clientX,e.clientY,`<div>${esc(p.text)}</div><div class="row"><span>for Claude · ${esc(curState().name)}${p.target&&(p.target.label||p.target.text)?" · "+esc((p.target.label||p.target.text).slice(0,40)):""}</span><button data-del="${p.id}">Delete</button></div>`);
     d.querySelector("[data-del]").addEventListener("click",()=>{ S.pins=S.pins.filter(x=>x.id!==p.id); save(); d.remove(); renderStage(); }); return; }
   const ph=e.target.closest(".phone");
-  if(!ph||!(ui.commenting||(e.altKey&&!window.USE_AGT))){ if(!e.target.closest(".cpop")) document.querySelector(".cpop")?.remove(); return; }
+  if(!ph||!(!COMMENTS_OFF&&(ui.commenting||(e.altKey&&!window.USE_AGT)))){ if(!e.target.closest(".cpop")) document.querySelector(".cpop")?.remove(); return; }
   e.stopPropagation(); e.preventDefault();
   const r=ph.getBoundingClientRect(); const x=Math.round((e.clientX-r.left)/ui.scale), y=Math.round((e.clientY-r.top)/ui.scale);
   const hit=document.elementsFromPoint(e.clientX,e.clientY).find(n=>ph.contains(n)&&n!==ph&&!n.closest(".cpop"));
@@ -176,14 +200,14 @@ function renderDocPins(){ document.querySelectorAll(".dpin").forEach(n=>n.remove
   const btn=document.createElement("button"); btn.className="cpin dpin"; btn.dataset.dpin=p.id; btn.style.left=p.dx+"px"; btn.style.top=top+"px"; btn.title=p.text; btn.textContent=i+1; sec.appendChild(btn); }); }
 { const _rd=renderDoc; renderDoc=function(...a){ const r=_rd.apply(this,a); requestAnimationFrame(renderDocPins); return r; }; }
 let dpinT=null; document.addEventListener("input",e=>{ if(e.target.closest&&e.target.closest(".ed")){ clearTimeout(dpinT); dpinT=setTimeout(renderDocPins,300); } });
-document.addEventListener("mousedown",e=>{ if((ui.commenting||(e.altKey&&!window.USE_AGT))&&e.target.closest&&e.target.closest("#edscroll .dsec")&&!e.target.closest(".dpin")) e.preventDefault(); },true);
+document.addEventListener("mousedown",e=>{ if((!COMMENTS_OFF&&(ui.commenting||(e.altKey&&!window.USE_AGT)))&&e.target.closest&&e.target.closest("#edscroll .dsec")&&!e.target.closest(".dpin")) e.preventDefault(); },true);
 document.addEventListener("click",e=>{
   const dp=e.target.closest&&e.target.closest(".dpin");
   if(dp){ e.preventDefault(); e.stopPropagation(); const p=(S.docpins||[]).find(x=>x.id===dp.dataset.dpin); if(!p) return;
     const d=docPop(e.clientX,e.clientY,`<div>${esc(p.text)}</div><div class="row"><span>for Claude · spec</span><button data-del>Delete</button></div>`);
     d.querySelector("[data-del]").addEventListener("click",()=>{ S.docpins=S.docpins.filter(x=>x.id!==p.id); save(); d.remove(); renderDocPins(); }); return; }
   const sec=e.target.closest&&e.target.closest("#edscroll .dsec");
-  if(!sec||!(ui.commenting||(e.altKey&&!window.USE_AGT))){ if(!(e.target.closest&&e.target.closest(".cpop"))&&!(e.target.closest&&e.target.closest(".phone"))) document.querySelector(".cpop.fixed")?.remove(); return; }
+  if(!sec||!(!COMMENTS_OFF&&(ui.commenting||(e.altKey&&!window.USE_AGT)))){ if(!(e.target.closest&&e.target.closest(".cpop"))&&!(e.target.closest&&e.target.closest(".phone"))) document.querySelector(".cpop.fixed")?.remove(); return; }
   e.preventDefault(); e.stopPropagation();
   const sr=sec.getBoundingClientRect(), b=blockAt(e.target,sec); const dx=Math.round(e.clientX-sr.left), y=Math.round(e.clientY-sr.top);
   const anchor=b?b.textContent.trim().slice(0,40):""; const dy=b?Math.round(e.clientY-b.getBoundingClientRect().top):0;
@@ -201,12 +225,12 @@ document.addEventListener("animationend",e=>{ if(e.target.classList&&e.target.cl
 function agtActive(){ const g=document.querySelector('[data-feedback-toolbar] [class*="toggleGlyph"]'); return !!g&&g.getAttribute("data-active")==="true"; }
 function agtShow(){ if(!window.USE_AGT||agtActive()) return; document.dispatchEvent(new KeyboardEvent("keydown",{key:"F",code:"KeyF",ctrlKey:true,shiftKey:true,bubbles:true,cancelable:true})); }
 let cntCi=-1, cntAi=-1;
-function allComments(){ const scr=(S.pins||[]).map(p=>({kind:"screen",p})), doc=(S.docpins||[]).map(p=>({kind:"doc",p})), agt=(S.agt||[]).filter(a=>a.status!=="resolved").map(p=>({kind:"agt",p})); return [...doc,...scr,...agt]; }
+function allComments(){ if(COMMENTS_OFF) return []; const scr=(S.pins||[]).map(p=>({kind:"screen",p})), doc=(S.docpins||[]).map(p=>({kind:"doc",p})), agt=(S.agt||[]).filter(a=>a.status!=="resolved").map(p=>({kind:"agt",p})); return [...doc,...scr,...agt]; }
 function updateCounters(){ const c=$("#cntC"), a=$("#cntA"); if(!c||!a) return; const nc=allComments().length+document.querySelectorAll("#edscroll mark.ask").length+thWaiting(), na=prHeads().length;
   c.textContent=nc; c.hidden=!nc; const nu=thUnread().length; a.textContent=nu||na; a.hidden=!na; a.classList.toggle("out",!nu); a.classList.toggle("unread",!!nu); a.title=nu?`${nu} unread proposal${nu>1?"s":""}: click for the next one`:`${na} open proposal${na>1?"s":""} (all read): click to step through`; try{ updTpBadges(); placeAgtDots(); }catch(e){} }
 /* comments per touchpoint: yellow number on each chip + yellow dots on the phone, anchored to the commented element */
 function tpModes(t){ if(!t||!t.ctx) return []; return S.modes.filter(m=>{ const pm=(typeof MODES!=="undefined"?MODES:[]).find(x=>x.id===m.id); return (m.ctx||(pm&&pm.ctx))===t.ctx; }); }
-function tpComments(ctx){ return [...(S.agt||[]).filter(a=>a.status!=="resolved"&&a.where==="phone"&&(a.ctx||"tutor")===ctx).map(p=>({kind:"agt",p})),...(S.pins||[]).filter(p=>(p.ctx||"tutor")===ctx).map(p=>({kind:"screen",p}))]; }
+function tpComments(ctx){ if(COMMENTS_OFF) return []; return [...(S.agt||[]).filter(a=>a.status!=="resolved"&&a.where==="phone"&&(a.ctx||"tutor")===ctx).map(p=>({kind:"agt",p})),...(S.pins||[]).filter(p=>(p.ctx||"tutor")===ctx).map(p=>({kind:"screen",p}))]; }
 function updTpBadges(){ const box=document.getElementById("tpchips"); if(!box) return; box.querySelectorAll("button[data-c]").forEach(b=>{ const t=CONTEXTS.find(c=>c.id===b.dataset.c); const n=t&&t.ctx?tpComments(t.ctx).length:0; let i=b.querySelector(".cb"); if(!n){ if(i) i.remove(); return; } if(!i){ i=document.createElement("i"); i.className="cb"; b.appendChild(i); } i.textContent=n; i.title=n+" open comment"+(n>1?"s":"")+" on this touchpoint"; }); }
 /* 1.0.3: Agentation draws its own (yellow) markers, so the shell no longer draws dots on the screen */
 function placeAgtDots(){ const L0=document.getElementById("agtdots"); if(L0) L0.remove(); }
@@ -357,7 +381,7 @@ function renderDoc(force){
   const D=document.getElementById("doc");
   const blk=(key,title,html,ph,grp,tag="h3")=>`<section class="dsec" data-sec="${key}" data-grp="${grp}"><${tag} class="sec-h">${title}</${tag}><div class="ed" contenteditable="true" data-key="${key}" data-ph="${esc(ph)}" spellcheck="true">${html||""}</div></section>`;
   let h=`<div class="doc-head"><div class="crumb">${esc(PACK.id)}</div><div class="doc-trow"><div class="doc-title">${esc(PACK.title)}</div><button class="hbtn" id="b-ticket" contenteditable="false">Preview</button></div></div>
-    <nav class="jump" id="jump"><button data-jump="brief">Brief</button><button data-jump="solution">Solution</button><button data-jump="edges">Edge cases & touchpoints</button><button data-jump="side">Side effects</button><button data-jump="impl">Implementation</button><button data-jump="questions">Open questions</button></nav>
+    <nav class="jump" id="jump"><button data-jump="brief">Brief</button><button data-jump="solution">Solution</button><button data-jump="edges">Edge cases & affected features</button><button data-jump="side">Side effects</button><button data-jump="impl">Implementation</button><button data-jump="questions">Open questions</button></nav>
     <div class="tools"><button data-cmd="h2" title="Heading">H</button><button data-cmd="ol" title="Numbered list">1.</button><button data-cmd="ul" title="Bullet list">•</button><button data-cmd="indent" title="Indent (Tab)">→</button><button data-cmd="outdent" title="Outdent (Shift+Tab)">←</button><button data-cmd="bold" title="Bold"><b>B</b></button>
       <span class="sp"></span><button class="cnt cy" id="cntC" title="Your comments for Claude (screen + spec): click to go to the next one">0</button><button class="cnt cb" id="cntA" title="Claude's additions (blue) to accept or decline: click to go to the next one">0</button></div>
     <div class="edscroll" id="edscroll">`;
@@ -371,8 +395,8 @@ function renderDoc(force){
   }
   h+=`<button class="addmode" data-addm="1">+ mode</button>`;
   /* 1.1.4: touchpoints back with the edge cases (Hannes 23.11); side effects stay their own section */
-  h+=`<h2 class="grp-h" data-grp-h="edges">Edge cases & touchpoints</h2>`+blk("edges","Across screens",S.docs.edges,"Edge cases across screens: empty, loading, error, limits, other platforms. Write “none” if checked.","edges")
-    +(CONTEXTS.length?`<h3 class="tp-group">Touchpoints</h3>`+CONTEXTS.map(t=>{ const sm=tpModes(t), txt=S.docs["tp:"+t.id]||"";
+  h+=`<h2 class="grp-h" data-grp-h="edges">Edge cases & affected features</h2>`+blk("edges","Across screens",S.docs.edges,"Edge cases across screens: empty, loading, error, limits, other platforms. Write “none” if checked.","edges")
+    +(CONTEXTS.length?`<h3 class="tp-group">Affected features</h3>`+CONTEXTS.map(t=>{ const sm=tpModes(t), txt=S.docs["tp:"+t.id]||"";
       /* 1.1.9: a touchpoint that has its own screens under Solution only links there; it gets no text field (unless old text is still in it) */
       const link=sm.length?`<p class="tp-sol">Specced in Solution: ${sm.map(m=>`<button class="tp-go" data-tpgo="${m.id}">${esc(m.name)} →</button>`).join(" ")}</p>`:"";
       const ed=(!sm.length||textOf(txt).trim())?`<div class="ed" contenteditable="true" data-key="tp:${t.id}" data-ph="What differs here: background, what sits below the field, placement, copy. Only the screens that differ." spellcheck="true">${txt}</div>`:"";
@@ -485,11 +509,17 @@ docEl.addEventListener("keydown",e=>{
   if(e.key===" "){
     const s=getSelection(); if(!s.isCollapsed) return; const n=s.anchorNode; if(n.nodeType!==3) return;
     const before=n.textContent.slice(0,s.anchorOffset); const block=n.parentElement.closest("p,div,h1,h2,h3,li");
-    if(block&&block.tagName==="LI") return;
-    const map={"1.":"ol","-":"ul","*":"ul","#":"h2","##":"h3"};
-    if(map[before]&&(!n.previousSibling)){ e.preventDefault();
+    /* 1.1.22: already in a list item: "[]" / "[x]" + space just turns that item into a checkbox (ticked for [x]) */
+    if(block&&block.tagName==="LI"){ if(/^\[( |x|X)?\]$/.test(before)&&!n.previousSibling){ e.preventDefault();
+        const r=document.createRange(); r.setStart(n,0); r.setEnd(n,s.anchorOffset); s.removeAllRanges(); s.addRange(r); document.execCommand("delete");
+        if(/[xX]/.test(before)) block.setAttribute("data-done","1"); else block.removeAttribute("data-done"); edSave(ed); }
+      return; }
+    /* 1.1.22: "[]", "[ ]" or "[x]" + space starts a checkbox list (in Open questions every list item is a checkbox; "[x]" = ticked) (Hannes 21.12.) */
+    const map={"1.":"ol","-":"ul","*":"ul","#":"h2","##":"h3","[]":"ul","[ ]":"ul","[x]":"ul","[X]":"ul"};
+    if(map[before]&&(!n.previousSibling)){ e.preventDefault(); const tick=/^\[[xX]\]$/.test(before);
       const r=document.createRange(); r.setStart(n,0); r.setEnd(n,s.anchorOffset); s.removeAllRanges(); s.addRange(r); document.execCommand("delete");
       const c=map[before]; if(c==="ol") document.execCommand("insertOrderedList"); else if(c==="ul") document.execCommand("insertUnorderedList"); else document.execCommand("formatBlock",false,c);
+      if(tick){ const a=getSelection().anchorNode; const li=a&&(a.nodeType===1?a:a.parentElement).closest("li"); if(li) li.setAttribute("data-done","1"); }
       edSave(ed); }
   }
 });
@@ -609,14 +639,14 @@ function implLinks(){const top=["Design","Copies"],L=(PACK.links||[]).slice();re
 function ticketMd(){   /* same sections and order as the workbench (and the Notion ticket after handover) */
   let o=`# Brief\n${md(S.docs.brief)}\n\n# Solution\n## Global rules\n${md(S.docs.rules)}\n`;
   for(const m of S.modes){ o+=`\n## ${m.name}${m.figma?` ([Figma](${m.figma}))`:""}\n`; for(const s of m.states) o+=`\n### ${s.name}\n${md(s.doc)||"_no spec yet_"}\n`; }
-  o+=`\n# Edge cases & touchpoints\n${md(S.docs.edges||"")||"_none yet_"}\n`;
-  if(CONTEXTS.length) o+=`\n## Touchpoints\n${CONTEXTS.map(t=>`### ${t.name}${t.note?` (${t.note})`:""}\nFigma: ${t.figma||"–"}\n${md(S.docs["tp:"+t.id]||"")||(tpModes(t).length?`_Specced in Solution: ${tpModes(t).map(m=>m.name).join(", ")}_`:"_not specced yet_")}`).join("\n\n")}\n`;
+  o+=`\n# Edge cases & affected features\n${md(S.docs.edges||"")||"_none yet_"}\n`;
+  if(CONTEXTS.length) o+=`\n## Affected features\n${CONTEXTS.map(t=>`### ${t.name}${t.note?` (${t.note})`:""}\nFigma: ${t.figma||"–"}\n${md(S.docs["tp:"+t.id]||"")||(tpModes(t).length?`_Specced in Solution: ${tpModes(t).map(m=>m.name).join(", ")}_`:"_not specced yet_")}`).join("\n\n")}\n`;
   o+=`\n# Side effects\n## Effects on existing data\n${md(S.docs.data||"")||"_not checked yet_"}\n\n## Notifications, emails & tracking\n${md(S.docs.side||"")||"_not checked yet_"}\n`;
   o+=`\n# Implementation\n${implLinks().map(l=>`- ${l.label}: ${l.url?`[${l.name||l.url}](${l.url})`:(l.name||"added at handover")}`).join("\n")}\n\n## Design system changes\n${md(S.docs.ds||"")||"_none_"}\n\n# Open questions\n${md((S.docs.questions||"").replace(/<li data-done[^>]*>/g,"<li>[x] ").replace(/<li>(?!\[x\] )/g,"<li>[ ] "))}\n`; return o;
 }
 const modal=document.getElementById("modal"), card=document.getElementById("mcard");
 document.addEventListener("click",e=>{ if(!(e.target.closest&&e.target.closest("#b-ticket"))) return;
-  card.innerHTML=`<h2>Ticket preview</h2><p class="meta">Same sections as the Notion ticket after handover: Brief → Solution → Edge cases & touchpoints → Side effects → Implementation → Open questions.</p><pre class="md">${esc(ticketMd())}</pre><div class="row-end"><button class="hbtn" id="cp">Copy markdown</button><button class="hbtn pri" id="cl">Close</button></div>`;
+  card.innerHTML=`<h2>Ticket preview</h2><p class="meta">Same sections as the Notion ticket after handover: Brief → Solution → Edge cases & affected features → Side effects → Implementation → Open questions.</p><pre class="md">${esc(ticketMd())}</pre><div class="row-end"><button class="hbtn" id="cp">Copy markdown</button><button class="hbtn pri" id="cl">Close</button></div>`;
   modal.classList.add("show");
 });
 card.addEventListener("click",async e=>{ if(e.target.id==="cl") modal.classList.remove("show"); if(e.target.id==="cp"){ try{ await navigator.clipboard.writeText(ticketMd()); e.target.textContent="Copied"; }catch(err){ e.target.textContent="Copy blocked: select the text"; } } });
@@ -742,12 +772,26 @@ function edUndoable(ed,mutate){ const before=ed.innerHTML; mutate(); const after
   if(done){ const want=document.createElement("div"); want.innerHTML=after; const cnt=r=>r.querySelectorAll("span.ai,.imp").length;
     const sig=r=>[...r.querySelectorAll("h1,h2,h3,h4,h5,h6,p,ul,ol,li,div")].map(n=>n.tagName+">"+(n.parentElement===r?"":n.parentElement.tagName)).join(","), txt=r=>r.textContent.replace(/\s+/g," ").trim();
     if(cnt(ed)!==cnt(want) || sig(ed)!==sig(want) || txt(ed)!==txt(want)) done=false; }
-  if(!done) ed.innerHTML=after;
+  /* 1.1.22: the browser had already recorded the insertHTML step; left in its history, ⌘Z replayed it on the replaced
+     content and added a copy of the section each time (Touchpoints twice, Hannes 21.12.). Take that step out of the
+     history again, then replace, and keep the step in the section's own undo list so ⌘Z still brings it back */
+  if(!done){ let tried=false; try{ if(ed.innerHTML!==before){ tried=true; document.execCommand("undo"); } }catch(_){}
+    ed.innerHTML=after; edOwnPush(ed,before,after); if(tried) getSelection().removeAllRanges(); }
   if(sc) sc.scrollTop=top; return ed; }
+/* 1.1.22: own undo list per section, used when the browser can't record an accept / decline as one clean step.
+   ⌘Z only takes it when the section still looks exactly as right after that change; anything typed since → the browser's own undo */
+const edOwn=new WeakMap();
+function edOwnPush(ed,before,after){ const o=edOwn.get(ed)||{u:[],r:[]}; o.u.push({before,after}); o.r=[]; if(o.u.length>30) o.u.shift(); edOwn.set(ed,o); }
+function edOwnStep(ed,redo){ const o=edOwn.get(ed); if(!o) return false; const from=redo?o.r:o.u, to=redo?o.u:o.r, st=from[from.length-1];
+  if(!st||ed.innerHTML!==(redo?st.before:st.after)) return false; from.pop(); to.push(st); ed.innerHTML=redo?st.after:st.before; edReopen(ed); edSave(ed); return true; }
+document.addEventListener("keydown",e=>{ if(!(e.metaKey||e.ctrlKey)||e.altKey||(e.key||"").toLowerCase()!=="z"&&e.key!=="y") return;
+  const ed=e.target.closest&&e.target.closest(".ed"); if(!ed) return; const redo=e.shiftKey||e.key==="y";
+  if(edOwnStep(ed,redo)){ e.preventDefault(); e.stopPropagation(); } },true);
 /* undo / redo of an accept or decline: proposals that are back get their thread reopened */
 document.addEventListener("input",e=>{ if(e.inputType!=="historyUndo"&&e.inputType!=="historyRedo") return; const ed=e.target.closest&&e.target.closest(".ed"); if(!ed) return;
-  const T=thAll(); let ch=false; ed.querySelectorAll("span.ai,.imp").forEach(sp=>{ const t=sp.dataset.p&&T[sp.dataset.p]; if(t&&(t.status==="accepted"||t.status==="declined")){ delete t.status; ch=true; } });
-  if(ch) save(); requestAnimationFrame(()=>{ try{ placeAiCtl(); updateCounters(); }catch(_){} }); });
+  edReopen(ed); });
+function edReopen(ed){ const T=thAll(); let ch=false; ed.querySelectorAll("span.ai,.imp").forEach(sp=>{ const t=sp.dataset.p&&T[sp.dataset.p]; if(t&&(t.status==="accepted"||t.status==="declined")){ delete t.status; ch=true; } });
+  if(ch) save(); requestAnimationFrame(()=>{ try{ placeAiCtl(); updateCounters(); }catch(_){} }); }
 function thAll(){ S.threads=S.threads||{}; return S.threads; }
 function thWaiting(){ const T=thAll(); return prHeads().filter(sp=>sp.dataset.p&&T[sp.dataset.p]&&T[sp.dataset.p].wait).length; }
 function thIds(sc){ let changed=new Set(); sc.querySelectorAll(".ed span.ai,.ed .imp").forEach(sp=>{ if(!sp.dataset.p){ sp.dataset.p=uid("p-"); changed.add(sp.closest(".ed")); } }); changed.forEach(ed=>{ if(ed){ const f=ed.dataset.state?find(ed.dataset.state):null; if(f) f.s.doc=ed.innerHTML; else if(ed.dataset.key) S.docs[ed.dataset.key]=ed.innerHTML; } }); if(changed.size) save(); }
@@ -781,6 +825,9 @@ function openThread(sp){
   ui._draft=thDrafts(); if(ui._draft[id]){ inp.value=ui._draft[id]; setTimeout(grow,0); }
   inp.addEventListener("input",()=>{ ui._draft[id]=inp.value; thDraftsSave(); });
   inp.addEventListener("input",()=>{ if(inp.value.trim()) thSeen(sp); });
+  /* 1.1.21: Send is only active once something is typed (Hannes 16.12.) */
+  const sendBtn=pop.querySelector("[data-send]"), sendSync=()=>{ sendBtn.disabled=!inp.value.trim(); };
+  inp.addEventListener("input",sendSync); setTimeout(sendSync,0);
   const send=()=>{ const v=inp.value.trim(); if(!v) return; const T=thAll(); T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; T[id].text=prText(sp); delete ui._draft[id]; thDraftsSave(); thSeen(sp); save(); placeAiCtl(); updateCounters(); openThread(sp); };
   inp.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); e.stopPropagation(); send(); } });
   const step=d=>{ const a=prHeads(sc); if(!a.length){ thClose(); return; } const j=(a.indexOf(sp)+d+a.length)%a.length; a[j].scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>openThread(a[j]),250); };

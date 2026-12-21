@@ -1,1 +1,6 @@
+## 1.1.22 (21.12.)
+- Section "Edge cases & touchpoints" is now "Edge cases & affected features"; its Touchpoints group is "Affected features" (Hannes 21.12.: touchpoint was ambiguous).
+- Typing "[]", "[ ]" or "[x]" + space at the start of a line makes a checkbox in Open questions ("[x]" ticked), also inside an existing list item; elsewhere it starts a bullet list.
+- Undo after accepting or declining a proposal no longer duplicates blocks in sections with a heading between lists (Edge cases → Touchpoints). The stale browser step is removed; the change goes into the section's own undo list, so ⌘Z / ⌘⇧Z bring the proposal back and redo it.
+
 - implLinks(): Design and Copies always first in Implementation (preview + ticket export)

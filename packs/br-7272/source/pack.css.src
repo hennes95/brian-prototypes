@@ -1,15 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap");
-/* BR-7272 pack: Ralph's page styles (from his board's <helmet>), scoped to .b72 */
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&display=swap");
+/* BR-7272 pack: the final canvas board runs in its own shadow root (its styles inside it); only the frame is styled here */
 #pwrap .phone.b72{background:#63c0ff;overflow:hidden;position:relative;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.18)}
 #pwrap .phone.b72.b72-paper{background:#fff;cursor:pointer}
-.b72 .b72-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}
-.b72 .b72-scroll > div{min-height:100% !important;position:relative}
-.b72 .b72-over{position:absolute;inset:0;pointer-events:none;z-index:20}
-.b72 .b72-over > *{pointer-events:auto}
-.b72 a{color:#1a6fc4}.b72 a:hover{color:#0f4f8f}
-.b72 button{font-family:inherit}
-.b72 .ls-focus:focus-visible{outline:3px solid #1a6fc4;outline-offset:2px}
-.b72 .ls-row:hover{background:#f3faff !important}
-.b72 .ls-cell:hover{filter:brightness(0.96)}
-.b72 .ls-tip-box{display:none}
-.b72 .ls-tip:hover .ls-tip-box,.b72 .ls-tip:focus-within .ls-tip-box,.b72 .ls-tip.open .ls-tip-box{display:block}
+.b72 .b72-host{position:absolute;inset:0}

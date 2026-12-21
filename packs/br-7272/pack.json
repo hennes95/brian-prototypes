@@ -1,8 +1,8 @@
 {
   "ticket": "BR-7272",
   "title": "Analytics across Courses",
-  "shell": "feature@1.1.18",
-  "notes": "Desktop-only pack (like BR-7179): one Teacher web app window (1440×900), the page scrolls inside it. Step 1 (Hannes 14.12.): Ralph's clickable prototype (Claude Design board) loaded as is; restyle to the Teacher Design System later. Built by build.py from source/.",
+  "shell": "feature@1.1.22",
+  "notes": "Desktop-only pack (like BR-6639): one Teacher web app window (1720×1080, the canvas size), the page scrolls inside it. Step 2 (Hannes 21.12.): the final canvas board (Claude Design, page \"Lernstand · final\", OVFinalLernstand) replaces Ralph's unstyled prototype, in a shadow root; summary on/off as variants. PDF is still Ralph's board. Built by build.py from source/.",
   "links": {
     "Ticket": "https://app.notion.com/p/310fca9f403c80559a63f672d1aa0020",
     "Feature Workbench": "https://claude.ai/artifact/U6X2sDYNtEyvpD9oa5onsH",

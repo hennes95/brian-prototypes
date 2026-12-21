@@ -1,38 +1,64 @@
 #!/usr/bin/env python3
-"""BR-7272 pack build: Ralph's Lernstand prototype (Claude Design board) -> pack.js + pack.css
+"""BR-7272 pack build: the final canvas screen (Claude Design, page "Lernstand · final", board OVFinalLernstand) -> pack.js + pack.css
 
     python3 packs/br-7272/build.py
 
-Reads  source/lernstand.tpl.html  (Main.dc.html template; changes: logo asset, PDF link -> data-go, data-sec scroll targets,
-                                   tooltip .open, assistant panel absolute instead of fixed,
-                                   date fields = German date picker instead of native date inputs, Hannes 15.12.)
-       source/lernstand.logic.js  (Main.dc.html logic class, as is; unused chart-metric code dropped)
-       source/pdf.tpl.html        (Lernstand-PDF.dc.html; rows and bars filled by pack.js from the same values)
+Reads  source/screens/OVFinalLernstand.dc.html  (artboard copied as is from the design canvas, 21.12.)
+       source/pdf.tpl.html        (Ralph's Lernstand-PDF board; rows and bars filled by pack.js)
        source/pack.src.js         (workbench config, spec, renderer, stage)
        source/pack.css.src
+The artboard runs in its own shadow root, so its page styles (.row, .tab, .card …) can't clash with the shell.
+Pack changes to the artboard (done here, the file stays as is):
+  - logo blob -> assets/logo.png
+  - summary card on/off by variant (the canvas has both boards: OVFinalLernstand / OVFinalSummary)
+  - Wochenziel tooltip can be shown open by a state (goalCls), like the status tag and lock
+  - the assistant panel is as tall as the app window, not the browser
 Writes pack.js, pack.css. Then: python3 tools/assemble.py br-7272 (or tools/ship.py br-7272 ...)
 """
-import json
+import json, re
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 S = here / "source"
-tpl = (S / "lernstand.tpl.html").read_text()
-pdf = (S / "pdf.tpl.html").read_text()
-logic = (S / "lernstand.logic.js").read_text()
-src = (S / "pack.src.js").read_text()
 cfg = json.loads((here / "pack.json").read_text())
+
+def sub1(old, new, s):
+    assert s.count(old) == 1, old[:80]
+    return s.replace(old, new)
+
+def parse(path):
+    s = path.read_text()
+    body = re.search(r"<x-dc>(.*)</x-dc>", s, re.S).group(1)
+    helmet = re.search(r"<helmet>(.*?)</helmet>", body, re.S)
+    css = "\n".join(re.findall(r"<style>(.*?)</style>", helmet.group(1), re.S)) if helmet else ""
+    tpl = body.replace(helmet.group(0), "") if helmet else body
+    tpl = re.sub(r"/_blob/[0-9a-f]+", "assets/logo.png", tpl)
+    tpl = sub1('<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:stretch">\n<section aria-label="Zusammenfassung" class="card vis" hidden="" style="position:relative">',
+               '<div style="display:grid;grid-template-columns:{{sumCols}};gap:24px;align-items:stretch">\n<section aria-label="Zusammenfassung" class="card vis" data-off="{{sumOff}}" style="position:relative">', tpl)
+    tpl = sub1('class="tipw gtw"', 'class="tipw gtw {{c.goalCls}}"', tpl)
+    # sc-for / sc-if become <template> tags, so the HTML parser keeps them in place
+    tpl = re.sub(r"<sc-(for|if)\b", r"<template data-sc-\1", tpl)
+    tpl = re.sub(r"</sc-(for|if)>", "</template>", tpl)
+    css = re.sub(r"(^|[}\s,])body(?=[\s{,:])", r"\1.dcbody", css)
+    css = css.replace('section[aria-label="Zusammenfassung"][hidden]', 'section[aria-label="Zusammenfassung"][data-off="1"]')
+    css += '\nsection[data-off="1"]{display:none !important}\n.ta{height:var(--wh) !important;min-height:0 !important}\n'
+    props = json.loads(re.search(r"data-props='([^']*)'", s).group(1))
+    pv = props.pop("$preview", {})
+    logic = re.search(r"<script type=\"text/x-dc\"[^>]*>(.*?)</script>", s, re.S).group(1)
+    logic = sub1("class Component extends DCLogic", "class Lernstand extends DCLogic", logic)
+    return {"file": path.name, "tpl": tpl.strip(), "css": css, "w": pv.get("width")}, logic
+
+screen, logic = parse(S / "screens" / "OVFinalLernstand.dc.html")
+pdf = (S / "pdf.tpl.html").read_text()
+src = (S / "pack.src.js").read_text()
 NAMES = {"Ticket": "BR-7272 · Analytics across Courses", "Feature Workbench": "Feature Workbench", "Prototype": "Prototype (browser)", "Copies": "Copies BR-7272", "Design": "Figma · BR-7272"}
 links = json.dumps([{"label": k, "name": NAMES.get(k, k), "url": v} for k, v in cfg["links"].items() if v], ensure_ascii=False)
 mark = "links:[]    /* filled from pack.json → links below */"
-assert mark in src
-src = src.replace(mark, "links:" + links + "    /* from pack.json → links (build.py) */")
-# the logic class extends DCLogic, which pack.src.js defines: put the class after it
-anchor = "/* ---------- pack: date picker"
-assert anchor in src
-src = src.replace(anchor, logic + "\n" + anchor, 1)
+src = sub1(mark, "links:" + links + "    /* from pack.json → links (build.py) */", src)
+anchor = "/* ---------- screen logic (from the artboard) ---------- */"
+src = sub1(anchor, anchor + "\n" + logic, src)
 (here / "pack.js").write_text(
     "/* generated by packs/br-7272/build.py: edit source/*, then rebuild */\n"
-    f"const LS_TPL = {json.dumps(tpl, ensure_ascii=False)};\nconst PDF_TPL = {json.dumps(pdf, ensure_ascii=False)};\n" + src)
+    f"const SCREEN = {json.dumps(screen, ensure_ascii=False)};\nconst PDF_TPL = {json.dumps(pdf, ensure_ascii=False)};\n" + src)
 (here / "pack.css").write_text((S / "pack.css.src").read_text())
 print("pack.js + pack.css written")
