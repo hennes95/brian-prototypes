@@ -47,7 +47,7 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredCl
     else if(!jeq(l[k],b[k])) out[k]=structuredClone(l[k]); }
   return out; }
 const syncEl=document.getElementById("sync");
-const SHELL_V="1.1.21"; /* shown next to the save status so a stale tab is visible */
+const SHELL_V="1.1.22"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
 /* 1.1.19: edits to the pack's spec text reach the database (Hannes 16.12., BR-6639). Claude working inside the page edits the
    spec in pack.js (DEFAULT), but the stored spec always wins on load, so such an edit showed and then jumped back.
@@ -766,12 +766,26 @@ function edUndoable(ed,mutate){ const before=ed.innerHTML; mutate(); const after
   if(done){ const want=document.createElement("div"); want.innerHTML=after; const cnt=r=>r.querySelectorAll("span.ai,.imp").length;
     const sig=r=>[...r.querySelectorAll("h1,h2,h3,h4,h5,h6,p,ul,ol,li,div")].map(n=>n.tagName+">"+(n.parentElement===r?"":n.parentElement.tagName)).join(","), txt=r=>r.textContent.replace(/\s+/g," ").trim();
     if(cnt(ed)!==cnt(want) || sig(ed)!==sig(want) || txt(ed)!==txt(want)) done=false; }
-  if(!done) ed.innerHTML=after;
+  /* 1.1.22: the browser had already recorded the insertHTML step; left in its history, ⌘Z replayed it on the replaced
+     content and added a copy of the section each time (Touchpoints twice, Hannes 21.12.). Take that step out of the
+     history again, then replace, and keep the step in the section's own undo list so ⌘Z still brings it back */
+  if(!done){ let tried=false; try{ if(ed.innerHTML!==before){ tried=true; document.execCommand("undo"); } }catch(_){}
+    ed.innerHTML=after; edOwnPush(ed,before,after); if(tried) getSelection().removeAllRanges(); }
   if(sc) sc.scrollTop=top; return ed; }
+/* 1.1.22: own undo list per section, used when the browser can't record an accept / decline as one clean step.
+   ⌘Z only takes it when the section still looks exactly as right after that change; anything typed since → the browser's own undo */
+const edOwn=new WeakMap();
+function edOwnPush(ed,before,after){ const o=edOwn.get(ed)||{u:[],r:[]}; o.u.push({before,after}); o.r=[]; if(o.u.length>30) o.u.shift(); edOwn.set(ed,o); }
+function edOwnStep(ed,redo){ const o=edOwn.get(ed); if(!o) return false; const from=redo?o.r:o.u, to=redo?o.u:o.r, st=from[from.length-1];
+  if(!st||ed.innerHTML!==(redo?st.before:st.after)) return false; from.pop(); to.push(st); ed.innerHTML=redo?st.after:st.before; edReopen(ed); edSave(ed); return true; }
+document.addEventListener("keydown",e=>{ if(!(e.metaKey||e.ctrlKey)||e.altKey||(e.key||"").toLowerCase()!=="z"&&e.key!=="y") return;
+  const ed=e.target.closest&&e.target.closest(".ed"); if(!ed) return; const redo=e.shiftKey||e.key==="y";
+  if(edOwnStep(ed,redo)){ e.preventDefault(); e.stopPropagation(); } },true);
 /* undo / redo of an accept or decline: proposals that are back get their thread reopened */
 document.addEventListener("input",e=>{ if(e.inputType!=="historyUndo"&&e.inputType!=="historyRedo") return; const ed=e.target.closest&&e.target.closest(".ed"); if(!ed) return;
-  const T=thAll(); let ch=false; ed.querySelectorAll("span.ai,.imp").forEach(sp=>{ const t=sp.dataset.p&&T[sp.dataset.p]; if(t&&(t.status==="accepted"||t.status==="declined")){ delete t.status; ch=true; } });
-  if(ch) save(); requestAnimationFrame(()=>{ try{ placeAiCtl(); updateCounters(); }catch(_){} }); });
+  edReopen(ed); });
+function edReopen(ed){ const T=thAll(); let ch=false; ed.querySelectorAll("span.ai,.imp").forEach(sp=>{ const t=sp.dataset.p&&T[sp.dataset.p]; if(t&&(t.status==="accepted"||t.status==="declined")){ delete t.status; ch=true; } });
+  if(ch) save(); requestAnimationFrame(()=>{ try{ placeAiCtl(); updateCounters(); }catch(_){} }); }
 function thAll(){ S.threads=S.threads||{}; return S.threads; }
 function thWaiting(){ const T=thAll(); return prHeads().filter(sp=>sp.dataset.p&&T[sp.dataset.p]&&T[sp.dataset.p].wait).length; }
 function thIds(sc){ let changed=new Set(); sc.querySelectorAll(".ed span.ai,.ed .imp").forEach(sp=>{ if(!sp.dataset.p){ sp.dataset.p=uid("p-"); changed.add(sp.closest(".ed")); } }); changed.forEach(ed=>{ if(ed){ const f=ed.dataset.state?find(ed.dataset.state):null; if(f) f.s.doc=ed.innerHTML; else if(ed.dataset.key) S.docs[ed.dataset.key]=ed.innerHTML; } }); if(changed.size) save(); }
