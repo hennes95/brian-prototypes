@@ -38,6 +38,12 @@ def parse(path):
     tpl = sub1('<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:stretch">\n<section aria-label="Zusammenfassung" class="card vis" hidden="" style="position:relative">',
                '<div style="display:grid;grid-template-columns:{{sumCols}};gap:24px;align-items:stretch">\n<section aria-label="Zusammenfassung" class="card vis" data-off="{{sumOff}}" style="position:relative">', tpl)
     tpl = sub1('class="tipw gtw"', 'class="tipw gtw {{c.goalCls}}"', tpl)
+    # 22.12. (Hannes): views for the edge cases
+    tpl = sub1('<span class="strong">{{c.subject}}</span></span>', '<span class="stack" style="gap:2px;min-width:0"><span class="strong">{{c.subject}}</span><sc-if value="{{c.period}}"><span class="small">{{c.period}}</span></sc-if></span></span>', tpl)
+    tpl = sub1('<span class="stl">Was der Status bedeutet</span><span class="stp">{{c.desc}}</span><span class="stl">Empfehlung</span><span class="stp">{{c.action}}</span><span class="stl">Verlauf des Status</span><sc-for list="{{c.histR}}" as="h" hint-placeholder-count="2"><span class="sth"><span class="stk">{{h.kw}}</span><span class="chip" style="background:{{h.tint}};color:{{h.color}}">{{h.name}}</span></span></sc-for>',
+               '<span class="stl">{{c.descLabel}}</span><span class="stp">{{c.desc}}</span><sc-if value="{{c.hasStatus}}"><span class="stl">Empfehlung</span><span class="stp">{{c.action}}</span><span class="stl">Verlauf des Status</span><sc-for list="{{c.histR}}" as="h" hint-placeholder-count="2"><span class="sth"><span class="stk">{{h.kw}}</span><span class="chip" style="background:{{h.tint}};color:{{h.color}}">{{h.name}}</span></span></sc-for></sc-if>', tpl)
+    tpl = sub1('<span>{{cellDetail.note}}</span></div></sc-if>', '<span>{{cellDetail.note}}</span><sc-if value="{{cellDetail.hasPhotos}}"><span style="display:flex;gap:8px;margin-top:4px"><sc-for list="{{cellDetail.photos}}" as="ph"><img src="{{ph.src}}" alt="{{ph.alt}}" style="width:160px;height:120px;object-fit:cover;border-radius:8px;display:block"></sc-for></span></sc-if></div></sc-if>', tpl)
+    tpl = sub1('</button></form>\n</sc-if>', '</button></form>\n</sc-if><sc-if value="{{cellDetail.noCommentNote}}"><p class="small">{{cellDetail.noCommentNote}}</p></sc-if>', tpl)
     # sc-for / sc-if become <template> tags, so the HTML parser keeps them in place
     tpl = re.sub(r"<sc-(for|if)\b", r"<template data-sc-\1", tpl)
     tpl = re.sub(r"</sc-(for|if)>", "</template>", tpl)
