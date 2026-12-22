@@ -828,14 +828,21 @@ function openThread(sp){
   /* 1.1.21: Send is only active once something is typed (Hannes 16.12.) */
   const sendBtn=pop.querySelector("[data-send]"), sendSync=()=>{ sendBtn.disabled=!inp.value.trim(); };
   inp.addEventListener("input",sendSync); setTimeout(sendSync,0);
-  const send=()=>{ const v=inp.value.trim(); if(!v) return; const T=thAll(); T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; T[id].text=prText(sp); delete ui._draft[id]; thDraftsSave(); thSeen(sp); save(); placeAiCtl(); updateCounters(); openThread(sp); };
-  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); e.stopPropagation(); send(); } });
+  /* 22.12.: the reply is stored and saved first; everything after it (dots, counters, reopening) can't lose it any more.
+     Each attempt is logged in S.sendlog (last 20) so a failure inside claude.ai can be traced. */
+  const sendLog=(o)=>{ try{ S.sendlog=(S.sendlog||[]).slice(-19); S.sendlog.push(Object.assign({at:new Date().toISOString(),id},o)); }catch(_){} };
+  const send=(via)=>{ const v=inp.value.trim(); sendLog({step:"start",via:via||"?",len:v.length,conn:!!(sp&&sp.isConnected)}); if(!v) return;
+    try{ const T=thAll(); T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; delete ui._draft[id]; thDraftsSave(); sendLog({step:"stored"}); save(); }
+    catch(e){ sendLog({step:"store-failed",err:String(e&&e.message||e)}); save(); sendBtn.textContent="Not sent"; return; }
+    try{ thAll()[id].text=prText(sp); thSeen(sp); placeAiCtl(); updateCounters(); }catch(e){ sendLog({step:"after-failed",err:String(e&&e.message||e)}); save(); }
+    inp.value=""; openThread(sp); };
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); e.stopPropagation(); send("enter"); } });
   const step=d=>{ const a=prHeads(sc); if(!a.length){ thClose(); return; } const j=(a.indexOf(sp)+d+a.length)%a.length; a[j].scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>openThread(a[j]),250); };
   const finish=ok=>{ const why=inp.value.trim(); delete ui._draft[id]; thDraftsSave(); const T=thAll(); if(why){ T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:why,at:new Date().toISOString(),why:!ok}); }
     const ed2=prApply(sp,ok);
     edSave(ed2); placeAiCtl(); updateCounters(); const a=prHeads(sc); thClose(); if(a.length){ const nx=a[Math.min(i,a.length-1)]; nx.scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>openThread(nx),250); } };
   pop.addEventListener("click",e=>{ const b=e.target.closest("[data-th]"); if(!b) return; e.preventDefault(); const k=b.dataset.th;
-    if(k==="x") thClose(); else if(k==="up") step(-1); else if(k==="down") step(1); else if(k==="ok") finish(true); else if(k==="no") finish(false); else if(k==="send") send(); });
+    if(k==="x") thClose(); else if(k==="up") step(-1); else if(k==="down") step(1); else if(k==="ok") finish(true); else if(k==="no") finish(false); else if(k==="send") send("click"); });
   /* 22.12.: Send goes through the popup's own click handler, like Accept / Decline (a direct listener on the button missed clicks inside claude.ai) */
   pop.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); thClose(); } else e.stopPropagation(); });
   const r=pop.getBoundingClientRect(); if(r.bottom>innerHeight-12) sc.scrollBy({top:r.bottom-innerHeight+24,behavior:"smooth"});
