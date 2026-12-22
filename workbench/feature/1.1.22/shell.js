@@ -398,7 +398,7 @@ function renderDoc(force){
   h+=`<h2 class="grp-h" data-grp-h="edges">Edge cases & affected features</h2>`+blk("edges","Across screens",S.docs.edges,"Edge cases across screens: empty, loading, error, limits, other platforms. Write “none” if checked.","edges")
     +(CONTEXTS.length?`<h3 class="tp-group">Affected features</h3>`+CONTEXTS.map(t=>{ const sm=tpModes(t), txt=S.docs["tp:"+t.id]||"";
       /* 1.1.9: a touchpoint that has its own screens under Solution only links there; it gets no text field (unless old text is still in it) */
-      const link=sm.length?`<p class="tp-sol">Specced in Solution: ${sm.map(m=>`<button class="tp-go" data-tpgo="${m.id}">${esc(m.name)} →</button>`).join(" ")}</p>`:"";
+      const link=sm.length?`<p class="tp-sol">Has its own screens under Solution: ${sm.map(m=>`<button class="tp-go" data-tpgo="${m.id}">${esc(m.name)} →</button>`).join(", ")}</p>`:"";
       const ed=(!sm.length||textOf(txt).trim())?`<div class="ed" contenteditable="true" data-key="tp:${t.id}" data-ph="What differs here: background, what sits below the field, placement, copy. Only the screens that differ." spellcheck="true">${txt}</div>`:"";
       return `<section class="dsec tp-sec${sm.length?" tp-has":""}" data-sec="tp:${t.id}" data-grp="edges"><h3 class="sec-h">${esc(t.name)}${t.figma?` <a class="tp-fig" href="${t.figma}" target="_blank" rel="noopener">Figma ↗</a>`:""}${t.note?` <span class="tp-nb">${esc(t.note)}</span>`:""}</h3>${link}${ed}</section>`; }).join(""):"");
   h+=`<h2 class="grp-h" data-grp-h="side">Side effects</h2>`+blk("data","Effects on existing data",S.docs.data,"How existing data is affected (threads, settings, progress, analytics …) and how it's handled. Write “none” if checked.","side")
