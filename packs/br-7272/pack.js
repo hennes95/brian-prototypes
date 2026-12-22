@@ -544,6 +544,8 @@ class Lernstand extends DCLogic {
     return years;
   }
 
+  /* R2: last 3 weeks relative, older ones as KW, everywhere a week is named (Hannes 22.12.) */
+  wkLabel(w, cap){ var d = 12 - w, s = d === 0 ? 'diese Woche' : d === 1 ? 'letzte Woche' : d <= 3 ? 'vor ' + d + ' Wochen' : 'KW ' + (34 + w); return cap ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   dp(which){
     const self = this, s = this.state, key = which === "from" ? "customFrom" : "customTo", val = s[key];
     const MIN = "2026-08-17", MAX = "2026-11-12";
@@ -666,7 +668,7 @@ class Lernstand extends DCLogic {
         goalText = g.reached ? 'erreicht' : 'verfehlt';
       } else {
         goalText = g.reached + ' von ' + g.total + ' erreicht';
-        if (g.total <= 6) dots = g.list.map(function (x) { return { bg: x.ok ? '#157ec5' : '#ffffff', label: 'KW ' + (34 + x.w) + ': ' + (x.ok ? 'erreicht' : 'verfehlt') }; });
+        if (g.total <= 6) dots = g.list.map(function (x) { return { bg: x.ok ? '#157ec5' : '#ffffff', label: self.wkLabel(x.w, true) + ': ' + (x.ok ? 'erreicht' : 'verfehlt') }; });
       }
       var goal2;
       if (!gw.length) goal2 = c.target === null ? '–––' : (curIn ? c.target + ' %' : '–');
@@ -729,7 +731,7 @@ class Lernstand extends DCLogic {
       for (var wk = wA; wk <= wB; wk++) {
         var lo = Math.max(r.a, wk * 7), hi = Math.min(r.b, T, wk * 7 + 6), parts2 = [];
         m.courses.forEach(function (c) { var v = 0; for (var dx = lo; dx <= hi; dx++) v += minAt(c, dx); if (v) parts2.push({ c: c, v: v }); });
-        cvals.push({ label: 'KW ' + (34 + wk) + (hi - lo < 6 ? '*' : ''), parts: parts2, fut: false, full: hi - lo >= 6 });
+        cvals.push({ label: self.wkLabel(wk, true) + (hi - lo < 6 ? '*' : ''), parts: parts2, fut: false, full: hi - lo >= 6 });
       }
     }
     var cmax = Math.max.apply(null, cvals.map(function (x) { return x.parts.reduce(function (a, p) { return a + p.v; }, 0); }).concat([1]));
@@ -817,7 +819,7 @@ class Lernstand extends DCLogic {
           parts: parts, text: text, sub: future || v === 0 ? '' : '+' + dv + ' %',
           bg: sh.bg, fg: sh.fg, border: future ? '1px dashed #dddddd' : '0', outline: isSel ? '2px solid #3a3a3a' : '0',
           mark: mark, dot: sh.fg, cnt: cnt,
-          aria: c.subject + ', ' + (col.d !== null ? WD[col.d] + ' ' + self.fmtDate(self.dateIdx(col.w * 7 + col.d)) : 'KW ' + (34 + col.w)) + ': ' + (future ? 'noch offen' : self.fmtMin(v)) + (mark ? ', mit Notiz oder Kommentar' : ''),
+          aria: c.subject + ', ' + (col.d !== null ? WD[col.d] + ' ' + self.fmtDate(self.dateIdx(col.w * 7 + col.d)) : self.wkLabel(col.w, true)) + ': ' + (future ? 'noch offen' : self.fmtMin(v)) + (mark ? ', mit Notiz oder Kommentar' : ''),
           pick: function () { self.setState({ cell: { cid: c.id, w: col.w, d: col.d }, composer: null, cdraft: '' }); }
         };
       });
@@ -868,7 +870,7 @@ class Lernstand extends DCLogic {
         var dw3 = sel.w;
         cellDetail = Object.assign({}, cellDetail, {
           stats: [{ v: self.fmtMin(sc.min[sel.w]), l: 'Lernzeit' }, { v: '+' + dv2 + ' %', l: 'Fortschritt' }, { v: String(sc.daily[sel.w].length), l: 'Lerntage' }],
-          has: true, empty: false, title: sc.subject + ' · KW ' + (34 + sel.w) + ' (' + self.fmtDate(self.dateIdx(sel.w * 7)) + '–' + self.fmtDate(self.dateIdx(sel.w * 7 + 6)) + ')', lines: lines2,
+          has: true, empty: false, title: sc.subject + ' · ' + self.wkLabel(sel.w, true) + ' (' + self.fmtDate(self.dateIdx(sel.w * 7)) + '–' + self.fmtDate(self.dateIdx(sel.w * 7 + 6)) + ')', lines: lines2,
           weekItems: weekItems, hasWeekItems: weekItems.length > 0, canDrill: true,
           drill: function () { if (dw3 === 12) self.setState({ period: 'thisWeek', cell: null, allDays: false, composer: null, cdraft: '' }); else self.setState({ period: 'custom', customFrom: self.isoOf(dw3 * 7), customTo: self.isoOf(dw3 * 7 + 6), cell: null, allDays: false, composer: null, cdraft: '' }); }
         });
