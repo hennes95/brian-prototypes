@@ -67,7 +67,7 @@ def parse(path):
             '\nsection[aria-label="Kurse"]:has(.es){padding:48px 40px;background:none !important;border:0 !important;box-shadow:none !important}section[aria-label="Kurse"]:has(.es)>:not(.emp){display:none !important}'
             '\n.es{order:2;display:flex;flex-direction:column;align-items:center;gap:40px;padding:46px 0;text-align:center}.esv img{width:112px;height:auto;display:block}.est{display:flex;flex-direction:column;gap:12px;align-items:center}.esh{font:700 20px/1.3 "Nunito Sans",sans-serif;color:#3a3a3a}.ess{font:500 15px/1.4 "Nunito Sans",sans-serif;color:#858585;max-width:420px;text-wrap:pretty}'
             '\nsection:has(>.emx)>:not(.emp):not(:nth-child(2)){display:none !important}section:has(>.emx)>:nth-child(2){order:1}.emx{order:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.emx p{margin:0}'
-            '\n.sk2.dash .v{color:#b1b1b1;letter-spacing:2px;font-weight:500}'
+            '\n.sk2.dash .v{font-size:15px;font-weight:700;color:#585858;letter-spacing:2px}'
             '\ndiv:has(.es) .sk2 .v{color:#b1b1b1;letter-spacing:2px;font-weight:500}\n')
     g4css = "\n".join(re.findall(r"<style>(.*?)</style>", g4, re.S))
     css += "\n" + "".join(r for r in re.findall(r"[^{}]+\{[^{}]*\}", g4css) if "g3" in r) + "\n"
@@ -85,6 +85,8 @@ def parse(path):
     logic = sub1("if (a === b) return b === T ? 'Heute, ' + f(da) : f(da);", "if (a === b) return b === T ? 'Heute' : f(da);", logic)
     # 22.12. (Hannes): R2 = this week, last week and 2 weeks ago read relative, older weeks as KW (as in Figma)
     assert logic.count("d <= 3 ?") == 3; logic = logic.replace("d <= 3 ?", "d <= 2 ?")
+    # 22.12. (Hannes): »Zuletzt aktiv« is never red, the status tag already says it
+    logic = sub1("lastCol: lastIdx < r.a ? '#d94c4c' : '#3a3a3a'", "lastCol: '#3a3a3a'", logic)
     logic = sub1("    var NOTES = {", "    var NOTES = EMPTY ? {} : {", logic)
     logic = sub1("    var TCOMMENTS = {", "    var TCOMMENTS = EMPTY ? {} : {", logic)
 
