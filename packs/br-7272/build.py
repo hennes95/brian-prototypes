@@ -42,6 +42,7 @@ def parse(path):
     tpl = sub1('<span class="strong">{{c.subject}}</span></span>', '<span class="stack" style="gap:2px;min-width:0"><span class="strong">{{c.subject}}</span><sc-if value="{{c.period}}"><span class="small">{{c.period}}</span></sc-if></span></span>', tpl)
     tpl = sub1('<span class="stl">Was der Status bedeutet</span><span class="stp">{{c.desc}}</span><span class="stl">Empfehlung</span><span class="stp">{{c.action}}</span><span class="stl">Verlauf des Status</span><sc-for list="{{c.histR}}" as="h" hint-placeholder-count="2"><span class="sth"><span class="stk">{{h.kw}}</span><span class="chip" style="background:{{h.tint}};color:{{h.color}}">{{h.name}}</span></span></sc-for>',
                '<span class="stl">{{c.descLabel}}</span><span class="stp">{{c.desc}}</span><sc-if value="{{c.hasStatus}}"><span class="stl">Empfehlung</span><span class="stp">{{c.action}}</span><span class="stl">Verlauf des Status</span><sc-for list="{{c.histR}}" as="h" hint-placeholder-count="2"><span class="sth"><span class="stk">{{h.kw}}</span><span class="chip" style="background:{{h.tint}};color:{{h.color}}">{{h.name}}</span></span></sc-for></sc-if>', tpl)
+    tpl = sub1('<div class="sk2 e">', '<div class="sk2 e {{k.dashCls}}">', tpl)
     tpl = sub1('class="cellb"', 'class="cellb {{cl.cls}}"', tpl)
     tpl = sub1('<div class="mdlh"><h3>Lerntagebuch von Alexandra – {{cellDetail.title}}</h3>', '<div class="mdlh"><h3>Lerntagebuch von Alexandra – {{cellDetail.title}}</h3><span class="oos">Out of scope · existing Lerntagebuch design</span>', tpl)
     # 22.12. (Hannes): the two empty states. Not in any course: the page is one empty state (design system Empty State, brain-wondering). In courses, no data: values empty (R3), time chart and Lerntagebuch show a note when the whole period is empty
@@ -66,6 +67,7 @@ def parse(path):
             '\nsection[aria-label="Kurse"]:has(.es){padding:48px 40px;background:none !important;border:0 !important;box-shadow:none !important}section[aria-label="Kurse"]:has(.es)>:not(.emp){display:none !important}'
             '\n.es{order:2;display:flex;flex-direction:column;align-items:center;gap:40px;padding:46px 0;text-align:center}.esv img{width:112px;height:auto;display:block}.est{display:flex;flex-direction:column;gap:12px;align-items:center}.esh{font:700 20px/1.3 "Nunito Sans",sans-serif;color:#3a3a3a}.ess{font:500 15px/1.4 "Nunito Sans",sans-serif;color:#858585;max-width:420px;text-wrap:pretty}'
             '\nsection:has(>.emx)>:not(.emp):not(:nth-child(2)){display:none !important}section:has(>.emx)>:nth-child(2){order:1}.emx{order:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.emx p{margin:0}'
+            '\n.sk2.dash .v{color:#b1b1b1;letter-spacing:2px;font-weight:500}'
             '\ndiv:has(.es) .sk2 .v{color:#b1b1b1;letter-spacing:2px;font-weight:500}\n')
     g4css = "\n".join(re.findall(r"<style>(.*?)</style>", g4, re.S))
     css += "\n" + "".join(r for r in re.findall(r"[^{}]+\{[^{}]*\}", g4css) if "g3" in r) + "\n"

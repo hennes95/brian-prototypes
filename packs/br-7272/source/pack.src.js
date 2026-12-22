@@ -231,10 +231,10 @@ class LernstandWB extends Lernstand {
     /* empty states (Hannes 22.12.): not in any course (B) / in courses, no data yet (D) */
     v.emB = s.empty === "none"; v.emD = s.empty === "nodata";
     if (v.emB) (v.kpis || []).forEach(k => { k.parts = [{ big:true, small:false, t:"–––" }]; k.hasTag = false; k.hasBar = false; });
-    /* no data in the period (Hannes 22.12., Figma L4): stat cards show 0 with their total, table cells »–––« (R3); status, progress and »Zuletzt aktiv« stay as before the period */
+    /* no data in the period (Hannes 22.12., Figma L4): values with a total show 0 (»0 /6«), all others »–––«, Lernzeit included (R3); status, progress and »Zuletzt aktiv« stay as before the period */
     if (v.emD){ const nGoals = this.model().courses.filter(c => c.target != null).length;
       (v.kpis || []).forEach((k, i) => { const own = (k.parts || []).find(x => x.small);
-        k.parts = [{ big:true, small:false, t:"0" }, { big:false, small:true, t: i === 0 ? "min" : i === 2 ? "/" + nGoals : (own ? own.t : "") }]; k.hasTag = false; k.hasBar = false;
+        k.parts = i === 0 ? [{ big:true, small:false, t:"–––" }] : [{ big:true, small:false, t:"0" }, { big:false, small:true, t: i === 2 ? "/" + nGoals : (own ? own.t : "") }]; k.hasTag = false; k.hasBar = false; k.dashCls = i === 0 ? "dash" : "";
         if (i === 2) k.sub = "Kurse mit erreichtem Wochenziel"; });
       rows.forEach(r => Object.assign(r, { goal2:"–––", hasGoalDelta:false, hasGoalTip:false, goalColor:"#b1b1b1", goalLs:"2px", goalWeight:500, goalTip:"" })); }
     /* not a course admin: the Lerntagebuch is view-only, days can't be opened (Hannes 22.12., open question for Ralph) */
