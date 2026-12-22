@@ -50,6 +50,11 @@ function merge3(b,l,r){ if(!b) return structuredClone(l); r=structuredClone(r); 
 const syncEl=document.getElementById("sync");
 const SHELL_V="1.1.22"; /* shown next to the save status so a stale tab is visible */
 const setSync=t=>{ syncEl.textContent=t+" · "+SHELL_V; };
+/* 22.12. (Hannes): debug log in the database, so Claude can trace problems that only happen inside claude.ai.
+   S.errlog keeps the last 30 errors (uncaught errors, failed promises, failed saves); S.sendlog keeps thread sends. */
+function errLog(kind,e,extra){ try{ S.errlog=(S.errlog||[]).slice(-29); S.errlog.push(Object.assign({at:new Date().toISOString(),kind,v:SHELL_V,msg:String(e&&(e.message||e.reason&&e.reason.message||e.reason)||e).slice(0,300),stack:String(e&&(e.stack||e.error&&e.error.stack||e.reason&&e.reason.stack)||"").slice(0,400)},extra||{})); }catch(_){} }
+window.addEventListener("error",e=>{ errLog("error",e.error||e.message,{src:String(e.filename||"").split("/").pop()+":"+e.lineno}); try{ save(); }catch(_){} });
+window.addEventListener("unhandledrejection",e=>{ errLog("promise",e.reason||e); try{ save(); }catch(_){} });
 /* 1.1.19: edits to the pack's spec text reach the database (Hannes 16.12., BR-6639). Claude working inside the page edits the
    spec in pack.js (DEFAULT), but the stored spec always wins on load, so such an edit showed and then jumped back.
    The database keeps the pack text it last absorbed (packBase). On load, a field whose pack text changed since packBase is taken
@@ -130,7 +135,7 @@ async function flush(){ tmr=null; if(!DOC) return; if(saving){ again=true; retur
     const fromElsewhere=valid(remote)&&!jeq({...merged,updated:0},{...snap,updated:0});
     S=merge3(snap,S,merged); S.updated=merged.updated; dirty=false; setSync("saved");
     if(fromElsewhere){ const a=document.activeElement; if((a&&a.closest&&a.closest(".ed,.sec-name"))||document.querySelector(".thpop")) needRender=true; else render(true); }
-    if(Date.now()-lastSnap>600000){ lastSnap=Date.now(); try{ await DB.doc("history/"+S.updated.replace(/[^0-9T]/g,"")).set({at:S.updated,data:JSON.parse(JSON.stringify(S))}); }catch(e){} } }catch(e){ setSync("save failed · kept locally"); }
+    if(Date.now()-lastSnap>600000){ lastSnap=Date.now(); try{ await DB.doc("history/"+S.updated.replace(/[^0-9T]/g,"")).set({at:S.updated,data:JSON.parse(JSON.stringify(S))}); }catch(e){} } }catch(e){ setSync("save failed · kept locally"); errLog("save",e); }
   saving=false; if(again){ again=false; flush(); } }
 
 /* ================= helpers ================= */
