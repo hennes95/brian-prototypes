@@ -1,4 +1,5 @@
 ## 1.1.22 (21.12.)
+- 22.12. fix (root cause of lost thread replies): threads merged in from the database were frozen objects, so a reply couldn't be added ("object is not extensible"); merge3 now copies remote data, and Send copies the thread before adding
 - 22.12. fix: Send stores and saves the reply before anything else, logs each attempt (S.sendlog, last 20) and says "Not sent" if storing fails
 - 22.12. fix: thread Send handled by the popup's click handler (like Accept / Decline); clicks on Send inside claude.ai sometimes never reached it (Gaps & Issues: "Proposal thread: Send click does nothing")
 - Section "Edge cases & touchpoints" is now "Edge cases & affected features"; its Touchpoints group is "Affected features" (Hannes 21.12.: touchpoint was ambiguous).

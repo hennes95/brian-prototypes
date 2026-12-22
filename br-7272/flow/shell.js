@@ -34,7 +34,8 @@ function mergeModes(b=[],l=[],r=[]){ const find=(arr,id)=>(arr||[]).find(x=>x.id
     for(const f of MFIELDS) if(jeq(om[f],bm[f])) om[f]=structuredClone(rm[f]);
     for(const os of om.states||[]){ const bs=find(bm.states,os.id), rs=find(rm.states,os.id); if(!bs||!rs) continue; for(const f of SFIELDS) if(jeq(os[f],bs[f])) os[f]=structuredClone(rs[f]); } }
   return out; }
-function merge3(b,l,r){ if(!b) return structuredClone(l); const out=structuredClone(r);
+/* 22.12.: remote data from the database can arrive frozen; work on a copy, or threads taken from it can't take new messages ("object is not extensible") */
+function merge3(b,l,r){ if(!b) return structuredClone(l); r=structuredClone(r); const out=structuredClone(r);
   const keys=new Set([...Object.keys(l||{}),...Object.keys(r||{})]);
   for(const k of keys){
     if(k==="docs"){ const bd=b.docs||{}, ld=l.docs||{}, o=Object.assign({},r.docs||{}); for(const dk of new Set([...Object.keys(ld),...Object.keys(bd)])) if(!jeq(ld[dk],bd[dk])){ if(ld[dk]===undefined) delete o[dk]; else o[dk]=ld[dk]; } out.docs=o; }
@@ -832,7 +833,7 @@ function openThread(sp){
      Each attempt is logged in S.sendlog (last 20) so a failure inside claude.ai can be traced. */
   const sendLog=(o)=>{ try{ S.sendlog=(S.sendlog||[]).slice(-19); S.sendlog.push(Object.assign({at:new Date().toISOString(),id},o)); }catch(_){} };
   const send=(via)=>{ const v=inp.value.trim(); sendLog({step:"start",via:via||"?",len:v.length,conn:!!(sp&&sp.isConnected)}); if(!v) return;
-    try{ const T=thAll(); T[id]=T[id]||{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; delete ui._draft[id]; thDraftsSave(); sendLog({step:"stored"}); save(); }
+    try{ const T=thAll(); T[id]=T[id]?Object.assign({},T[id],{msgs:[...(T[id].msgs||[])],prev:[...(T[id].prev||[])]}):{msgs:[],prev:[]}; T[id].msgs.push({w:"h",t:v,at:new Date().toISOString()}); T[id].wait=true; delete ui._draft[id]; thDraftsSave(); sendLog({step:"stored"}); save(); }
     catch(e){ sendLog({step:"store-failed",err:String(e&&e.message||e)}); save(); sendBtn.textContent="Not sent"; return; }
     try{ thAll()[id].text=prText(sp); thSeen(sp); placeAiCtl(); updateCounters(); }catch(e){ sendLog({step:"after-failed",err:String(e&&e.message||e)}); save(); }
     inp.value=""; openThread(sp); };
