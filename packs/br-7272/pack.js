@@ -65,7 +65,7 @@ const STATE_DOCS = {
   "ti-chart": ul("Learning time per week, by course"),
   "jo-grid": ul("Default view"),
   "jo-day": ul("Click on a day opens it, with a comment field"),
-  "jo-week": ul("Longer periods: one cell per week"),
+  "jo-week": ul("Always one column per day", "Longer periods → latest 14 days, earlier ones on request"),
   "as-open": ul("Panel beside the page, context = this student and period", "Suggested questions"),
   "as-chat": ul("Answer from the page's data"),
   "ar-list": ul("Courses whose Kurszeitraum has ended"),
@@ -77,7 +77,7 @@ const MODES = [
   { id:"ov", name:"Lernstand · period, summary, KPIs", ctx:"directory", states:[["ov-week","Diese Woche"],["ov-30","Letzte 30 Tage"],["ov-90","Letzte 90 Tage"],["ov-all","Gesamter Zeitraum"],["ov-custom","Benutzerdefiniert"],["ov-date","Benutzerdefiniert · date picker"]] },
   { id:"co", name:"Course table", ctx:"directory", states:[["co-status","Status tag · hover"],["co-goal","Wochenziel · hover"],["co-admin","Course admin · click"],["co-lock","Not a course admin · hover"]] },
   { id:"ti", name:"Wo die Zeit hingeht", ctx:"directory", states:[["ti-chart","Chart"]] },
-  { id:"jo", name:"Lerntagebuch", ctx:"directory", states:[["jo-grid","Wochenraster"],["jo-day","Day clicked"],["jo-week","Longer period · week clicked"]] },
+  { id:"jo", name:"Lerntagebuch", ctx:"directory", states:[["jo-grid","Wochenraster"],["jo-day","Day clicked"],["jo-week","Longer period · earlier days"]] },
   { id:"as", name:"Lehrassistent fragen", ctx:"directory", states:[["as-open","Panel open"],["as-chat","Question answered"]] },
   { id:"ar", name:"Abgeschlossene Kurse", ctx:"directory", states:[["ar-list","List"],["ar-dialog","Course clicked"]] },
   { id:"pr", name:"Angaben", ctx:"directory", states:[["pr-info","Angaben"]] },
@@ -106,7 +106,7 @@ const PRESET = {
   "ti-chart":  { s:{}, at:"Wo die Zeit hingeht" },
   "jo-grid":   { s:{}, at:"Lerntagebuch" },
   "jo-day":    { s:{ cell:{ cid:"ma", w:12, d:3 } }, at:"Lerntagebuch" },
-  "jo-week":   { s:{ period:"last30", cell:{ cid:"fr", w:11, d:null } }, at:"Lerntagebuch" },
+  "jo-week":   { s:{ period:"last30" }, at:"Lerntagebuch" },
   "as-open":   { s:{ assistantOpen:true }, at:null },
   "as-chat":   { s:{ assistantOpen:true }, at:null, run:c => c.ask("Bereite mir das Lerngespräch vor") },
   "ar-list":   { s:{ tab:"ar" }, at:null },
@@ -122,7 +122,8 @@ function stateOf(st, keys){
   if (st.tab === "pr") return "pr-info";
   if (st.assistantOpen && (has("assistantOpen") || has("chat") || has("draft"))) return st.chat && st.chat.length ? "as-chat" : "as-open";
   if (has("toast")) return st.toast ? "co-admin" : null;
-  if (has("cell") || has("composer") || has("cdraft")) return st.cell ? (st.cell.d === null ? "jo-week" : "jo-day") : "jo-grid";
+  if (has("gdays")) return "jo-week";
+  if (has("cell") || has("composer") || has("cdraft")) return st.cell ? "jo-day" : (st.period === "thisWeek" ? "jo-grid" : "jo-week");
   return period();
 }
 
