@@ -559,7 +559,7 @@ class Lernstand extends DCLogic {
   }
 
   /* R2: last 3 weeks relative, older ones as KW, everywhere a week is named (Hannes 22.12.) */
-  wkLabel(w, cap){ var d = 12 - w, s = d === 0 ? 'diese Woche' : d === 1 ? 'letzte Woche' : d <= 3 ? 'vor ' + d + ' Wochen' : 'KW ' + (34 + w); return cap ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  wkLabel(w, cap){ var d = 12 - w, s = d === 0 ? 'diese Woche' : d === 1 ? 'letzte Woche' : d <= 2 ? 'vor ' + d + ' Wochen' : 'KW ' + (34 + w); return cap ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   dp(which){
     const self = this, s = this.state, key = which === "from" ? "customFrom" : "customTo", val = s[key];
     const MIN = "2026-08-17", MAX = "2026-11-12";
@@ -662,8 +662,8 @@ class Lernstand extends DCLogic {
       var SCH = { act: ['#d94c4c', '#ffffff'], watch: ['#ffbb4c', '#3a3a3a'], ok: ['#c8e9ff', '#157ec5'] };
       var chg = endSt !== startSt, up = chg && m.STATUS[endSt].score > m.STATUS[startSt].score;
       counts[meta.g]++;
-      var relW = function (w) { var d = 12 - w; return d === 0 ? 'diese Woche' : d === 1 ? 'letzte Woche' : d <= 3 ? 'vor ' + d + ' Wochen' : 'KW ' + (34 + w); };
-      var sinceW2 = function (w) { var d = 12 - w; return d === 0 ? 'seit dieser Woche' : d === 1 ? 'seit letzter Woche' : d <= 3 ? 'seit ' + d + ' Wochen' : 'seit KW ' + (34 + w); };
+      var relW = function (w) { var d = 12 - w; return d === 0 ? 'diese Woche' : d === 1 ? 'letzte Woche' : d <= 2 ? 'vor ' + d + ' Wochen' : 'KW ' + (34 + w); };
+      var sinceW2 = function (w) { var d = 12 - w; return d === 0 ? 'seit dieser Woche' : d === 1 ? 'seit letzter Woche' : d <= 2 ? 'seit ' + d + ' Wochen' : 'seit KW ' + (34 + w); };
       var sinceW = endW;
       while (sinceW > 0 && c.status[sinceW - 1] === endSt) sinceW--;
       var note;

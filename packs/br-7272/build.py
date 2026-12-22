@@ -81,6 +81,8 @@ def parse(path):
     logic = sub1("n: gShown + 14 }", "n: gShown + 10 }", logic)
     logic = sub1("eb = b === T ? 'Heute, ' + f(db) : f(db);", "eb = b === T ? 'Heute' : f(db);", logic)
     logic = sub1("if (a === b) return b === T ? 'Heute, ' + f(da) : f(da);", "if (a === b) return b === T ? 'Heute' : f(da);", logic)
+    # 22.12. (Hannes): R2 = this week, last week and 2 weeks ago read relative, older weeks as KW (as in Figma)
+    assert logic.count("d <= 3 ?") == 3; logic = logic.replace("d <= 3 ?", "d <= 2 ?")
     logic = sub1("    var NOTES = {", "    var NOTES = EMPTY ? {} : {", logic)
     logic = sub1("    var TCOMMENTS = {", "    var TCOMMENTS = EMPTY ? {} : {", logic)
 
