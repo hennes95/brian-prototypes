@@ -86,7 +86,8 @@ const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
   modes: MODES.map(m => ({ id:m.id, name:m.name, status:"open", figma:"", states:m.states.map(([id,name]) => ({ id, name, kind:id, doc:STATE_DOCS[id]||"", links:{} })) })) };
 /* the canvas has the page with and without Brian's summary (Hannes 21.12.: both cases, not a decision) */
 const VARIANTS = [ { id:"nosum", name:"Without summary" }, { id:"sum", name:"With Brian's summary" } ];
-const CONTEXTS = [ { id:"directory", name:"Directory → Users → student", ctx:"directory" } ];
+/* no "Affected features" block: the Lernstand is a new tab, it changes no existing screen (Hannes 22.12.) */
+const CONTEXTS = [];
 const EL_ORDER = [];
 const DEV = { w:1720, h:1080 };
 
