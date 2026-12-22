@@ -64,14 +64,14 @@ const STATE_DOCS = {
   "ti-chart": ul("Learning time per week, by course"),
   "jo-grid": ul("Default view"),
   "jo-day": ul("Click on a day opens it, with a comment field"),
-  "jo-week": ul("Always one column per day", "Longer periods → latest 14 days, earlier ones on request"),
+  "jo-week": ul("Always one column per day", "At most 10 days, »Weitere Tage anzeigen« adds 10 more"),
   "as-open": ul("Panel beside the page, context = this student and period", "Suggested questions"),
   "as-chat": ul("Answer from the page's data"),
   "ar-list": ul("Courses whose Kurszeitraum has ended"),
   "ar-dialog": ul("Lerntagebuch read-only"),
   "pr-info": ul("Existing student details (out of scope)"),
   "em-nocourse": ul("Not in any course → the whole page is one empty state", "Design system Empty State"),
-  "em-nodata": ul("Values empty (→ R3)", "Whole period empty → time chart and Lerntagebuch show a note"),
+  "em-nodata": ul("Stat cards → 0 with their total, e.g. »0 /6«", "Table values → »–––« (→ R3)", "Whole period empty → time chart and Lerntagebuch show a note"),
   "pdf-a4": ul("Period, summary, KPIs, course table, learning time chart")
 };
 const MODES = [
@@ -82,7 +82,7 @@ const MODES = [
   { id:"as", name:"Lehrassistent fragen", ctx:"directory", states:[["as-open","Panel open"],["as-chat","Question answered"]] },
   { id:"ar", name:"Abgeschlossene Kurse", ctx:"directory", states:[["ar-list","List"],["ar-dialog","Course clicked"]] },
   { id:"pr", name:"Angaben", ctx:"directory", states:[["pr-info","Angaben"]] },
-  { id:"em", name:"Empty states", ctx:"directory", states:[["em-nocourse","Not in any course"],["em-nodata","In courses, no data yet"]] },
+  { id:"em", name:"Empty states", ctx:"directory", states:[["em-nocourse","Not in any course"],["em-nodata","No data in the period"]] },
   { id:"pdf", name:"PDF export", ctx:"directory", states:[["pdf-a4","Lernstand als PDF (A4)"]] }
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
@@ -118,7 +118,7 @@ const PRESET = {
   "ar-dialog": { s:{ tab:"ar", archOpen:"a-fr" }, at:null },
   "pr-info":   { s:{ tab:"pr" }, at:null },
   "em-nocourse": { s:{ empty:"none" }, at:null },
-  "em-nodata": { s:{ empty:"nodata" }, at:null }
+  "em-nodata": { s:{ empty:"nodata", period:"custom" }, at:null, run:c => { const T = c.model().TODAY_IDX; c.setState({ customFrom:c.isoOf(T - 1), customTo:c.isoOf(T) }); } }
 };
 /* which spec state the prototype is in, after a click in it: decided by what changed last (every state in the prototype is a state in the spec) */
 function stateOf(st, keys){
@@ -198,7 +198,11 @@ const DC = (() => {
 /* ---------- pack: spec sync, Wochenziel tooltip state, summary variant, tooltips in the scaled stage; the board's class stays as is ---------- */
 class LernstandWB extends Lernstand {
   /* the empty states zero the board's data; the board caches its model, so rebuild it when the empty state changes */
-  model(){ const e = this.state.empty || ""; if (this._mE !== e){ this._m = null; this._mE = e; } return super.model(); }
+  model(){ const e = this.state.empty || ""; if (this._mE !== e){ this._m = null; this._mE = e; }
+    const fresh = !this._m, m = super.model();
+    /* no data in the period (Figma L4: 11.11. – Heute): no entries from the day before today on; everything earlier stays (progress, status, »Zuletzt aktiv«) */
+    if (fresh && e === "nodata"){ const from = m.TODAY_IDX - 1; m.courses.forEach(c => (c.daily || []).forEach((wk, w) => { if (Array.isArray(wk)) c.daily[w] = wk.filter(x => w * 7 + x.d < from); })); }
+    return m; }
   setState(p){
     const keys = Object.keys(p);
     if (this.state.cal && !keys.includes("cal") && !keys.includes("calMonth")) p = Object.assign({ cal:null }, p);
@@ -218,16 +222,21 @@ class LernstandWB extends Lernstand {
     /* custom period: scheduling date picker, Von / Bis side by side (canvas G4, Hannes 22.12.) */
     { const f = x => x.slice(8, 10) + "." + x.slice(5, 7) + "." + x.slice(0, 4), MN = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
       const cm = (s.cal && s.calMonth) ? s.calMonth : s.customFrom.slice(0, 7);
-      v.rangeText = f(s.customFrom) + " – " + f(s.customTo); v.g3From = f(s.customFrom); v.g3To = f(s.customTo);
+      const today = this.isoOf(this.model().TODAY_IDX);
+      v.rangeText = f(s.customFrom) + " – " + (s.customTo === today ? "Heute" : f(s.customTo)); v.g3From = f(s.customFrom); v.g3To = f(s.customTo);
       v.g3FromCls = s.rangeStep === "to" ? "" : "on"; v.g3ToCls = s.rangeStep === "to" ? "on" : "";
       v.g3Year = cm.slice(0, 4); v.g3Month = MN[+cm.slice(5, 7) - 1]; v.g3Years = [{ v:"2025" }, { v:"2026" }];
       v.g3SetYear = e => { const y = e && e.target ? e.target.value : e; let k = y + "-" + cm.slice(5, 7); if (k < "2026-08") k = "2026-08"; if (k > "2026-11") k = "2026-11"; this.setState({ calMonth:k }); };
       v.g3PickFrom = () => this.setState({ rangeStep:null }); v.g3PickTo = () => this.setState({ rangeStep:"to" }); }
     /* empty states (Hannes 22.12.): not in any course (B) / in courses, no data yet (D) */
     v.emB = s.empty === "none"; v.emD = s.empty === "nodata";
-    if (s.empty){ (v.kpis || []).forEach(k => { k.parts = [{ big:true, small:false, t:"–––" }]; k.hasTag = false; k.hasBar = false; });
-      if (v.emD) rows.forEach(r => Object.assign(r, { status:"–––", sBg:"transparent", sFg:"#b1b1b1", noteText:"", lastActive:"–––", lastCol:"#b1b1b1", lastW:500, hasStatus:false, descLabel:"Noch kein Status",
-        desc:"Brian vergleicht mit den anderen Lernenden des Kurszeitraums. Der Status erscheint, sobald genug von ihnen angefangen haben." })); }
+    if (v.emB) (v.kpis || []).forEach(k => { k.parts = [{ big:true, small:false, t:"–––" }]; k.hasTag = false; k.hasBar = false; });
+    /* no data in the period (Hannes 22.12., Figma L4): stat cards show 0 with their total, table cells »–––« (R3); status, progress and »Zuletzt aktiv« stay as before the period */
+    if (v.emD){ const nGoals = this.model().courses.filter(c => c.target != null).length;
+      (v.kpis || []).forEach((k, i) => { const own = (k.parts || []).find(x => x.small);
+        k.parts = [{ big:true, small:false, t:"0" }, { big:false, small:true, t: i === 0 ? "min" : i === 2 ? "/" + nGoals : (own ? own.t : "") }]; k.hasTag = false; k.hasBar = false;
+        if (i === 2) k.sub = "Kurse mit erreichtem Wochenziel"; });
+      rows.forEach(r => Object.assign(r, { goal2:"–––", hasGoalDelta:false, hasGoalTip:false, goalColor:"#b1b1b1", goalLs:"2px", goalWeight:500, goalTip:"" })); }
     /* not a course admin: the Lerntagebuch is view-only, days can't be opened (Hannes 22.12., open question for Ralph) */
     const courses = this.model().courses;
     (v.gridRows || []).forEach((gr, i) => { const ro = courses[i] && !["bio","ma"].includes(courses[i].id);
