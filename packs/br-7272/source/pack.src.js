@@ -38,7 +38,7 @@ const DOCS = {
       ["<b>Notes and comments</b>", "A student's note belongs to a course and a day", "Teachers comment per course and day, or reply to a note", "Cells with a note or comment get a dot"],
       ["<b>Abgeschlossene Kurse</b>", "A course moves there when its Kurszeitraum ends", "One list sorted by end date", "Lerntagebuch opens read-only"],
       ["<b>Dropped on purpose</b>", "Parent view", "Any sum of progress across courses", "Progress-per-course chart", "Mini charts in the learning time column", "Grouping by school year"])),
-  edges: ul(ai("Student with one course only, or none")),
+  edges: ul("Only one running course → same page, one row", "Not in any course → whole page is one empty state", "In courses, no data yet → values empty (→ R3)"),
   data: ul("None: reads existing analytics data"),
   side: imp(ul(["Comment from a teacher", "In-app notification to the student", "Shows in the student's Lerntagebuch"])),
   ds: ul(ai("To list once the restyle is decided")),
@@ -70,6 +70,8 @@ const STATE_DOCS = {
   "ar-list": ul("Courses whose Kurszeitraum has ended"),
   "ar-dialog": ul("Lerntagebuch read-only"),
   "pr-info": ul("Existing student details (out of scope)"),
+  "em-nocourse": ul("Not in any course → the whole page is one empty state", "Design system Empty State"),
+  "em-nodata": ul("Values empty (→ R3)", "Whole period empty → time chart and Lerntagebuch show a note"),
   "pdf-a4": ul("Period, summary, KPIs, course table, learning time chart")
 };
 const MODES = [
@@ -80,6 +82,7 @@ const MODES = [
   { id:"as", name:"Lehrassistent fragen", ctx:"directory", states:[["as-open","Panel open"],["as-chat","Question answered"]] },
   { id:"ar", name:"Abgeschlossene Kurse", ctx:"directory", states:[["ar-list","List"],["ar-dialog","Course clicked"]] },
   { id:"pr", name:"Angaben", ctx:"directory", states:[["pr-info","Angaben"]] },
+  { id:"em", name:"Empty states", ctx:"directory", states:[["em-nocourse","Not in any course"],["em-nodata","In courses, no data yet"]] },
   { id:"pdf", name:"PDF export", ctx:"directory", states:[["pdf-a4","Lernstand als PDF (A4)"]] }
 ];
 const DEFAULT = { v:2, docs:Object.assign({}, DOCS),
@@ -113,7 +116,9 @@ const PRESET = {
   "as-chat":   { s:{ assistantOpen:true }, at:null, run:c => c.ask("Bereite mir das Lerngespräch vor") },
   "ar-list":   { s:{ tab:"ar" }, at:null },
   "ar-dialog": { s:{ tab:"ar", archOpen:"a-fr" }, at:null },
-  "pr-info":   { s:{ tab:"pr" }, at:null }
+  "pr-info":   { s:{ tab:"pr" }, at:null },
+  "em-nocourse": { s:{ empty:"none" }, at:null },
+  "em-nodata": { s:{ empty:"nodata" }, at:null }
 };
 /* which spec state the prototype is in, after a click in it: decided by what changed last (every state in the prototype is a state in the spec) */
 function stateOf(st, keys){
@@ -122,6 +127,7 @@ function stateOf(st, keys){
     : ({ thisWeek:"ov-week", last30:"ov-30", last90:"ov-90", all:"ov-all" })[st.period];
   if (st.tab === "ar") return st.archOpen ? "ar-dialog" : "ar-list";
   if (st.tab === "pr") return "pr-info";
+  if (st.empty) return st.empty === "none" ? "em-nocourse" : "em-nodata";
   if (st.assistantOpen && (has("assistantOpen") || has("chat") || has("draft"))) return st.chat && st.chat.length ? "as-chat" : "as-open";
   if (has("toast")) return st.toast ? "co-admin" : null;
   if (has("gdays")) return "jo-week";
@@ -191,6 +197,8 @@ const DC = (() => {
 
 /* ---------- pack: spec sync, Wochenziel tooltip state, summary variant, tooltips in the scaled stage; the board's class stays as is ---------- */
 class LernstandWB extends Lernstand {
+  /* the empty states zero the board's data; the board caches its model, so rebuild it when the empty state changes */
+  model(){ const e = this.state.empty || ""; if (this._mE !== e){ this._m = null; this._mE = e; } return super.model(); }
   setState(p){
     const keys = Object.keys(p);
     if (this.state.cal && !keys.includes("cal") && !keys.includes("calMonth")) p = Object.assign({ cal:null }, p);
@@ -207,6 +215,11 @@ class LernstandWB extends Lernstand {
       desc:"Brian vergleicht mit den anderen Lernenden des Kurszeitraums. Der Status erscheint, sobald genug von ihnen angefangen haben." }); }
     if (s.twoPeriods){ const i = rows.findIndex(x => x.id === "ma"); if (i >= 0){ const a = rows[i]; a.period = "Klasse 9b";
       rows.splice(i + 1, 0, Object.assign({}, a, { id:"ma2", period:"Förderkurs Winter", tipCls:"", lockCls:"", goalCls:"" })); } }
+    /* empty states (Hannes 22.12.): not in any course (B) / in courses, no data yet (D) */
+    v.emB = s.empty === "none"; v.emD = s.empty === "nodata";
+    if (s.empty){ (v.kpis || []).forEach(k => { k.parts = [{ big:true, small:false, t:"–––" }]; k.hasTag = false; k.hasBar = false; });
+      if (v.emD) rows.forEach(r => Object.assign(r, { status:"–––", sBg:"transparent", sFg:"#b1b1b1", noteText:"", lastActive:"–––", lastCol:"#b1b1b1", lastW:500, hasStatus:false, descLabel:"Noch kein Status",
+        desc:"Brian vergleicht mit den anderen Lernenden des Kurszeitraums. Der Status erscheint, sobald genug von ihnen angefangen haben." })); }
     /* not a course admin: the Lerntagebuch is view-only, days can't be opened (Hannes 22.12., open question for Ralph) */
     const courses = this.model().courses;
     (v.gridRows || []).forEach((gr, i) => { const ro = courses[i] && !["bio","ma"].includes(courses[i].id);
