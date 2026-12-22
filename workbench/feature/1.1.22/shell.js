@@ -817,7 +817,7 @@ function openThread(sp){
   pop.innerHTML=`<div class="ph"><span>Proposal ${i+1} of ${all.length}</span><span class="sp"></span><button data-th="up" title="Previous proposal">↑</button><button data-th="down" title="Next proposal">↓</button><button data-th="x" title="Close (Esc)">✕</button></div>`
     +(msgs||prev?`<div class="msgs">${msgs}${prev}</div>`:"")
     +`<div class="act"><button data-th="ok" class="acc">✓ Accept</button><button data-th="no">✕ Decline</button></div>`
-    +`<div class="inp"><textarea rows="1" placeholder="Reply, or why you decline (optional)… (Shift+Enter: new line)" aria-label="Reply"></textarea><button type="button" data-send>Send</button></div>`;
+    +`<div class="inp"><textarea rows="1" placeholder="Reply, or why you decline (optional)… (Shift+Enter: new line)" aria-label="Reply"></textarea><button type="button" data-send data-th="send">Send</button></div>`;
   sc.appendChild(pop);
   const inp=pop.querySelector("textarea");
   const grow=()=>{ inp.style.height="auto"; const lh=parseFloat(getComputedStyle(inp).lineHeight)||19.5, max=lh*7+16; inp.style.height=Math.min(inp.scrollHeight+2,max)+"px"; inp.style.overflowY=inp.scrollHeight+2>max?"auto":"hidden"; };
@@ -835,8 +835,8 @@ function openThread(sp){
     const ed2=prApply(sp,ok);
     edSave(ed2); placeAiCtl(); updateCounters(); const a=prHeads(sc); thClose(); if(a.length){ const nx=a[Math.min(i,a.length-1)]; nx.scrollIntoView({block:"center",behavior:"smooth"}); setTimeout(()=>openThread(nx),250); } };
   pop.addEventListener("click",e=>{ const b=e.target.closest("[data-th]"); if(!b) return; e.preventDefault(); const k=b.dataset.th;
-    if(k==="x") thClose(); else if(k==="up") step(-1); else if(k==="down") step(1); else if(k==="ok") finish(true); else if(k==="no") finish(false); });
-  pop.querySelector("[data-send]").addEventListener("click",e=>{ e.preventDefault(); send(); });
+    if(k==="x") thClose(); else if(k==="up") step(-1); else if(k==="down") step(1); else if(k==="ok") finish(true); else if(k==="no") finish(false); else if(k==="send") send(); });
+  /* 22.12.: Send goes through the popup's own click handler, like Accept / Decline (a direct listener on the button missed clicks inside claude.ai) */
   pop.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); thClose(); } else e.stopPropagation(); });
   const r=pop.getBoundingClientRect(); if(r.bottom>innerHeight-12) sc.scrollBy({top:r.bottom-innerHeight+24,behavior:"smooth"});
   setTimeout(()=>inp.focus({preventScroll:true}),60);
