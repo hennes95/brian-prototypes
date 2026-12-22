@@ -1,0 +1,152 @@
+{
+  "ticket": "BR-7272",
+  "source": "packs/br-7272 @ 26274ba",
+  "states": [
+    {
+      "id": "ov-week",
+      "mode": "Lernstand \u00b7 period, summary, KPIs",
+      "name": "Diese Woche",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "ov-30",
+      "mode": "Lernstand \u00b7 period, summary, KPIs",
+      "name": "Letzte 30 Tage",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "ov-90",
+      "mode": "Lernstand \u00b7 period, summary, KPIs",
+      "name": "Letzte 90 Tage",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "ov-all",
+      "mode": "Lernstand \u00b7 period, summary, KPIs",
+      "name": "Gesamter Zeitraum",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "ov-custom",
+      "mode": "Lernstand \u00b7 period, summary, KPIs",
+      "name": "Benutzerdefiniert",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "ov-date",
+      "mode": "Lernstand \u00b7 period, summary, KPIs",
+      "name": "Benutzerdefiniert \u00b7 date picker",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "co-status",
+      "mode": "Course table",
+      "name": "Status tag \u00b7 hover",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "co-goal",
+      "mode": "Course table",
+      "name": "Wochenziel \u00b7 hover",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "co-admin",
+      "mode": "Course table",
+      "name": "Course admin \u00b7 click",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "co-lock",
+      "mode": "Course table",
+      "name": "Not a course admin \u00b7 hover",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "co-nostatus",
+      "mode": "Course table",
+      "name": "No status yet \u00b7 hover",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "co-periods",
+      "mode": "Course table",
+      "name": "Course in two Kurszeitr\u00e4ume",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "ti-chart",
+      "mode": "Wo die Zeit hingeht",
+      "name": "Chart",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "jo-grid",
+      "mode": "Lerntagebuch",
+      "name": "Wochenraster",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "jo-day",
+      "mode": "Lerntagebuch",
+      "name": "Day clicked",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "jo-week",
+      "mode": "Lerntagebuch",
+      "name": "Longer period \u00b7 earlier days",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "as-open",
+      "mode": "Lehrassistent fragen",
+      "name": "Panel open",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "as-chat",
+      "mode": "Lehrassistent fragen",
+      "name": "Question answered",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "ar-list",
+      "mode": "Abgeschlossene Kurse",
+      "name": "List",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11080-3993"
+    },
+    {
+      "id": "ar-dialog",
+      "mode": "Abgeschlossene Kurse",
+      "name": "Course clicked",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11080-3993"
+    },
+    {
+      "id": "pr-info",
+      "mode": "Angaben",
+      "name": "Angaben",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11081-4429"
+    },
+    {
+      "id": "em-nocourse",
+      "mode": "Empty states",
+      "name": "Not in any course",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "em-nodata",
+      "mode": "Empty states",
+      "name": "No data in the period",
+      "figma": "https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-366"
+    },
+    {
+      "id": "pdf-a4",
+      "mode": "PDF export",
+      "name": "Lernstand als PDF (A4)",
+      "figma": null
+    }
+  ],
+  "transitions": [],
+  "notes": {}
+}
