@@ -49,6 +49,13 @@ def parse(path):
     for lab, t in (("Wo die Zeit hingeht", "Keine Lernzeit im gewählten Zeitraum."), ("Lerntagebuch", "Keine Einträge im gewählten Zeitraum.")):
         tag = '<section aria-label="%s" class="card">' % lab
         tpl = sub1(tag, tag + '<sc-if value="{{emD}}"><div class="emp emx"><p class="small" style="font-size:15px;color:#b1b1b1;letter-spacing:2px">–––</p><p class="small" style="font-size:15px">%s</p></div></sc-if>' % t, tpl)
+    # 22.12. (Hannes): custom period uses the scheduling date picker without times, Von / Bis side by side (canvas G4); "Zeitraum" label visible
+    g4 = (S / "screens" / "OV4DateG4.dc.html").read_text()
+    def cut(t):
+        a = t.index('<sc-if value="{{isCustom}}"'); b = t.index('<sc-if value="{{showRange}}"', a); return a, b
+    a, b = cut(tpl); ga, gb = cut(g4)
+    tpl = tpl[:a] + g4[ga:gb] + tpl[b:]
+    tpl = sub1('<span class="l" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Zeitraum</span>', '<span class="l">Zeitraum</span>', tpl)
     # sc-for / sc-if become <template> tags, so the HTML parser keeps them in place
     tpl = re.sub(r"<sc-(for|if)\b", r"<template data-sc-\1", tpl)
     tpl = re.sub(r"</sc-(for|if)>", "</template>", tpl)
@@ -60,11 +67,15 @@ def parse(path):
             '\n.es{order:2;display:flex;flex-direction:column;align-items:center;gap:40px;padding:46px 0;text-align:center}.esv img{width:112px;height:auto;display:block}.est{display:flex;flex-direction:column;gap:12px;align-items:center}.esh{font:700 20px/1.3 "Nunito Sans",sans-serif;color:#3a3a3a}.ess{font:500 15px/1.4 "Nunito Sans",sans-serif;color:#858585;max-width:420px;text-wrap:pretty}'
             '\nsection:has(>.emx)>:not(.emp):not(:nth-child(2)){display:none !important}section:has(>.emx)>:nth-child(2){order:1}.emx{order:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.emx p{margin:0}'
             '\ndiv:has(.es,.emx) .sk2 .v{color:#b1b1b1;letter-spacing:2px;font-weight:500}\n')
+    g4css = "\n".join(re.findall(r"<style>(.*?)</style>", g4, re.S))
+    css += "\n" + "".join(r for r in re.findall(r"[^{}]+\{[^{}]*\}", g4css) if "g3" in r) + "\n"
     props = json.loads(re.search(r"data-props='([^']*)'", s).group(1))
     pv = props.pop("$preview", {})
     logic = re.search(r"<script type=\"text/x-dc\"[^>]*>(.*?)</script>", s, re.S).group(1)
     logic = sub1("class Component extends DCLogic", "class Lernstand extends DCLogic", logic)
     logic = sub1("    var CUR = 12, TODAY = 3;\n", "    var CUR = 12, TODAY = 3;\n    var EMPTY = !!(this.state && this.state.empty);\n    if (EMPTY) courses.forEach(function (c) { c.min = rep(0, 13); c.prog = rep(0, 13); c.goal = rep(N, 13); c.target = N; c.days = []; c.acts = []; });\n", logic)
+    logic = sub1("pick: () => { if (!ok) return; const p = { cal:null, calMonth:null, cell:null, allDays:false }; p[key] = id; self.setState(p); } });",
+                 "pick: () => { if (!ok) return; if (s.rangeStep === 'to' && id >= s.customFrom) self.setState({ customTo: id, rangeStep: null, cal: null, calMonth: null, cell: null, allDays: false }); else self.setState({ customFrom: id, customTo: id, rangeStep: 'to' }); } });", logic)
     logic = sub1("    var NOTES = {", "    var NOTES = EMPTY ? {} : {", logic)
     logic = sub1("    var TCOMMENTS = {", "    var TCOMMENTS = EMPTY ? {} : {", logic)
 

@@ -53,8 +53,8 @@ const STATE_DOCS = {
   "ov-30": ul("Trends compare with the previous period of the same length"),
   "ov-90": ul("No trends: no previous period with data"),
   "ov-all": ul("Since the student's first course"),
-  "ov-custom": ul("From / to date"),
-  "ov-date": ul("Date picker: days outside the data are disabled"),
+  "ov-custom": ul("Reuses the date picker from scheduled activities, without times", "Von and Bis side by side"),
+  "ov-date": ul("First click sets Von, second click sets Bis", "Days and months without data can't be picked"),
   "co-status": ul("Hover shows the status history"),
   "co-goal": ul("Hover shows target and current progress"),
   "co-admin": ul("Arrow opens the course"),
@@ -215,6 +215,14 @@ class LernstandWB extends Lernstand {
       desc:"Brian vergleicht mit den anderen Lernenden des Kurszeitraums. Der Status erscheint, sobald genug von ihnen angefangen haben." }); }
     if (s.twoPeriods){ const i = rows.findIndex(x => x.id === "ma"); if (i >= 0){ const a = rows[i]; a.period = "Klasse 9b";
       rows.splice(i + 1, 0, Object.assign({}, a, { id:"ma2", period:"Förderkurs Winter", tipCls:"", lockCls:"", goalCls:"" })); } }
+    /* custom period: scheduling date picker, Von / Bis side by side (canvas G4, Hannes 22.12.) */
+    { const f = x => x.slice(8, 10) + "." + x.slice(5, 7) + "." + x.slice(0, 4), MN = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+      const cm = (s.cal && s.calMonth) ? s.calMonth : s.customFrom.slice(0, 7);
+      v.rangeText = f(s.customFrom) + " – " + f(s.customTo); v.g3From = f(s.customFrom); v.g3To = f(s.customTo);
+      v.g3FromCls = s.rangeStep === "to" ? "" : "on"; v.g3ToCls = s.rangeStep === "to" ? "on" : "";
+      v.g3Year = cm.slice(0, 4); v.g3Month = MN[+cm.slice(5, 7) - 1]; v.g3Years = [{ v:"2025" }, { v:"2026" }];
+      v.g3SetYear = e => { const y = e && e.target ? e.target.value : e; let k = y + "-" + cm.slice(5, 7); if (k < "2026-08") k = "2026-08"; if (k > "2026-11") k = "2026-11"; this.setState({ calMonth:k }); };
+      v.g3PickFrom = () => this.setState({ rangeStep:null }); v.g3PickTo = () => this.setState({ rangeStep:"to" }); }
     /* empty states (Hannes 22.12.): not in any course (B) / in courses, no data yet (D) */
     v.emB = s.empty === "none"; v.emD = s.empty === "nodata";
     if (s.empty){ (v.kpis || []).forEach(k => { k.parts = [{ big:true, small:false, t:"–––" }]; k.hasTag = false; k.hasBar = false; });
