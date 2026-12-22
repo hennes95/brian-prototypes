@@ -64,8 +64,6 @@ const STATE_DOCS = {
   "ti-chart": ul("Learning time per week, by course"),
   "jo-grid": ul("Default view"),
   "jo-day": ul("Click on a day opens it, with a comment field"),
-  "jo-photo": ul("Note with photos → thumbnails below the note"),
-  "jo-locked": ul("Comments only for course admins, as in course analytics today"),
   "jo-week": ul("Always one column per day", "Longer periods → latest 14 days, earlier ones on request"),
   "as-open": ul("Panel beside the page, context = this student and period", "Suggested questions"),
   "as-chat": ul("Answer from the page's data"),
@@ -78,7 +76,7 @@ const MODES = [
   { id:"ov", name:"Lernstand · period, summary, KPIs", ctx:"directory", states:[["ov-week","Diese Woche"],["ov-30","Letzte 30 Tage"],["ov-90","Letzte 90 Tage"],["ov-all","Gesamter Zeitraum"],["ov-custom","Benutzerdefiniert"],["ov-date","Benutzerdefiniert · date picker"]] },
   { id:"co", name:"Course table", ctx:"directory", states:[["co-status","Status tag · hover"],["co-goal","Wochenziel · hover"],["co-admin","Course admin · click"],["co-lock","Not a course admin · hover"],["co-nostatus","No status yet · hover"],["co-periods","Course in two Kurszeiträume"]] },
   { id:"ti", name:"Wo die Zeit hingeht", ctx:"directory", states:[["ti-chart","Chart"]] },
-  { id:"jo", name:"Lerntagebuch", ctx:"directory", states:[["jo-grid","Wochenraster"],["jo-day","Day clicked"],["jo-photo","Day clicked · note with photos"],["jo-locked","Day clicked · not course admin"],["jo-week","Longer period · earlier days"]] },
+  { id:"jo", name:"Lerntagebuch", ctx:"directory", states:[["jo-grid","Wochenraster"],["jo-day","Day clicked"],["jo-week","Longer period · earlier days"]] },
   { id:"as", name:"Lehrassistent fragen", ctx:"directory", states:[["as-open","Panel open"],["as-chat","Question answered"]] },
   { id:"ar", name:"Abgeschlossene Kurse", ctx:"directory", states:[["ar-list","List"],["ar-dialog","Course clicked"]] },
   { id:"pr", name:"Angaben", ctx:"directory", states:[["pr-info","Angaben"]] },
@@ -109,8 +107,6 @@ const PRESET = {
   "ti-chart":  { s:{}, at:"Wo die Zeit hingeht" },
   "jo-grid":   { s:{}, at:"Lerntagebuch" },
   "jo-day":    { s:{ cell:{ cid:"ma", w:12, d:3 } }, at:"Lerntagebuch" },
-  "jo-photo":  { s:{ cell:{ cid:"ma", w:12, d:3 }, photos:true }, at:"Lerntagebuch" },
-  "jo-locked": { s:{ cell:{ cid:"en", w:12, d:0 } }, at:"Lerntagebuch" },
   "jo-week":   { s:{ period:"last30" }, at:"Lerntagebuch" },
   "as-open":   { s:{ assistantOpen:true }, at:null },
   "as-chat":   { s:{ assistantOpen:true }, at:null, run:c => c.ask("Bereite mir das Lerngespräch vor") },
@@ -128,7 +124,7 @@ function stateOf(st, keys){
   if (st.assistantOpen && (has("assistantOpen") || has("chat") || has("draft"))) return st.chat && st.chat.length ? "as-chat" : "as-open";
   if (has("toast")) return st.toast ? "co-admin" : null;
   if (has("gdays")) return "jo-week";
-  if (has("cell") || has("composer") || has("cdraft")) return st.cell ? (["bio","ma"].includes(st.cell.cid) ? "jo-day" : "jo-locked") : (st.period === "thisWeek" ? "jo-grid" : "jo-week");
+  if (has("cell") || has("composer") || has("cdraft")) return st.cell ? "jo-day" : (st.period === "thisWeek" ? "jo-grid" : "jo-week");
   return period();
 }
 
@@ -210,10 +206,10 @@ class LernstandWB extends Lernstand {
       desc:"Brian vergleicht mit den anderen Lernenden des Kurszeitraums. Der Status erscheint, sobald genug von ihnen angefangen haben." }); }
     if (s.twoPeriods){ const i = rows.findIndex(x => x.id === "ma"); if (i >= 0){ const a = rows[i]; a.period = "Klasse 9b";
       rows.splice(i + 1, 0, Object.assign({}, a, { id:"ma2", period:"Förderkurs Winter", tipCls:"", lockCls:"", goalCls:"" })); } }
-    const cd = v.cellDetail;
-    if (cd && cd.has){ const cid = s.cell && s.cell.cid;
-      cd.hasPhotos = !!(s.photos && cd.hasNote); cd.photos = cd.hasPhotos ? [{ src:"assets/note-photo.jpg", alt:"Foto zur Notiz" }, { src:"assets/note-photo.jpg", alt:"Foto zur Notiz" }] : [];
-      if (cid && !["bio","ma"].includes(cid)){ cd.canComment = false; cd.noCommentNote = "Kommentieren können nur Kursadministrator*innen."; } else cd.noCommentNote = ""; }
+    /* not a course admin: the Lerntagebuch is view-only, days can't be opened (Hannes 22.12., open question for Ralph) */
+    const courses = this.model().courses;
+    (v.gridRows || []).forEach((gr, i) => { const ro = courses[i] && !["bio","ma"].includes(courses[i].id);
+      (gr.cells || []).forEach(cl => { cl.cls = ro ? "ro" : ""; if (ro) cl.pick = () => {}; }); });
     /* tooltips leave the table as position:fixed; the stage is scaled, so fixed is measured from #pwrap */
     /* hover tooltips open right below the hovered element, left-aligned; when they would cross the screen's right edge they open to the left, at the bottom upwards (Hannes 21.12.) */
     if (v.tipFix) v.tipFix = e => { const w = e && e.currentTarget, tt = w && w.querySelector("[role=tooltip]"); if (tt) placeTip(w, tt); };

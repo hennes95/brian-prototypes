@@ -42,14 +42,14 @@ def parse(path):
     tpl = sub1('<span class="strong">{{c.subject}}</span></span>', '<span class="stack" style="gap:2px;min-width:0"><span class="strong">{{c.subject}}</span><sc-if value="{{c.period}}"><span class="small">{{c.period}}</span></sc-if></span></span>', tpl)
     tpl = sub1('<span class="stl">Was der Status bedeutet</span><span class="stp">{{c.desc}}</span><span class="stl">Empfehlung</span><span class="stp">{{c.action}}</span><span class="stl">Verlauf des Status</span><sc-for list="{{c.histR}}" as="h" hint-placeholder-count="2"><span class="sth"><span class="stk">{{h.kw}}</span><span class="chip" style="background:{{h.tint}};color:{{h.color}}">{{h.name}}</span></span></sc-for>',
                '<span class="stl">{{c.descLabel}}</span><span class="stp">{{c.desc}}</span><sc-if value="{{c.hasStatus}}"><span class="stl">Empfehlung</span><span class="stp">{{c.action}}</span><span class="stl">Verlauf des Status</span><sc-for list="{{c.histR}}" as="h" hint-placeholder-count="2"><span class="sth"><span class="stk">{{h.kw}}</span><span class="chip" style="background:{{h.tint}};color:{{h.color}}">{{h.name}}</span></span></sc-for></sc-if>', tpl)
-    tpl = sub1('<span>{{cellDetail.note}}</span></div></sc-if>', '<span>{{cellDetail.note}}</span><sc-if value="{{cellDetail.hasPhotos}}"><span style="display:flex;gap:8px;margin-top:4px"><sc-for list="{{cellDetail.photos}}" as="ph"><img src="{{ph.src}}" alt="{{ph.alt}}" style="width:160px;height:120px;object-fit:cover;border-radius:8px;display:block"></sc-for></span></sc-if></div></sc-if>', tpl)
-    tpl = sub1('</button></form>\n</sc-if>', '</button></form>\n</sc-if><sc-if value="{{cellDetail.noCommentNote}}"><p class="small">{{cellDetail.noCommentNote}}</p></sc-if>', tpl)
+    tpl = sub1('class="cellb"', 'class="cellb {{cl.cls}}"', tpl)
+    tpl = sub1('<div class="mdlh"><h3>Lerntagebuch von Alexandra – {{cellDetail.title}}</h3>', '<div class="mdlh"><h3>Lerntagebuch von Alexandra – {{cellDetail.title}}</h3><span class="oos">Out of scope · existing Lerntagebuch design</span>', tpl)
     # sc-for / sc-if become <template> tags, so the HTML parser keeps them in place
     tpl = re.sub(r"<sc-(for|if)\b", r"<template data-sc-\1", tpl)
     tpl = re.sub(r"</sc-(for|if)>", "</template>", tpl)
     css = re.sub(r"(^|[}\s,])body(?=[\s{,:])", r"\1.dcbody", css)
     css = css.replace('section[aria-label="Zusammenfassung"][hidden]', 'section[aria-label="Zusammenfassung"][data-off="1"]')
-    css += '\nsection[data-off="1"]{display:none !important}\n.ta{height:var(--wh) !important;min-height:0 !important}\n'
+    css += '\nsection[data-off="1"]{display:none !important}\n.ta{height:var(--wh) !important;min-height:0 !important}\n.cellb.ro{cursor:default}\n.oos{margin-left:auto;margin-right:12px;padding:2px 8px;border:1px dashed currentColor;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap;opacity:.9}\n'
     props = json.loads(re.search(r"data-props='([^']*)'", s).group(1))
     pv = props.pop("$preview", {})
     logic = re.search(r"<script type=\"text/x-dc\"[^>]*>(.*?)</script>", s, re.S).group(1)
