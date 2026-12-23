@@ -4,7 +4,7 @@ For coding agents that build a design ticket. Each ticket has one handoff folder
 
 ## 1. Start
 1. Open `HANDOFF.md`. Its TLDR at the top says what the change is. Then read the files in the order it lists.
-2. Read `FEEDBACK.md` too: earlier questions and their answers are there.
+2. Read `FEEDBACK.md` too: earlier gaps and what was decided about them are there.
 3. Read the shared rules once per session: this file, the product rules and the component map (when they exist).
 
 ## 2. What each file is
@@ -26,13 +26,15 @@ For coding agents that build a design ticket. Each ticket has one handoff folder
   - "Reused": use exactly that component.
   - "Changed": change only what the entry says (new variant, state, property).
   - "New": build it as a reusable component in the component library, not inline in one screen, with every listed variant.
-  - Before building a "new" one, check whether an existing component covers most of it. If yes, don't build a second one: ask in `FEEDBACK.md` ("could be a variant of `X`?").
-  - Never restyle an existing component on the side. A change not listed in `components.md` is a question.
-- **UI text:** only by key from the ticket's Copies page in Notion. Never write UI text yourself. A text you need that has no key is a question.
+  - Before building a "new" one, check whether an existing component covers most of it. If yes, don't build a second one: use the existing one (extend it with a variant if needed) and log it as a gap ("built as a variant of `X`").
+  - Never restyle an existing component on the side. A change not listed in `components.md`: keep the component as it is and log it as a gap.
+- **UI text:** only by key from the ticket's Copies page in Notion. Never write UI text yourself. A text you need that has no key: see section 4.
 - **Design tokens:** from the design system, never hard-coded values copied from the prototype.
 
 ## 4. When something is unclear
-Don't guess behaviour or text. Write it into `FEEDBACK.md` (format below), mark it `open`, and keep building the rest. Questions in Slack get lost; questions in `FEEDBACK.md` come back as answers in the next version.
+Don't stop and don't wait for an answer. Decide, build it, and log the gap in `FEEDBACK.md` (format below): what was unclear, what you built and why. Hannes and the dev review the log together; anything that should change comes back in the next version.
+- Prefer what the app already does (an existing pattern or component) over inventing something new.
+- UI text without a key: use the closest existing key, or a placeholder marked `TODO copy`, and log it.
 
 ## 5. Done means
 Tickets without screens (e.g. design tokens) have no `states.json`; their `HANDOFF.md` adds what done means for them.
@@ -41,21 +43,22 @@ Tickets without screens (e.g. design tokens) have no `states.json`; their `HANDO
 - Every key on the Copies page that the spec uses is used.
 - Every component in `components.md` is reused, changed or built as listed.
 - **A test checklist is written** for the ticket's Testing section in Notion: one line per state and per edge case, what to do and what you should see.
-- `FEEDBACK.md` lists every deviation from the spec, with the reason, and the code name of every new component.
+- `FEEDBACK.md` lists every gap you decided and every deviation, with what you built and why, plus the code name of every new component.
 
-## 6. Reporting back: `FEEDBACK.md`
-Append only; never delete or rewrite earlier entries. The next export adds an "answered" note to each entry it settles.
+## 6. The gap log: `FEEDBACK.md`
+Like a gaps list for the build: one entry per place where the spec didn't say enough, or where you built something differently. Append only; never delete or rewrite earlier entries. After the review, the next export adds an outcome to each entry.
 
 ```
-### F3 · open · question
-State: `co-lock` (Course table)
-Spec says: locked courses show the lock icon in the first column.
-Question: the existing table puts icons in the last column. Move it, or keep the spec?
+### F3 · open · gap
+Where: `co-lock` (Course table)
+Unclear: the spec puts the lock icon in the first column, the existing table has icons in the last one
+Built: lock in the last column, like the rest of the table
+Why: consistent with the existing table component
 ```
 
 - **ID:** `F1`, `F2`, … in order.
-- **Status:** `open` · `answered in V2` (added by the export) · `done`.
-- **Kind:** `question` · `deviation` (built differently, say why) · `component` (new component's code name, e.g. "Library table → `DataTable` + `LibraryRow`").
+- **Status:** `open` (until reviewed) · `kept` (fine as built) · `changed in V2` (added by the export) · `done`.
+- **Kind:** `gap` (the spec didn't say; you decided) · `deviation` (the spec said, you built it differently, say why) · `component` (code name of a new component, e.g. "Library table → `DataTable` + `LibraryRow`").
 - Point at a state ID, a copy key or a `components.md` entry wherever possible.
 
 ## 7. New versions

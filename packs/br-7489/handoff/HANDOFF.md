@@ -16,7 +16,7 @@ The teacher app gets colour ramps and semantic tokens (plus subject colours); to
 1. `spec.md`: rules, the three token tables, scope (part 1 now, part 2 later).
 2. `tokens.json`: the same tables as data: semantic tokens, subject colours, the legacy remap. Use it to generate the variables in code.
 3. `components.md`: the two components that change visibly (Badge Warning, Dropdown).
-4. `FEEDBACK.md`: questions and deviations from development, and their answers.
+4. `FEEDBACK.md`: the gap log: what was unclear, what was built, and the outcome after review.
 
 ## Binding vs. reference
 - **Binding:** token names, what they point to, the hex values, the rules (status colours only mean status, subject order).

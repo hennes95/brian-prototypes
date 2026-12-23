@@ -109,7 +109,7 @@ read = ["`spec.md`: what the user sees and can do, per state. Conditions for a s
 if L.get('copies'): read.append(f"[Copies page]({L['copies']}) (Notion): every UI text with its key, all languages. The source for UI text: read it fresh before building.")
 if shots: read.append("`screenshots/`: one image per state, named by state ID (reference).")
 if mp: read.append("`motion-package.md`: animation values, engine, test vectors. Only for animation work.")
-read.append("`FEEDBACK.md`: questions and deviations from development, and their answers.")
+read.append("`FEEDBACK.md`: the gap log: what was unclear, what was built, and the outcome after review.")
 dec = "`decisions.md` lists what was removed or rejected: don't bring it back." if os.path.exists(os.path.join(out,'decisions.md')) or len(dr) > 2 else "No `decisions.md`: nothing was rejected that affects the build."
 open(os.path.join(out,'HANDOFF.md'),'w').write(f"""# {P['ticket']} · {t} — handoff
 

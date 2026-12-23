@@ -18,7 +18,7 @@ Teachers see how a student is doing across all courses in one place (Lernstand),
 3. `components.md`: reused, changed and new components.
 4. [Copies page](https://app.notion.com/p/43efca9f403c816abe1ce1bb801d8588) (Notion): every UI text with its key, all languages. The source for UI text: read it fresh before building.
 5. `screenshots/`: one image per state, named by state ID (reference).
-6. `FEEDBACK.md`: questions and deviations from development, and their answers.
+6. `FEEDBACK.md`: the gap log: what was unclear, what was built, and the outcome after review.
 
 No `decisions.md`: nothing was rejected that affects the build.
 
