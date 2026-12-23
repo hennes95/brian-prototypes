@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Export a ticket's handoff package: packs/<ticket>/handoff/
-   python3 tools/export_handoff.py br-7001 <workbench-db.json> [<copies.md>]
+   python3 tools/export_handoff.py br-7001 <workbench-db.json> [--changes "what changed since the last version"]
 <workbench-db.json> = the artifact database document (workbench/<ticket>), read by Claude with ArtifactData.
-<copies.md> = the ticket's Copies page from Notion ("Copies BR-xxxx", all keys and languages), fetched by Claude and saved as markdown.
-Writes HANDOFF.md, spec.md, states.json, decisions.draft.md, copies.md (+ copies the motion package if pack.json names one).
-decisions.draft.md lists every declined proposal and resolved thread: Claude turns it into decisions.md
-(one line per thing removed or rejected) and deletes the draft. It also prints contradictions it can spot
+Handoff v2 (Hannes 23.12., rules: packs/AGENTS.md). Writes HANDOFF.md (TLDR from pack.json "tldr", version + "changed since"),
+spec.md, states.json, components.md (draft from the spec's Design system changes), FEEDBACK.md (only if missing; never overwritten)
+and decisions.draft.md (only when there are declined proposals or resolved threads: Claude keeps the product decisions as
+decisions.md, drops process notes, deletes the draft; no file = nothing rejected). Copies are NOT copied: HANDOFF.md links the
+Notion Copies page (pack.json links.copies). Motion package copied if pack.json names one. Screenshots: tools/screenshots.py <ticket>. It also prints contradictions it can spot
 (e.g. the same setting with two values) so they get fixed in the workbench before handoff."""
 import json, re, html, sys, os, shutil, subprocess
-tk, dbp = sys.argv[1], sys.argv[2]; cp = sys.argv[3] if len(sys.argv) > 3 else None
+tk, dbp = sys.argv[1], sys.argv[2]; rest = sys.argv[3:]
+changes = rest[rest.index('--changes') + 1] if '--changes' in rest else ''
+if rest and not rest[0].startswith('--'): print('NOTE: copies.md is no longer exported (handoff v2): the Copies page is linked instead; extra argument ignored')
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pk = os.path.join(root, 'packs', tk); out = os.path.join(pk, 'handoff'); os.makedirs(out, exist_ok=True)
 P = json.load(open(os.path.join(pk, 'pack.json'))); D = json.load(open(dbp))
@@ -36,7 +39,9 @@ def md(h):
     return re.sub(r'\n{3,}', '\n\n', s).strip()
 
 t = P.get('title', tk); L = P.get('links', {})
-spec = [f"# {P['ticket']} · {t} — spec", "", f"> Generated from the Feature Workbench at commit `{commit}`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.", ""]
+TLDR = (P.get('tldr') or '').strip()
+if not TLDR: print('CHECK: pack.json has no "tldr": one line, what changes (Ticket writing guidelines → Structure). Add it and export again')
+spec = [f"# {P['ticket']} · {t} — spec", ""] + (["### TLDR", "", TLDR, ""] if TLDR else []) + [f"> Generated from the Feature Workbench at commit `{commit}`. Same sections as the Notion ticket. Don't edit by hand; change the workbench and export again. Agents start at `HANDOFF.md`.", ""]
 docs = D['docs']
 # The Notion ticket keeps Hannes' own Problem (with images) and Inspiration at the top, so spec.md leaves the workbench's
 # Problem out. It goes to problem.md instead: compare it with Notion's Problem and add only what Notion lacks (never replace).
@@ -70,35 +75,63 @@ st = {"ticket":P['ticket'], "source":f"packs/{tk} @ {commit}", "states":[{"id":s
       "transitions":P.get('transitions',[]), "notes":P.get('stateNotes',{})}
 open(os.path.join(out,'states.json'),'w').write(json.dumps(st, indent=2)+'\n')
 
-dr = ["# decisions.draft (Claude: turn into decisions.md, one line per thing removed or rejected, then delete this file)", ""]
+dr = ["# decisions.draft (Claude: keep only product decisions as decisions.md, one line each; drop process notes; then delete this file)", ""]
 for pid, th in (D.get('threads') or {}).items():
     if th.get('status') in ('declined','resolved','revised') or any(x.get('why') for x in th.get('msgs',[])):
         dr.append(f"- [{th.get('status','?')}] {th.get('text','')}")
         for x in th.get('msgs',[]): dr.append(f"    - {'Hannes' if x['w']=='h' else 'Claude'}{' (why)' if x.get('why') else ''}: {x['t']}")
-open(os.path.join(out,'decisions.draft.md'),'w').write('\n'.join(dr)+'\n')
-
-if cp:
-    open(os.path.join(out,'copies.md'),'w').write(f"# {P['ticket']} · copies\n\n> Copy of the Notion Copies page{(' (' + P['links']['copies'] + ')') if P.get('links',{}).get('copies') else ''} at export. Use these keys and texts; never write UI text yourself.\n\n" + open(cp).read().strip() + "\n")
-else: print("CHECK: no copies.md: pass the ticket's Copies page (Notion) as 3rd argument, or confirm the ticket has no UI text")
+dpath = os.path.join(out,'decisions.draft.md')
+if len(dr) > 2: open(dpath,'w').write('\n'.join(dr)+'\n'); print('CHECK: turn decisions.draft.md into decisions.md (product decisions only), then delete the draft')
+elif os.path.exists(dpath): os.remove(dpath)
+# components.md: a draft from the spec's Design system changes; Claude sorts it into Reused / Changed / New (packs/_templates/components.md)
+ds = md(docs.get('ds',''))
+comp = [f"# {P['ticket']} · {t} — components", "", "> Generated from spec.md → Design system changes. Sort into Reused / Changed / New with the format in packs/_templates/components.md; code names from the component map, \"?\" when unknown.", ""]
+comp += ["## From the spec (to sort)", "", ds or "_no design system changes_", ""]
+cpath = os.path.join(out,'components.md')
+if not os.path.exists(cpath) or 'to sort' in open(cpath).read(): open(cpath,'w').write('\n'.join(comp)); print('CHECK: sort components.md into Reused / Changed / New')
+else: print('CHECK: components.md kept (already sorted): compare it with spec.md → Design system changes and update what changed')
+fpath = os.path.join(out,'FEEDBACK.md')
+if not os.path.exists(fpath):
+    open(fpath,'w').write(open(os.path.join(root,'packs','_templates','FEEDBACK.md')).read().replace('BR-XXXX', P['ticket']))
 mp = P.get('motionPackage')
 if mp and os.path.exists(os.path.join(root, mp)): shutil.copy(os.path.join(root, mp), os.path.join(out, 'motion-package.md'))
-links = ' · '.join(f"[{n}]({L[k]})" for k, n in [('feature','Feature Workbench'),('animation','Animation Workbench'),('phone','Prototype'),('notion','Notion ticket'),('copies','Copies')] if L.get(k))
-read = ["1. `spec.md` — what the user sees and can do, per state (human-readable).", "2. `decisions.md` — what was removed or rejected. Don't add it back.", "3. `states.json` — states, transitions and which animation each transition uses."]
-if cp: read.append("4. `copies.md` — every UI text with its key, in all languages. Binding.")
-if mp: read.append(f"{len(read)+1}. `motion-package.md` — animation values, engine, screen layout (Flutter + React), test vectors. Only for animation work.")
+# version: pack.json handoffVersion, +1 per export
+ver = int(P.get('handoffVersion', 0)) + 1
+raw = json.load(open(os.path.join(pk,'pack.json'))); raw['handoffVersion'] = ver
+open(os.path.join(pk,'pack.json'),'w').write(json.dumps(raw, indent=2, ensure_ascii=False)+'\n')
+if ver > 1 and not changes: print('CHECK: V%d without --changes: say what changed since V%d' % (ver, ver-1))
+shots = os.path.isdir(os.path.join(out,'screenshots'))
+if not shots: print(f'CHECK: no screenshots/: run python3 tools/screenshots.py {tk} (local server on :8765)')
+links = ' · '.join(f"[{n}]({L[k]})" for k, n in [('feature','Feature Workbench'),('animation','Animation Workbench'),('phone','Prototype'),('notion','Notion ticket'),('copies','Copies'),('figma','Design')] if L.get(k))
+read = ["`spec.md`: what the user sees and can do, per state. Conditions for a state are in its section.",
+        "`states.json`: the flow map, every state ID and transition. No animation name = instant.",
+        "`components.md`: reused, changed and new components."]
+if L.get('copies'): read.append(f"[Copies page]({L['copies']}) (Notion): every UI text with its key, all languages. The source for UI text: read it fresh before building.")
+if shots: read.append("`screenshots/`: one image per state, named by state ID (reference).")
+if mp: read.append("`motion-package.md`: animation values, engine, test vectors. Only for animation work.")
+read.append("`FEEDBACK.md`: questions and deviations from development, and their answers.")
+dec = "`decisions.md` lists what was removed or rejected: don't bring it back." if os.path.exists(os.path.join(out,'decisions.md')) or len(dr) > 2 else "No `decisions.md`: nothing was rejected that affects the build."
 open(os.path.join(out,'HANDOFF.md'),'w').write(f"""# {P['ticket']} · {t} — handoff
 
-**Source of truth:** `packs/{tk}/handoff/` at commit `{commit}`. The Notion ticket holds a copy of `spec.md` for reading; it is regenerated from here, never edited by hand.
+### TLDR
+
+{TLDR or '(missing: pack.json "tldr")'}
+
+> How to work with this folder: [`packs/AGENTS.md`](../../AGENTS.md). Read it once per session.
+
+**Version:** V{ver} · source of truth: `packs/{tk}/handoff/` at commit `{commit}`. The Notion ticket holds a copy of `spec.md` for reading; it is regenerated from here, never edited by hand.
+
+## Changed since the last version
+- {changes if ver > 1 else 'First version.'}
 
 ## Read in this order
-{chr(10).join(read)}
+{chr(10).join(f"{n}. {r}" for n, r in enumerate(read, 1))}
+
+{dec}
 
 ## Binding vs. reference
-- **Binding:** behaviour, states, transitions{', UI texts (copies.md)' if cp else ''}{', animation values, layout positions (±0.5 px)' if mp else ''}.
-- **Reference only:** prototype markup/CSS. Build with Brian's real components.
-
-## Checks
-{'- Animations: run the test vectors in `motion-package.md`.' + chr(10) if mp else ''}- Behaviour: every transition in `states.json` must be reachable in the app.
+- **Binding:** behaviour, states, transitions, UI texts (Copies page), components as listed{', animation values, layout positions (±0.5 px)' if mp else ''}.
+- **Reference only:** the prototype's markup and CSS, screenshots. Build with Brian's production components and tokens.
 
 ## Links
 {links}

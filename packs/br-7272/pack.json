@@ -12,5 +12,7 @@
   },
   "designSystems": [
     "brian-teacher"
-  ]
+  ],
+  "tldr": "Teachers see how a student is doing across all courses in one place (Lernstand), without edit rights on those courses.",
+  "handoffVersion": 1
 }
