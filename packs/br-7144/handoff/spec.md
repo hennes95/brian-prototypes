@@ -305,7 +305,7 @@ Spec updates for the AI-generated elements (Jaap)
 - Copies: [Copies BR-7144](https://app.notion.com/p/422fca9f403c816d9971cc81818a8aa6)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm)
 - Animation Workbench: [Animation Workbench](https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq)
-- Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7144/flow/)
+- Prototype: [Prototype](https://hennes95.github.io/brian-prototypes/br-7144/flow/)
 - Handoff: [packs/br-7144/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-7144/handoff)
 
 ### Design system changes

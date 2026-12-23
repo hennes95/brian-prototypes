@@ -86,7 +86,7 @@ Research:
 - Copies: [Copies BR-7179](https://app.notion.com/p/431fca9f403c81b3810cd5a71a5f5cdd)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/EbMvv8fRSxzdR7oukWjPLh)
 - Animation Workbench: [Animation Workbench](https://claude.ai/artifact/QLv7mnTi2QZ8n1nhUp4Bsi)
-- Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7179/flow/)
+- Prototype: [Prototype](https://hennes95.github.io/brian-prototypes/br-7179/flow/)
 - Handoff: [packs/br-7179/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-7179/handoff)
 
 ### Design system changes

@@ -17,4 +17,4 @@
 - Behaviour: every transition in `states.json` must be reachable in the app.
 
 ## Links
-[Feature Workbench](https://claude.ai/artifact/M7ybx2SUitMz1F8t5c9cRo) · [Animation Workbench](https://claude.ai/artifact/E61jktbwanbpFAARpqKe4A) · [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7001/motion/use-case-blocks/) · [Notion ticket](https://app.notion.com/p/a315f996117540779c4207b53e44fec6) · [Copies](https://app.notion.com/p/410fca9f403c81948081ca753f5c8f9b)
+[Feature Workbench](https://claude.ai/artifact/M7ybx2SUitMz1F8t5c9cRo) · [Animation Workbench](https://claude.ai/artifact/E61jktbwanbpFAARpqKe4A) · [Prototype](https://hennes95.github.io/brian-prototypes/br-7001/motion/use-case-blocks/) · [Notion ticket](https://app.notion.com/p/a315f996117540779c4207b53e44fec6) · [Copies](https://app.notion.com/p/410fca9f403c81948081ca753f5c8f9b)

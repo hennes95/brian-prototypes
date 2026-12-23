@@ -27,4 +27,4 @@ No `decisions.md`: nothing was rejected that affects the build.
 - **Reference only:** the prototype's markup and CSS, screenshots. Build with Brian's production components and tokens.
 
 ## Links
-[Feature Workbench](https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x) · [Phone prototype](https://hennes95.github.io/brian-prototypes/br-6639/flow/) · [Notion ticket](https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0) · [Copies](https://app.notion.com/p/439fca9f403c8170a06efcf9a264913e)
+[Feature Workbench](https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x) · [Prototype](https://hennes95.github.io/brian-prototypes/br-6639/flow/) · [Notion ticket](https://app.notion.com/p/3e6fca9f403c807cb901efe2172e38b0) · [Copies](https://app.notion.com/p/439fca9f403c8170a06efcf9a264913e)

@@ -224,7 +224,7 @@
 - Design: [Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=10918-2143)
 - Copies: [Copies BR-6639](https://app.notion.com/p/439fca9f403c8170a06efcf9a264913e)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/PGmVL1tcM9xDWfH7S4421x)
-- Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-6639/flow/)
+- Prototype: [Prototype](https://hennes95.github.io/brian-prototypes/br-6639/flow/)
 - Handoff: [packs/br-6639/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-6639/handoff)
 
 ### Design system changes

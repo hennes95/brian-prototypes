@@ -16,4 +16,4 @@
 - Behaviour: every transition in `states.json` must be reachable in the app.
 
 ## Links
-[Feature Workbench](https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm) · [Animation Workbench](https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq) · [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7144/flow/) · [Notion ticket](https://app.notion.com/p/407fca9f403c8006a1ffc36589b5fdee) · [Copies](https://app.notion.com/p/422fca9f403c816d9971cc81818a8aa6)
+[Feature Workbench](https://claude.ai/artifact/Skf8xkECCMzwRcfMyD28Bm) · [Animation Workbench](https://claude.ai/artifact/GN8B6QE7NhvgNxR4mQ6cdq) · [Prototype](https://hennes95.github.io/brian-prototypes/br-7144/flow/) · [Notion ticket](https://app.notion.com/p/407fca9f403c8006a1ffc36589b5fdee) · [Copies](https://app.notion.com/p/422fca9f403c816d9971cc81818a8aa6)

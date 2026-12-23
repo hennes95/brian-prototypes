@@ -61,7 +61,7 @@ oq = re.sub(r'^(\s*)- (?!\[[ x]\] )', r'\1- [ ] ', oq, flags=re.M)
 LK = P.get('links', {})
 hub = [('Design', 'Figma', LK.get('figma') or next((m.get('figma') for m in D['modes'] if m.get('figma')), '')), ('Copies', 'Copies ' + P['ticket'], LK.get('copies')),
        ('Feature Workbench', 'Feature Workbench', LK.get('feature')), ('Animation Workbench', 'Animation Workbench', LK.get('animation')),
-       ('Prototype', 'Phone prototype', LK.get('phone')), ('Handoff', f"packs/{tk}/handoff", f"https://github.com/hennes95/brian-prototypes/tree/main/packs/{tk}/handoff")]
+       ('Prototype', 'Prototype', LK.get('phone')), ('Handoff', f"packs/{tk}/handoff", f"https://github.com/hennes95/brian-prototypes/tree/main/packs/{tk}/handoff")]
 spec += ['## Implementation', ''] + [f"- {a}: [{b}]({u})" for a, b, u in hub if u] + ['', '### Design system changes', '', md(docs.get('ds','')) or '_none_', '']
 spec += ['## Open questions', '', oq or '_none_', '']   # always last (Hannes 23.11)
 open(os.path.join(out,'spec.md'),'w').write('\n'.join(spec))
@@ -82,7 +82,7 @@ if cp:
 else: print("CHECK: no copies.md: pass the ticket's Copies page (Notion) as 3rd argument, or confirm the ticket has no UI text")
 mp = P.get('motionPackage')
 if mp and os.path.exists(os.path.join(root, mp)): shutil.copy(os.path.join(root, mp), os.path.join(out, 'motion-package.md'))
-links = ' · '.join(f"[{n}]({L[k]})" for k, n in [('feature','Feature Workbench'),('animation','Animation Workbench'),('phone','Phone prototype'),('notion','Notion ticket'),('copies','Copies')] if L.get(k))
+links = ' · '.join(f"[{n}]({L[k]})" for k, n in [('feature','Feature Workbench'),('animation','Animation Workbench'),('phone','Prototype'),('notion','Notion ticket'),('copies','Copies')] if L.get(k))
 read = ["1. `spec.md` — what the user sees and can do, per state (human-readable).", "2. `decisions.md` — what was removed or rejected. Don't add it back.", "3. `states.json` — states, transitions and which animation each transition uses."]
 if cp: read.append("4. `copies.md` — every UI text with its key, in all languages. Binding.")
 if mp: read.append(f"{len(read)+1}. `motion-package.md` — animation values, engine, screen layout (Flutter + React), test vectors. Only for animation work.")

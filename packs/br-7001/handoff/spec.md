@@ -154,7 +154,7 @@
 - Copies: [Copies BR-7001](https://app.notion.com/p/410fca9f403c81948081ca753f5c8f9b)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/M7ybx2SUitMz1F8t5c9cRo)
 - Animation Workbench: [Animation Workbench](https://claude.ai/artifact/E61jktbwanbpFAARpqKe4A)
-- Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7001/motion/use-case-blocks/)
+- Prototype: [Prototype](https://hennes95.github.io/brian-prototypes/br-7001/motion/use-case-blocks/)
 - Handoff: [packs/br-7001/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-7001/handoff)
 
 ### Design system changes

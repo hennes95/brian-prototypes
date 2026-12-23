@@ -235,7 +235,7 @@ As soon as the text no longer fits between action icons in the input field:
 - Design: [Figma](https://www.figma.com/design/GbI4xt40lr0Jmk3rkgrtM0/Student-App?node-id=12639-183097)
 - Copies: [Copies BR-7147](https://app.notion.com/p/424fca9f403c81cd9caec23dc3d0acde)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/SFdRA3hiQiMcfjCadnfLj9)
-- Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7147/)
+- Prototype: [Prototype](https://hennes95.github.io/brian-prototypes/br-7147/)
 - Handoff: [packs/br-7147/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-7147/handoff)
 
 ### Design system changes

@@ -202,7 +202,7 @@ Rules first, then the page section by section
 - Design: [Figma](https://www.figma.com/design/c3ccOGwhciWpL7bF0fpF5G/Teacher-CMS?node-id=11071-354)
 - Copies: [Copies BR-7272](https://app.notion.com/p/43efca9f403c816abe1ce1bb801d8588)
 - Feature Workbench: [Feature Workbench](https://claude.ai/artifact/U6X2sDYNtEyvpD9oa5onsH)
-- Prototype: [Phone prototype](https://hennes95.github.io/brian-prototypes/br-7272/flow/)
+- Prototype: [Prototype](https://hennes95.github.io/brian-prototypes/br-7272/flow/)
 - Handoff: [packs/br-7272/handoff](https://github.com/hennes95/brian-prototypes/tree/main/packs/br-7272/handoff)
 
 ### Design system changes
